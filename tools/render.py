@@ -37,12 +37,12 @@ def template(url, file, body, search_tags=""):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css?v=11">
+  <link rel="stylesheet" href="{assets}wagons.css?v=12">
   {search_tags}
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=11"></script>
+  <script type="module" src="{assets}app.js?v=12"></script>
 </body>
 </html>
 '''
