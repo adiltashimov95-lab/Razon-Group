@@ -215,3 +215,12 @@ a.rg-whatsapp::before {
     mask:var(--contact-icon) center / contain no-repeat;
   }
 }
+
+.rg-row.rg-number {
+  align-items:center;
+  grid-template-columns:minmax(max-content,36%) max-content;
+}
+.rg-number a { white-space:nowrap; }
+@media (max-width:600px) {
+  .rg-row.rg-number { grid-template-columns:max-content max-content; gap:16px; }
+}

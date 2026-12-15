@@ -15300,15 +15300,14 @@ function CompanyPage({ page }) {
             { className: "rg-data" },
             rgElement("h2", null, company.name),
             ...[
-              ["Телефон", company.phone, phoneLink],
-              ["WhatsApp", company.phone, whatsappLink],
+              ["Номер", company.phone, whatsappLink],
               ["Электронная почта", company.email, emailLink],
               ["Офис", company.street, null],
               ["БИН", company.bin, null],
             ].map(([name, value, href]) =>
               rgElement(
                 "div",
-                { className: "rg-row", key: name },
+                { className: href === whatsappLink ? "rg-row rg-number" : "rg-row", key: name },
                 rgElement("span", null, name),
                 rgElement(
                   "div",
