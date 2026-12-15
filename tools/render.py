@@ -24,7 +24,7 @@ def serve(request):
         return request.abort()
     request.fulfill(path=file, content_type=mimetypes.guess_type(file)[0] or "application/octet-stream")
 
-def template(url, file, body):
+def template(url, file, body, search_tags=""):
     meta = pages["/" + url[len(base):].strip("/")]
     assets = "../" * len(file.parent.parts) + "assets/"
     return f'''<!doctype html>
@@ -37,11 +37,12 @@ def template(url, file, body):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css?v=4">
+  <link rel="stylesheet" href="{assets}wagons.css?v=9">
+  {search_tags}
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=4"></script>
+  <script type="module" src="{assets}app.js?v=9"></script>
 </body>
 </html>
 '''
@@ -71,7 +72,10 @@ with sync_playwright() as playwright:
           }
           return copy.innerHTML;
         }""")
-        output[file] = template(url, file, body)
+        page.wait_for_selector("#rg-schema", state="attached", timeout=4000)
+        tags = page.locator('head #rg-schema, head meta[property^="og:"]').evaluate_all("els => els.map(el=>el.outerHTML)")
+        assert len(tags) == 7, url
+        output[file] = template(url, file, body, "\n  ".join(tags))
     for file, html in output.items():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(html)

@@ -1,12 +1,13 @@
+import { updateSearchData } from "./seo.js?v=9";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
-import pageMetadata from "./pages.js?v=4";
+import pageMetadata from "./pages.js?v=9";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js?v=6";
+import copyRu from "./content.js?v=9";
 import {
   a as iu,
   r as le,
@@ -12697,9 +12698,7 @@ const $m = [
       title: copyRu.services_020,
       card: copyRu.services_021,
       lead: copyRu.services_022,
-      paragraphs: [copyRu.services_023, copyRu.services_024,
-        "Для перевозки зерна или масличных культур укажите культуру, массу партии, станцию погрузки и желаемую дату подачи. Если нужен зерновоз определённого объёма, укажите вместимость кузова в кубометрах. Мы проверим возможность подачи на вашу станцию.",
-      ],
+      paragraphs: [copyRu.services_023, copyRu.services_024],
       scope: [
         {
           title: copyRu.services_025,
@@ -14839,7 +14838,7 @@ function jg() {
   const { slug: e } = Tc(),
     t = eg(e);
   if (!t) return f.jsx(Eg, {});
-  const i = Zr.filter((l) => l.slug !== t.slug).slice(0, 3),
+  const i = pageMetadata["/services/" + t.slug].related.map(eg),
     o = t.slug === "rolling-stock";
   return f.jsxs(f.Fragment, {
     children: [
@@ -14875,7 +14874,7 @@ function jg() {
                 }),
                 f.jsx("span", {
                   className: "text-white/70",
-                  children: t.index,
+                  children: t.title,
                 }),
               ],
             }),
@@ -14893,7 +14892,7 @@ function jg() {
                     f.jsx("h1", {
                       className:
                         "mt-4 font-display text-[30px] font-semibold leading-[37px] tracking-[-0.02em] sm:text-[38px] sm:leading-[44px] lg:text-[44px] lg:leading-[50px]",
-                      children: t.title,
+                      children: pageMetadata["/services/" + t.slug].heading || t.title,
                     }),
                     f.jsx("p", {
                       className:
@@ -16129,6 +16128,7 @@ const Mg = () => {
         document.querySelector('meta[name="description"]').content = page.description;
         const canonical = document.querySelector('link[rel="canonical"]');
         const base = new URL("../", import.meta.url);
+        updateSearchData(path, page, base, company, path.startsWith("/services/") ? eg(path.split("/")[2]) : null);
         if (canonical) canonical.href = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
       }
       if (t) {
