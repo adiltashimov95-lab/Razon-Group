@@ -1,4 +1,5 @@
-import { guides, specifications, scenes } from "./catalog.js";
+import { artwork } from "./service-art.js";
+import { guides, specifications } from "./catalog.js";
 import pageMetadata from "./pages.js?v=4";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
@@ -12530,10 +12531,38 @@ function Ga({
   });
 }
 function ServiceScene({ service }) {
+  const ref = le.useRef(null);
+  le.useEffect(() => {
+    const el = ref.current;
+    const target = el.closest('a') || el;
+    const svg = el.querySelector('svg');
+    let timer;
+    function stop() {
+      clearTimeout(timer);
+      svg.classList.remove('run');
+    }
+    function play() {
+      stop();
+      svg.getBoundingClientRect();
+      svg.classList.add('run');
+      timer = setTimeout(stop, 3200);
+    }
+    function hover(event) {
+      if (event.pointerType === 'mouse') play();
+    }
+    const events = {pointerenter:hover, pointerdown:play, focus:play};
+    for (const [event, handler] of Object.entries(events)) target.addEventListener(event, handler);
+    return () => {
+      stop();
+      for (const [event, handler] of Object.entries(events)) target.removeEventListener(event, handler);
+    };
+  }, [service.slug]);
   return f.jsx("span", {
+    ref,
     className: "service-scene scene-" + service.index,
     role: "img",
-    "aria-label": scenes[service.slug],
+    "aria-label": service.title,
+    dangerouslySetInnerHTML: { __html: artwork[service.slug] },
   });
 }
 
