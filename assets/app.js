@@ -1,5 +1,9 @@
+// Remove only the two legacy form caches when the visitor returns.
+for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
+  try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
+}
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js";
+import copyRu from "./content.js?privacy=2";
 import {
   a as iu,
   r as le,
@@ -13011,55 +13015,12 @@ const $m = [
     { label: copyRu.pages_040, to: "/#about" },
   ],
   Ui = Tf.map((e) => ({ label: e.title, to: `/${e.slug}` })),
-  _f = "razon:requests:v1",
-  Tl = "razon:feedback:v1",
-  Lf = (e) => {
-    try {
-      const t = window.localStorage.getItem(e);
-      if (!t) return [];
-      const r = JSON.parse(t);
-      return Array.isArray(r) ? r : [];
-    } catch {
-      return [];
-    }
-  },
-  Rf = (e, t) => {
-    try {
-      window.localStorage.setItem(e, JSON.stringify(t.slice(0, 50)));
-    } catch (error) {
-      throw error;
-    }
-  },
-  Pf = () =>
-    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
   sg = () => {
     const e = new Date(),
       t = `${String(e.getDate()).padStart(2, "0")}${String(e.getMonth() + 1).padStart(2, "0")}`,
       r = String(Math.floor(1e3 + Math.random() * 9e3));
     return `RG-${t}-${r}`;
   },
-  ag = () => Lf(_f),
-  ig = (e) => {
-    const t = {
-      ...e,
-      id: Pf(),
-      number: sg(),
-      createdAt: new Date().toISOString(),
-    };
-    return (Rf(_f, [t, ...ag()]), t);
-  },
-  og = async (e) => (
-    await new Promise((t) => window.setTimeout(t, 700)),
-    ig(e)
-  ),
-  lg = (e) => {
-    const t = { ...e, id: Pf(), createdAt: new Date().toISOString() };
-    return (Rf(Tl, [t, ...Lf(Tl)]), t);
-  },
-  cg = async (e) => (
-    await new Promise((t) => window.setTimeout(t, 550)),
-    lg(e)
-  ),
   fg = /^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/,
   dg = /^(?=(?:\D*\d){9,15}\D*$)\+?[\d ()-]+$/,
   _l = {
@@ -13118,7 +13079,8 @@ function hg({ compact: e = !1 }) {
       }
       u("submitting");
       try {
-        const S = await og({
+        const S = {
+          number: sg(),
           from: t.from.trim(),
           to: t.to.trim(),
           cargo: t.cargo,
@@ -13132,7 +13094,7 @@ function hg({ compact: e = !1 }) {
           phone: t.phone.trim(),
           email: t.email.trim(),
           comment: a.trim() || void 0,
-        });
+        };
         (p(S), u("success"));
       } catch {
         (u("idle"),
@@ -15867,13 +15829,7 @@ function Bg({ tone: e = "dark" }) {
       g.preventDefault();
       const x = p();
       if ((c(x), !(Object.keys(x).length > 0))) {
-        h("submitting");
-        try {
-          (await cg({ name: r.trim(), contact: s.trim(), message: i.trim() }),
-            h("success"));
-        } catch {
-          (h("idle"), c({ form: copyRu.footer_005 }));
-        }
+        h("success");
       }
     },
     b = Ae(
