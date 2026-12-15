@@ -15179,7 +15179,10 @@ function ContactLinks({ place }) {
   return rgElement(
     "div",
     { className: "rg-links rg-" + place },
-    rgElement("a", { href: phoneLink }, company.phone),
+    place === "top"
+      ? rgElement("a", { href: whatsappLink, className: "rg-whatsapp", target: "_blank",
+          rel: "noopener noreferrer", "aria-label": "Написать в WhatsApp " + company.phone }, company.phone)
+      : rgElement("a", { href: phoneLink }, company.phone),
     ["aside", "foot", "menu", "request"].includes(place) &&
       rgElement("a", {href: whatsappLink, className: "rg-whatsapp", target: "_blank", rel: "noopener noreferrer", "aria-label": "WhatsApp " + company.phone}, "WhatsApp"),
     rgElement("a", { href: emailLink }, company.email),
