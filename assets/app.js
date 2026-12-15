@@ -13662,6 +13662,40 @@ const rn = { x: 505, y: 283 },
       n = (rn.y + t) / 2 - (e - rn.x) * 0.06;
     return `M${rn.x} ${rn.y} Q${r.toFixed(1)} ${n.toFixed(1)} ${e} ${t}`;
   };
+// Give long labels their own rows around the map on narrow screens.
+const compactRoutes = [
+  [copyRu.routes_003, 165, -48], [copyRu.routes_002, 485, -48],
+  [copyRu.routes_001, 825, -48], [copyRu.routes_012, 119, 114],
+  [copyRu.routes_004, 887, 114], [copyRu.routes_011, 159, 375],
+  [copyRu.routes_005, 850, 375], [copyRu.routes_013, 125, 510],
+  [copyRu.routes_007, 500, 510], [copyRu.routes_006, 836, 510],
+  [copyRu.routes_010, 114, 655], [copyRu.routes_008, 433, 655],
+  [copyRu.routes_009, 817, 655],
+];
+function CompactMap() {
+  return f.jsxs("svg", {
+    className: "geo-mobile routes-compact",
+    viewBox: "0 -150 1000 910",
+    role: "img",
+    "aria-label": copyRu.form_047,
+    children: [
+      f.jsx("path", {d: pg, fill: "#0B4763", stroke: "#70d3df", strokeWidth: 3}),
+      ...compactRoutes.map(([name,x,y]) => f.jsx("path", {
+        d: mg(x,y), fill: "none", strokeDasharray: "8 12",
+      }, "route-" + name)),
+      ...compactRoutes.map(([name,x,y]) => f.jsxs("g", {
+        children: [
+          f.jsx("circle", {cx:x, cy:y, r:7, fill:"#70d3df"}),
+          f.jsx("text", {x, y:y < rn.y ? y-22 : y+51, textAnchor:"middle",
+            children:name === copyRu.routes_003 ? "Страны ЕС" : name}),
+        ],
+      }, name)),
+      f.jsx("circle", {cx:rn.x, cy:rn.y, r:11, fill:"#D4AF65"}),
+      f.jsx("text", {x:rn.x, y:rn.y+58, textAnchor:"middle", fontWeight:600,
+        children:copyRu.form_049}),
+    ],
+  });
+}
 function gg({ className: e }) {
   return f.jsxs("div", {
     className: Ae(
@@ -13702,30 +13736,7 @@ function gg({ className: e }) {
       f.jsx("div", {
         className: "geo-canvas",
         children: [
-          f.jsxs("svg", {
-            className: "geo-mobile",
-            viewBox: "165 90 670 400",
-            role: "img",
-            "aria-label": "Контурная карта Казахстана",
-            children: [
-              f.jsx("path", {
-                d: pg,
-                fill: "#0B4763",
-                stroke: "#70d3df",
-                strokeWidth: 2.4,
-                strokeLinejoin: "round",
-              }),
-              f.jsx("text", {
-                x: 505,
-                y: 302,
-                textAnchor: "middle",
-                fontSize: 32,
-                fontWeight: 600,
-                fill: "white",
-                children: copyRu.form_049,
-              }),
-            ],
-          }),
+          f.jsx(CompactMap, {}),
           f.jsxs("svg", {
             viewBox: "0 0 1000 600",
             role: "img",
@@ -15160,6 +15171,7 @@ function jg() {
 const company = copyRu.contacts,
   rgElement = le.createElement;
 const phoneLink = "tel:" + company.phone.replace(/[^+0-9]/g, "");
+const whatsappLink = "https://wa.me/" + company.phone.replace(/\D/g, "");
 const emailLink = "mailto:" + company.email;
 const mapLink =
   "https://www.google.com/maps/search/?api=1&query=" +
@@ -15169,6 +15181,8 @@ function ContactLinks({ place }) {
     "div",
     { className: "rg-links rg-" + place },
     rgElement("a", { href: phoneLink }, company.phone),
+    ["aside", "foot", "menu", "request"].includes(place) &&
+      rgElement("a", {href: whatsappLink, className: "rg-whatsapp", target: "_blank", rel: "noopener noreferrer", "aria-label": "WhatsApp " + company.phone}, "WhatsApp"),
     rgElement("a", { href: emailLink }, company.email),
     place === "foot" &&
       rgElement(
@@ -15275,6 +15289,7 @@ function CompanyPage({ page }) {
             rgElement("h2", null, company.name),
             ...[
               ["Телефон", company.phone, phoneLink],
+              ["WhatsApp", company.phone, whatsappLink],
               ["Электронная почта", company.email, emailLink],
               ["Офис", company.street, null],
               ["БИН", company.bin, null],
@@ -15286,7 +15301,9 @@ function CompanyPage({ page }) {
                 rgElement(
                   "div",
                   null,
-                  href ? rgElement("a", { href }, value) : value,
+                  href ? rgElement("a", href === whatsappLink
+                    ? {href, className:"rg-whatsapp", target:"_blank", rel:"noopener noreferrer", "aria-label":"WhatsApp " + value}
+                    : {href}, value) : value,
                   name === "Офис" &&
                     rgElement(
                       "div",
