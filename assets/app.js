@@ -15186,6 +15186,16 @@ function ContactLinks({ place }) {
     place === "foot" &&
       rgElement(
         "a",
+        {
+          href: "https://www.instagram.com/razon_group/",
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+        "Instagram · @razon_group",
+      ),
+    place === "foot" &&
+      rgElement(
+        "a",
         { href: mapLink, target: "_blank", rel: "noopener noreferrer" },
         company.street,
         rgElement("br"),

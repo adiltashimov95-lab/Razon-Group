@@ -42,7 +42,7 @@ def template(url, file, body, search_tags=""):
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=9"></script>
+  <script type="module" src="{assets}app.js?v=10"></script>
 </body>
 </html>
 '''
