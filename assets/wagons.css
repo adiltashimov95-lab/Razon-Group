@@ -126,3 +126,58 @@ a.group > .service-scene { flex-shrink:0; margin:0; }
   .fleet [role=radio] { padding:8px 4px; }
   .fleet [role=radio] .wagon-profile { width:56px; }
 }
+
+/* Contact cards on news, vacancies and documents pages */
+aside.rg-aside .rg-links {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 24px 0 32px;
+  gap: 14px;
+}
+aside.rg-aside .rg-links a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+aside.rg-aside .rg-links a::before {
+  content: "";
+  flex: 0 0 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--contact-icon) center / contain no-repeat;
+  mask: var(--contact-icon) center / contain no-repeat;
+}
+aside.rg-aside a[href^="tel:"] {
+  --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 2 5a2 2 0 0 1 2-2Z'/%3E%3C/svg%3E");
+}
+aside.rg-aside a[href^="mailto:"] {
+  --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='4.5' width='20' height='15' rx='2'/%3E%3Cpath d='M2.5 6l9.5 7 9.5-7'/%3E%3C/svg%3E");
+}
+
+.geo-map { --route-gold: #D4AF65; }
+.geo-world path[stroke-dasharray] {
+  stroke: var(--route-gold);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-dasharray: 4 6;
+  opacity: .95;
+}
+.geo-key .bg-brand-teal {
+  background: repeating-linear-gradient(to right,var(--route-gold) 0 5px,transparent 5px 8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .geo-world path[stroke-dasharray] { animation: rg-dash 1.2s linear infinite; }
+}
+@media (max-width:720px) {
+  .geo-canvas .geo-mobile { display:none; }
+  .geo-canvas .geo-world { display:block; }
+  .geo-world path[stroke-dasharray] { stroke-width:2.6; stroke-dasharray:8 12; }
+  .geo-world g > circle:only-of-type { r:6px; }
+}
+@media (max-width:560px) {
+  .geo-world g > circle:only-of-type + text { display:none; }
+  .geo-world text[font-weight="600"] { font-size:34px; transform:translateY(10px); }
+}
