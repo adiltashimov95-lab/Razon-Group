@@ -6,7 +6,7 @@ for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js?v=3";
+import copyRu from "./content.js?v=6";
 import {
   a as iu,
   r as le,
@@ -13995,7 +13995,7 @@ function If({ value: e, onChange: t, onPreview, preview }) {
   });
 }
 const Vn = {
-    hero: siteBase + "/assets/images/hero.webp",
+    hero: siteBase + "/assets/images/hero.webp?v=6",
     rollingStock: siteBase + "/assets/images/rolling-stock.webp",
     containerTerminal: siteBase + "/assets/images/container-terminal.webp",
     forwardingDesk: siteBase + "/assets/images/forwarding-desk.webp",
@@ -14079,6 +14079,7 @@ function Sg() {
         children: [
           f.jsx("img", {
             src: Vn.hero,
+            style: { objectPosition: "87% 22%" },
             alt: copyRu.home_012,
             className:
               "absolute inset-0 h-full w-full object-cover object-[62%_center]",
