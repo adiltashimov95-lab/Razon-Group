@@ -15179,11 +15179,11 @@ function ContactLinks({ place }) {
   return rgElement(
     "div",
     { className: "rg-links rg-" + place },
-    place === "top"
+    (place === "top" || place === "foot")
       ? rgElement("a", { href: whatsappLink, className: "rg-whatsapp", target: "_blank",
           rel: "noopener noreferrer", "aria-label": "Написать в WhatsApp " + company.phone }, company.phone)
       : rgElement("a", { href: phoneLink }, company.phone),
-    ["aside", "foot", "menu", "request"].includes(place) &&
+    ["aside", "menu", "request"].includes(place) &&
       rgElement("a", {href: whatsappLink, className: "rg-whatsapp", target: "_blank", rel: "noopener noreferrer", "aria-label": "WhatsApp " + company.phone}, "WhatsApp"),
     rgElement("a", { href: emailLink }, company.email),
     place === "foot" &&
@@ -15191,18 +15191,12 @@ function ContactLinks({ place }) {
         "a",
         {
           href: "https://www.instagram.com/razon_group/",
+          className: "rg-instagram",
+          "aria-label": "Instagram @razon_group",
           target: "_blank",
           rel: "noopener noreferrer",
         },
-        "Instagram · @razon_group",
-      ),
-    place === "foot" &&
-      rgElement(
-        "a",
-        { href: mapLink, target: "_blank", rel: "noopener noreferrer" },
-        company.street,
-        rgElement("br"),
-        company.office,
+        "@razon_group",
       ),
   );
 }
@@ -16106,6 +16100,10 @@ function Dg() {
                     children: copyRu.footer_026,
                   }),
                   f.jsx(Bg, {}),
+                  rgElement("p", {className: "mt-5 text-[13px] leading-5 text-white/70 rg-foot-info"},
+                    rgElement("a", {href: mapLink, target:"_blank", rel:"noopener noreferrer"},
+                      company.street + ", " + company.office)),
+
                 ],
               }),
         ],
