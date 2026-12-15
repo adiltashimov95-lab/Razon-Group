@@ -18,19 +18,60 @@ form fieldset > legend {
   line-height: 20px;
 }
 form fieldset > legend + div { clear: both; }
-.service-scene {
-  display:block;
-  aspect-ratio:1.51;
-  background:#dce3e6 url("./images/services.webp") no-repeat;
-  background-size:202% auto;
-  background-position:var(--column, 0.5%) var(--row, 0.25%);
-}
-.scene-02,.scene-04,.scene-06 { --column:99.5%; }
-.scene-03,.scene-04 { --row:50%; }
-.scene-05,.scene-06 { --row:99.75%; }
-a.group > .service-scene { margin:-1.5rem -1.5rem 0; aspect-ratio:2.05; flex-shrink:0; background-position-y:2%; }
-a.group > .scene-03,a.group > .scene-04 { background-position-y:50%; }
-a.group > .scene-05,a.group > .scene-06 { background-position-y:95%; }
+
+.service-scene { display:block; background:white; aspect-ratio:2; padding:0; overflow:hidden; }
+.service-cover .service-scene {padding:5%;aspect-ratio:auto}
+a.group > .service-scene { flex-shrink:0; margin:0; }
+.service-scene svg {max-width:100%}
+
+.service-scene svg{width:100%;height:auto;display:block;--gold:#D4AF65;--ink:#10243B;--tone:var(--ink);cursor:pointer}
+.service-scene svg.run{--tone:var(--gold)}
+.service-scene .sleeper,.service-scene .accent,.service-scene .rim,.service-scene .wire,.service-scene .dash,.service-scene .wave,.service-scene .tick,.service-scene .rail,.service-scene .spin{stroke:var(--tone);transition:stroke .22s}
+.service-scene .spin{stroke-width:1.5}.service-scene .fine{stroke-width:1.6}.service-scene .country{fill:#D4AF65;stroke-width:1.5}
+.service-scene .dash{stroke-dasharray:4 6}.service-scene .light,.service-scene .marker,.service-scene .digit{opacity:0;stroke:none}.service-scene .digit{fill:var(--ink)}
+.service-scene .wire{transform-origin:147px 33px}.service-scene .lamp{stroke:none;fill:var(--tone)}
+.service-scene .spin,.service-scene .coin,.service-scene .paper,.service-scene .pin,.service-scene .key{transform-box:fill-box;transform-origin:center}
+.service-scene .marker{offset-path:path('M168 96Q199 72 235 66Q271 49 310 51');stroke:white;stroke-width:1.6}
+@media(prefers-reduced-motion:no-preference){
+.service-scene .run .spin{animation:rg-turn .8s linear infinite}
+.service-scene .run .sleep{animation:rg-roll .4s linear infinite}
+.service-scene .run .train{animation:rg-drive 3.2s ease-in-out infinite}
+.service-scene .run .motor,.service-scene .run .lift rect,.service-scene .run .card rect:nth-child(2){fill:#f9eacb;stroke:var(--gold)}
+.service-scene .run .light{animation:rg-beam 3.2s infinite}
+.service-scene .run .car,.service-scene .run .key{animation:rg-flash 3.2s infinite}
+.service-scene .run .dash{animation:rg-dash .6s linear infinite}
+.service-scene .run .paper,.service-scene .run .pin{animation:rg-up 1.6s ease-in-out infinite}
+.service-scene .run .tick{stroke-dasharray:26;animation:rg-write 3.2s infinite both}
+.service-scene .run .delay1{animation-delay:.52s}.service-scene .run .delay2{animation-delay:1.04s}.service-scene .run .last{animation-delay:1.52s}
+.service-scene .run .short{animation:rg-drive 3.2s ease-in-out reverse infinite}
+.service-scene .run .coin{animation:rg-flip 1.6s ease-in-out infinite}
+.service-scene .run .card{animation:rg-swipe 3.2s ease-in-out infinite}
+.service-scene .run .digit{animation:rg-digit 3.2s infinite}
+.service-scene .run .marker{animation:rg-travel 3.2s linear infinite}
+.service-scene .run .express{animation:rg-cross 3.2s ease-in-out infinite}
+.service-scene .run .lift{animation:rg-hoist 3.2s ease-in-out infinite}
+.service-scene .run .wire{animation:rg-cable 3.2s ease-in-out infinite}
+.service-scene .run .ship{animation:rg-sail 3.2s ease-in-out infinite}
+.service-scene .run .truck{animation:rg-drive 3.2s ease-in-out infinite}
+.service-scene .run .wave{animation:rg-wave 1.6s ease-in-out infinite}
+@keyframes rg-turn{to{transform:rotate(360deg)}}
+@keyframes rg-roll{to{transform:translateX(-19px)}}
+@keyframes rg-drive{35%{transform:translateX(-6px)}75%{transform:translateX(5px)}}
+@keyframes rg-beam{20%,75%{opacity:.85}}
+@keyframes rg-flash{0%,35%,100%{fill:white;stroke:var(--ink)}8%,25%{fill:#fae7bb;stroke:#C7963A}}
+@keyframes rg-dash{to{stroke-dashoffset:-20}}
+@keyframes rg-up{50%{transform:translateY(-8px)}}
+@keyframes rg-write{0%{stroke-dashoffset:26}16%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-26}}
+@keyframes rg-flip{50%{transform:scaleX(.32)}}
+@keyframes rg-swipe{40%{transform:translate(-20px,-8px)}75%{transform:translateX(12px)}}
+@keyframes rg-digit{0%,100%{opacity:0}5%,78%{opacity:1}}
+@keyframes rg-travel{0%{opacity:0;offset-distance:0%}8%,91%{opacity:1}100%{opacity:0;offset-distance:100%}}
+@keyframes rg-cross{45%{transform:translateX(24px)}}
+@keyframes rg-hoist{25%,40%{transform:translateY(-15px)}75%,85%{transform:translateY(29px)}}
+@keyframes rg-cable{25%,40%{transform:scaleY(.21053)}75%,85%{transform:scaleY(2.52632)}}
+@keyframes rg-sail{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+@keyframes rg-wave{50%{transform:translateX(-6px)}}
+.service-scene .run .k0{animation-delay:0.735s}.service-scene .run .k1{animation-delay:0.0s}.service-scene .run .k2{animation-delay:1.47s}.service-scene .run .k3{animation-delay:1.225s}.service-scene .run .k4{animation-delay:1.7149999999999999s}.service-scene .run .k5{animation-delay:0.49s}.service-scene .run .k6{animation-delay:0.245s}.service-scene .run .k7{animation-delay:0.98s}.service-scene .run .k8{animation-delay:1.96s}.service-scene .run .n0{animation-delay:0.0s}.service-scene .run .n1{animation-delay:0.33s}.service-scene .run .n2{animation-delay:0.66s}.service-scene .run .n3{animation-delay:0.99s}.service-scene .run .n4{animation-delay:1.32s}}
 .service-cover { align-self:center; }
 .service-guide h3,.fleet-info h3,.fleet-service h2 {
   font-family:Onest,sans-serif;
@@ -67,7 +108,6 @@ a.group > .scene-05,a.group > .scene-06 { background-position-y:95%; }
 .fleet-info .fleet-note { font-size:14px; color:#4d606e; margin-top:8px; }
 .fleet-caption { margin-top:14px; font-size:13px; line-height:1.6; color:#526574; }
 @media(min-width:1024px) {
-  a.group > .service-scene { margin:-1.75rem -1.75rem 0; }
 }
 @media(max-width:1100px) {
   .fleet-layout { gap:16px; grid-template-columns:1fr 1fr; }
