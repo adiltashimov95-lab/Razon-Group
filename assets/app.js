@@ -1,4 +1,5 @@
-import pageMetadata from "./pages.js?v=3";
+import { guides, specifications, scenes } from "./catalog.js";
+import pageMetadata from "./pages.js?v=4";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
@@ -12528,17 +12529,73 @@ function Ga({
     ],
   });
 }
+function ServiceScene({ service }) {
+  return f.jsx("span", {
+    className: "service-scene scene-" + service.index,
+    role: "img",
+    "aria-label": scenes[service.slug],
+  });
+}
+
+function WagonSelector() {
+  const [selected, select] = le.useState(Ft[0].id);
+  const [preview, showPreview] = le.useState(null);
+  const wagon = Ft.find(item => item.id === (preview || selected));
+  const [measure, capacity, payload, cargo, note] = specifications[wagon.id];
+  function choose(id) {
+    showPreview(null);
+    select(id);
+  }
+  return f.jsxs("div", {
+    className: "fleet",
+    children: [
+      f.jsxs("div", {
+        className: "fleet-layout",
+        children: [
+          f.jsx(If, { value: selected, onChange: choose, onPreview: showPreview, preview }),
+          f.jsxs("article", {
+            className: "fleet-info",
+            "aria-live": "polite",
+            children: [
+              f.jsx("h3", { children: wagon.name }),
+              f.jsx(WagonIcon, { variant: wagon.id }),
+              f.jsx("dl", {
+                children: [[measure, capacity], ["Грузоподъёмность", payload]].map(([term, value]) =>
+                  f.jsxs("div", { children: [
+                    f.jsx("dt", { children: term }),
+                    f.jsx("dd", { children: value }),
+                  ] }, term)
+                ),
+              }),
+              f.jsx("p", { children: cargo }),
+              f.jsx("p", { className: "fleet-note", children: note }),
+            ],
+          }),
+        ],
+      }),
+      f.jsx("p", { className: "fleet-caption", children: "Характеристики приведены для примера. Точные параметры и наличие вагонов уточняем по модели, станции и дате погрузки." }),
+    ],
+  });
+}
+
+function ServiceGuide({ service }) {
+  return f.jsx("div", {
+    className: "service-guide",
+    children: guides[service.slug].map(([title, text]) =>
+      f.jsxs("section", {
+        children: [f.jsx("h3", { children: title }), f.jsx("p", { children: text })],
+      }, title)
+    ),
+  });
+}
+
 function wo({ service: e }) {
   return f.jsxs(se, {
     to: `/services/${e.slug}`,
     className:
       "group relative flex h-full flex-col border border-line bg-white p-6 transition-all duration-200 hover:border-[#9AAEB6] hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 lg:p-7",
     children: [
-      f.jsx("span", {
-        className:
-          "font-mono text-[12px] font-medium leading-4 tracking-[0.08em] text-brand-ochre-ink",
-        children: e.index,
-      }),
+      f.jsx(ServiceScene, { service: e }),
       f.jsx("h3", {
         className:
           "mt-5 font-display text-[19px] font-semibold leading-[26px] tracking-[-0.01em] text-brand-navy transition-colors group-hover:text-brand-teal",
@@ -12580,7 +12637,7 @@ const $m = [
       card: copyRu.services_006,
       lead: copyRu.services_007,
       paragraphs: [copyRu.services_008, copyRu.services_009,
-        "В запросе на расчёт укажите станции отправления и назначения, груз, вес партии и дату погрузки. Если вагоны предоставляет грузоотправитель, сообщите об этом, чтобы мы учли это при расчёте ставки.",
+        "В запросе на расчёт укажите станции отправления и назначения, груз, вес партии и дату погрузки. Если у отправителя есть свои вагоны, укажите их количество и тип.",
       ],
       scope: [
         {
@@ -13832,7 +13889,7 @@ function WagonIcon({ variant }) {
     ],
   });
 }
-function If({ value: e, onChange: t }) {
+function If({ value: e, onChange: t, onPreview, preview }) {
   const r = le.useId(),
     n = le.useRef([]),
     s = (a, i) => {
@@ -13870,7 +13927,7 @@ function If({ value: e, onChange: t }) {
         children: copyRu.form_054,
       }),
       Ft.map((a, i) => {
-        const o = a.id === e;
+        const o = a.id === (preview || e);
         return f.jsxs(
           "button",
           {
@@ -13879,8 +13936,13 @@ function If({ value: e, onChange: t }) {
             },
             type: "button",
             role: "radio",
-            "aria-checked": o,
-            tabIndex: o ? 0 : -1,
+            "aria-checked": a.id === e,
+            "data-preview": o,
+            tabIndex: a.id === e ? 0 : -1,
+            onPointerEnter: event => {
+              if (event.pointerType === "mouse") onPreview(a.id);
+            },
+            onPointerLeave: () => onPreview(null),
             onClick: () => t(a.id),
             onKeyDown: (l) => s(l, i),
             className: Ae(
@@ -13924,11 +13986,6 @@ const Vn = {
     backgroundPosition: "center",
     backgroundColor: "#DCE3E6",
   }),
-  xg = {
-    "rolling-stock": "rollingStock",
-    "freight-forwarding": "forwardingDesk",
-    "containers-multimodal": "containerTerminal",
-  },
   vg = [
     { title: copyRu.form_055, text: copyRu.form_056 },
     { title: copyRu.form_057, text: copyRu.form_058 },
@@ -13985,8 +14042,6 @@ const Vn = {
   ],
   Cg = [copyRu.home_009, copyRu.home_010, copyRu.home_011];
 function Sg() {
-  const [e, t] = le.useState(Ft[0].id),
-    r = Ft.find((n) => n.id === e) ?? Ft[0];
   return f.jsxs("div", {
     className: "bg-white",
     children: [
@@ -14178,69 +14233,7 @@ function Sg() {
               title: copyRu.home_024,
               description: copyRu.home_025,
             }),
-            f.jsxs("div", {
-              className: "mt-10 grid gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8",
-              children: [
-                f.jsxs("div", {
-                  className: "lg:col-span-4",
-                  children: [
-                    f.jsxs("figure", {
-                      className: "overflow-hidden border border-line bg-white",
-                      children: [
-                        f.jsx("img", {
-                          src: Vn.rollingStock,
-                          alt: copyRu.home_026,
-                          className: "aspect-[4/3] w-full object-cover",
-                          loading: "lazy",
-                        }),
-                        f.jsxs("figcaption", {
-                          className:
-                            "flex items-start gap-2 border-t border-line px-4 py-3 text-[12px] leading-[18px] text-ink-muted",
-                          children: [
-                            f.jsx("span", {
-                              className:
-                                "mt-[7px] h-px w-4 shrink-0 bg-brand-ochre",
-                              "aria-hidden": "true",
-                            }),
-                            copyRu.home_027,
-                          ],
-                        }),
-                      ],
-                    }),
-                    f.jsxs("div", {
-                      className: "mt-4 border border-line bg-white p-5",
-                      children: [
-                        f.jsx("p", {
-                          className:
-                            "font-mono text-[12px] uppercase tracking-[0.16em] text-ink-muted",
-                          children: copyRu.home_028,
-                        }),
-                        f.jsx("p", {
-                          className:
-                            "mt-2 font-display text-[20px] font-semibold leading-6 text-brand-navy",
-                          children: r.name,
-                        }),
-                        f.jsx("p", {
-                          className:
-                            "mt-2.5 text-[13.5px] leading-[21px] text-ink",
-                          children: r.cargo,
-                        }),
-                        f.jsx("p", {
-                          className:
-                            "mt-2 text-[12.5px] leading-[19px] text-ink-muted",
-                          children: r.detail,
-                        }),
-                      ],
-                    }),
-                  ],
-                }),
-                f.jsxs("div", {
-                  className: "lg:col-span-8",
-                  children: [
-                    f.jsx("div", {
-                      className: "border border-line bg-white p-1",
-                      children: f.jsx(If, { value: e, onChange: t }),
-                    }),
+            f.jsx(WagonSelector, {}),
                     f.jsx("div", {
                       className: "mt-4 grid gap-px bg-line sm:grid-cols-3",
                       children: [
@@ -14269,15 +14262,6 @@ function Sg() {
                         ),
                       ),
                     }),
-                    f.jsx("p", {
-                      className:
-                        "mt-4 text-[12px] leading-[19px] text-ink-muted",
-                      children: copyRu.home_035,
-                    }),
-                  ],
-                }),
-              ],
-            }),
           ],
         }),
       }),
@@ -14812,12 +14796,9 @@ function Eg() {
 }
 function jg() {
   const { slug: e } = Tc(),
-    t = eg(e),
-    [r, n] = le.useState(Ft[0].id);
+    t = eg(e);
   if (!t) return f.jsx(Eg, {});
-  const s = xg[t.slug],
-    a = s ? Vn[s] : void 0,
-    i = Zr.filter((l) => l.slug !== t.slug).slice(0, 3),
+  const i = Zr.filter((l) => l.slug !== t.slug).slice(0, 3),
     o = t.slug === "rolling-stock";
   return f.jsxs(f.Fragment, {
     children: [
@@ -14898,67 +14879,10 @@ function jg() {
                     }),
                   ],
                 }),
-                a
-                  ? f.jsxs("figure", {
-                      className: "lg:col-span-5",
-                      children: [
-                        f.jsx("div", {
-                          className: "overflow-hidden border border-white/15",
-                          children: f.jsx("img", {
-                            src: a,
-                            alt:
-                              t.slug === "containers-multimodal"
-                                ? copyRu.details_028
-                                : t.slug === "rolling-stock"
-                                  ? copyRu.details_029
-                                  : copyRu.details_030,
-                            className: "aspect-[4/3] w-full object-cover",
-                            loading: "eager",
-                          }),
-                        }),
-                        t.slug === "containers-multimodal"
-                          ? f.jsx("figcaption", {
-                              className:
-                                "mt-2.5 text-[12px] leading-[18px] text-white/45",
-                              children: copyRu.details_031,
-                            })
-                          : null,
-                      ],
-                    })
-                  : f.jsx("div", {
-                      className: "lg:col-span-5 lg:self-center",
-                      children: f.jsxs("div", {
-                        className: "border border-white/15 bg-white/[0.04] p-5",
-                        children: [
-                          f.jsx("p", {
-                            className:
-                              "font-mono text-[12px] uppercase tracking-[0.16em] text-white/45",
-                            children: copyRu.details_032,
-                          }),
-                          f.jsx("ul", {
-                            className: "mt-4 space-y-2.5",
-                            children: t.scope.slice(0, 4).map((l) =>
-                              f.jsxs(
-                                "li",
-                                {
-                                  className:
-                                    "flex gap-2.5 text-[13.5px] leading-[21px] text-white/80",
-                                  children: [
-                                    f.jsx(Ec, {
-                                      className:
-                                        "mt-0.5 h-4 w-4 shrink-0 text-brand-teal",
-                                      strokeWidth: 1.5,
-                                    }),
-                                    l.title,
-                                  ],
-                                },
-                                l.title,
-                              ),
-                            ),
-                          }),
-                        ],
-                      }),
-                    }),
+                f.jsx("div", {
+                  className: "lg:col-span-5 service-cover",
+                  children: f.jsx(ServiceScene, { service: t }),
+                }),
               ],
             }),
           ],
@@ -14972,7 +14896,7 @@ function jg() {
             f.jsxs("div", {
               className: "lg:col-span-7",
               children: [
-                f.jsx("p", {
+                f.jsx("h2", {
                   className: "eyebrow text-brand-teal",
                   children: copyRu.details_033,
                 }),
@@ -14983,22 +14907,7 @@ function jg() {
                     f.jsx("p", { children: l }, l.slice(0, 40)),
                   ),
                 }),
-                o
-                  ? f.jsxs("div", {
-                      className: "mt-8 border border-line",
-                      children: [
-                        f.jsx("div", {
-                          className: "border-b border-line px-5 py-3.5",
-                          children: f.jsx("p", {
-                            className:
-                              "font-mono text-[12px] uppercase tracking-[0.16em] text-ink-muted",
-                            children: copyRu.details_034,
-                          }),
-                        }),
-                        f.jsx(If, { value: r, onChange: n }),
-                      ],
-                    })
-                  : null,
+                f.jsx(ServiceGuide, { service: t }),
               ],
             }),
             f.jsx("aside", {
@@ -15061,6 +14970,13 @@ function jg() {
             }),
           ],
         }),
+      }),
+      o && f.jsxs("section", {
+        className: "shell fleet-service",
+        children: [
+          f.jsx("h2", { children: "Характеристики грузовых вагонов" }),
+          f.jsx(WagonSelector, {}),
+        ],
       }),
       t.slug === "containers-multimodal"
         ? f.jsx("section", {
@@ -16143,7 +16059,7 @@ function Dg() {
             "shell flex flex-col gap-3 py-5 text-[12px] leading-5 text-white/45 sm:flex-row sm:items-center sm:justify-between",
           children: [
             f.jsxs("p", {
-              children: ["© ", new Date().getFullYear(), copyRu.footer_027],
+              children: ["© ", 2025, copyRu.footer_027],
             }),
             f.jsx("p", {
               className: "max-w-[560px] sm:text-right",
