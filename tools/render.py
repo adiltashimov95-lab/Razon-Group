@@ -37,11 +37,11 @@ def template(url, file, body):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css">
+  <link rel="stylesheet" href="{assets}wagons.css?v=4">
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=3"></script>
+  <script type="module" src="{assets}app.js?v=4"></script>
 </body>
 </html>
 '''
@@ -73,6 +73,7 @@ with sync_playwright() as playwright:
         }""")
         output[file] = template(url, file, body)
     for file, html in output.items():
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(html)
     browser.close()
 
