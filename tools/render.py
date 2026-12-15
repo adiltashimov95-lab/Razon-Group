@@ -37,10 +37,11 @@ def template(url, file, body):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
+  <link rel="stylesheet" href="{assets}wagons.css">
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?seo=1"></script>
+  <script type="module" src="{assets}app.js?v=3"></script>
 </body>
 </html>
 '''

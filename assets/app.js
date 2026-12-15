@@ -1,10 +1,10 @@
-import pageMetadata from "./pages.js";
+import pageMetadata from "./pages.js?v=3";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js?privacy=2";
+import copyRu from "./content.js?v=3";
 import {
   a as iu,
   r as le,
@@ -12997,14 +12997,6 @@ const $m = [
       note: copyRu.pages_021,
     },
     {
-      slug: "career",
-      title: copyRu.pages_022,
-      eyebrow: copyRu.pages_023,
-      description: copyRu.pages_024,
-      items: [copyRu.pages_025, copyRu.pages_026, copyRu.pages_027],
-      note: copyRu.pages_028,
-    },
-    {
       slug: "contacts",
       title: copyRu.pages_029,
       eyebrow: copyRu.pages_030,
@@ -13784,56 +13776,59 @@ function gg({ className: e }) {
     ],
   });
 }
-function yg({ variant: e, className: t }) {
-  const r = {
-    "grain-hopper": "M3 8h18l-2 8H5L3 8Z",
-    gondola: "M3 8h18v8H3V8Z",
-    boxcar: "M3 7h18v9H3V7Z",
-    tank: "M6 7h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8Z",
-    flat: "M2 11h20v3H2v-3Z",
-    "container-flat": "M2 11h20v3H2v-3Z",
-    "mineral-hopper": "M4 7h16l-2 9H6L4 7Z",
-    "cement-hopper": "M5 6h14l-1 10H6L5 6Z",
-  }[e];
+const wagonProfiles = {
+  "grain-hopper": {
+    body: "M8 11L15 7H85L92 11V19L79 31H21L8 19Z",
+    details: "M8 12H92M17 7V4H83V7M17 13L26 31M29 13L34 31M42 13L44 31M58 13L56 31M71 13L66 31M83 13L74 31M35 33H43M57 33H65",
+  },
+  gondola: {
+    body: "M6 12H94V31H6Z",
+    details: "M5 11H95M6 28H94M10 13V28M20 13V28M30 13V28M40 13V28M50 13V28M60 13V28M70 13V28M80 13V28M90 13V28",
+  },
+  boxcar: {
+    body: "M7 10Q10 6 17 6H83Q90 6 93 10V31H7Z",
+    details: "M7 11H93M14 11V30M24 11V30M34 11V30M66 11V30M76 11V30M86 11V30M39 30V13H61V30M50 14V30M46 22H54M10 16H19M81 16H90",
+  },
+  tank: {
+    body: "M18 9H82A11 11 0 0 1 82 31H18A11 11 0 0 1 18 9Z",
+    details: "M17 10Q12 20 17 30M83 10Q88 20 83 30M27 10V30M73 10V30M45 9V5H55V9M38 9V3H62V9M46 10V31M54 10V31M46 15H54M46 20H54M46 25H54",
+  },
+  flat: {
+    body: "M5 22H95V31H5Z",
+    details: "M5 15V30M95 15V30M7 26H93M10 22V31M29 22V31M50 22V31M71 22V31M90 22V31M17 20V22M83 20V22",
+  },
+  "container-flat": {
+    body: "M6 28H94V31H6ZM15 8H68V27H15Z",
+    details: "M20 11V24M26 11V24M32 11V24M38 11V24M44 11V24M50 11V24M56 11V24M62 11V24M8 28V24H11M72 28V24H75M91 28V24H94",
+  },
+  "mineral-hopper": {
+    body: "M9 12L20 6H80L91 12L81 27H19ZM26 27L32 33H40L45 27M55 27L60 33H68L74 27",
+    details: "M10 12H90M22 6V3H34V6M44 6V3H56V6M66 6V3H78V6M20 12L29 27L38 12L50 27L62 12L71 27L80 12M50 12V26",
+  },
+  "cement-hopper": {
+    body: "M15 10Q17 7 24 7H76Q83 7 85 10V19L75 32H68L60 20L54 32H46L40 20L32 32H25L15 19Z",
+    details: "M15 12H85M15 19H85M40 12V20M60 12V20M23 7V4H32V7M46 7V4H54V7M68 7V4H77V7M10 10V31M10 14H15M10 19H15M10 24H19",
+  },
+};
+
+function WagonIcon({ variant }) {
+  const profile = wagonProfiles[variant];
   return f.jsxs("svg", {
-    viewBox: "0 0 24 24",
-    className: t,
-    "aria-hidden": "true",
+    viewBox: "0 0 100 46",
+    className: "wagon-profile",
+    "aria-hidden": true,
+    stroke: "currentColor",
+    strokeWidth: 2.3,
+    strokeLinejoin: "round",
+    strokeLinecap: "round",
     fill: "none",
     children: [
-      f.jsx("path", {
-        d: r ?? "M3 8h18v8H3V8Z",
-        stroke: "currentColor",
-        strokeWidth: "1.3",
-        strokeLinejoin: "round",
-      }),
-      f.jsx("path", {
-        d: "M6 19a1.6 1.6 0 1 0 0-.1M17 19a1.6 1.6 0 1 0 0-.1",
-        stroke: "currentColor",
-        strokeWidth: "1.3",
-      }),
-      f.jsx("circle", {
-        cx: "6",
-        cy: "19",
-        r: "1.5",
-        stroke: "currentColor",
-        strokeWidth: "1.2",
-      }),
-      f.jsx("circle", {
-        cx: "17.5",
-        cy: "19",
-        r: "1.5",
-        stroke: "currentColor",
-        strokeWidth: "1.2",
-      }),
-      e === "container-flat"
-        ? f.jsx("path", {
-            d: "M7 11V7h10v4",
-            stroke: "currentColor",
-            strokeWidth: "1.2",
-            strokeLinejoin: "round",
-          })
-        : null,
+      f.jsx("path", { d: profile.body, fill: "currentColor", fillOpacity: 0.12 }),
+      f.jsx("path", { d: profile.details, strokeWidth: 1.8 }),
+      f.jsx("path", { d: "M5 33H95M2 35H6M94 35H98M11 35L16 39H26L31 35M69 35L74 39H84L89 35M42 36H58" }),
+      [15, 27, 73, 85].map((cx) =>
+        f.jsx("circle", { cx, cy: 39, r: 4.2, strokeWidth: 3 }, cx),
+      ),
     ],
   });
 }
@@ -13895,13 +13890,7 @@ function If({ value: e, onChange: t }) {
                 : "bg-white text-ink hover:bg-mist",
             ),
             children: [
-              f.jsx(yg, {
-                variant: a.id,
-                className: Ae(
-                  "h-7 w-7 shrink-0",
-                  o ? "text-brand-ochre" : "text-brand-navy/55",
-                ),
-              }),
+              f.jsx(WagonIcon, { variant: a.id }),
               f.jsx("span", {
                 className: "font-display text-[14px] font-medium leading-5",
                 children: a.name,
@@ -15302,13 +15291,11 @@ function CompanyPage({ page }) {
   const contacts = page.slug === "contacts";
   const label = {
     news: "Уточнить информацию",
-    career: "Написать о сотрудничестве",
     vacancies: "Отправить резюме",
     documents: "Запросить документы",
   }[page.slug];
   const title = {
     news: "Обновления",
-    career: "Направления работы",
     vacancies: "Специализации",
     documents: "Документы по запросу",
   }[page.slug];
