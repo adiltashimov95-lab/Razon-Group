@@ -5847,3 +5847,35 @@ footer p[class*="text-white/45"],
 footer p[class*="text-white/50"] {
   color: #b8c8d3;
 }
+
+/* Align the visible wordmark with the phone and email above it. */
+header .shell:has(> .rg-mobile) > a:first-child {
+  width: min(225px, calc(100vw - 267px));
+  display: flex;
+}
+header .shell:has(> .rg-mobile) > a:first-child > span {
+  width: 100%;
+  aspect-ratio: 579 / 119;
+  position: relative;
+  overflow: hidden;
+}
+header .shell:has(> .rg-mobile) > a:first-child img {
+  position: absolute;
+  width: 103.8%;
+  height: auto;
+  left: -0.52%;
+  top: -30.25%;
+}
+@media (max-width: 410px) {
+  header .shell:has(> .rg-mobile) > a:first-child { width: calc(100vw - 218px); }
+}
+@media (max-width: 350px) {
+  header .shell:has(> .rg-mobile) > a:first-child { width: calc(100vw - 128px); }
+}
+@media (min-width: 1024px) {
+  header .shell:has(> .rg-mobile) > a:first-child { width: 252px; }
+}
+@media (min-width: 1024px) and (max-width: 1089px) {
+  header .shell:has(> .rg-mobile) > nav .px-3 { padding-inline: 6px; }
+  header .shell:has(> .rg-mobile) { gap: 12px; }
+}
