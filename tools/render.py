@@ -1,0 +1,84 @@
+"""Run from the repository root with Python Playwright and Chromium after changing pages or content."""
+import json
+import mimetypes
+import os
+from html import escape
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+base = os.getenv("SITE_URL", "https://adiltashimov95-lab.github.io/Razon-Group/").rstrip("/") + "/"
+pages = json.loads(Path("assets/pages.js").read_text().removeprefix("export default ").strip().rstrip(";"))
+urls = {}
+for route, meta in pages.items():
+    folder = route.strip("/")
+    url = base + (folder + "/" if folder else "")
+    urls[url] = Path(folder) / "index.html"
+
+def serve(request):
+    url = request.request.url.split("?")[0]
+    if url in urls:
+        return request.fulfill(content_type="text/html", body=template(url, urls[url], ""))
+    elif url.startswith(base + "assets/"):
+        file = Path(url[len(base):])
+    else:
+        return request.abort()
+    request.fulfill(path=file, content_type=mimetypes.guess_type(file)[0] or "application/octet-stream")
+
+def template(url, file, body):
+    meta = pages["/" + url[len(base):].strip("/")]
+    assets = "../" * len(file.parent.parts) + "assets/"
+    return f'''<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(meta["title"])}</title>
+  <meta name="description" content="{escape(meta["description"])}">
+  <link rel="canonical" href="{escape(url)}">
+  <link rel="icon" href="{assets}images/favicon-razon.png">
+  <link rel="stylesheet" href="{assets}styles.css">
+</head>
+<body>
+  <div id="root">{body}</div>
+  <script type="module" src="{assets}app.js?seo=1"></script>
+</body>
+</html>
+'''
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    page = browser.new_page()
+    page.route("**/*", serve)
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    output = {}
+    for url, file in urls.items():
+        page.goto(url)
+        page.wait_for_selector("main h1", timeout=4000)
+        assert not errors, errors
+        body = page.locator("#root").evaluate("""root => {
+          const copy = root.cloneNode(true);
+          for (const form of copy.querySelectorAll('form')) {
+            const link = document.createElement('a');
+            link.href = 'mailto:info@razongroup.kz';
+            link.className = 'btn btn-accent';
+            link.textContent = 'Написать на info@razongroup.kz';
+            form.replaceWith(link);
+          }
+          for (const a of copy.querySelectorAll('a[href]')) {
+            if (a.origin === location.origin && !a.pathname.endsWith('/')) a.pathname += '/';
+          }
+          return copy.innerHTML;
+        }""")
+        output[file] = template(url, file, body)
+    for file, html in output.items():
+        file.write_text(html)
+    browser.close()
+
+locations = "\n".join(f"  <url><loc>{escape(url)}</loc></url>" for url in sorted(urls))
+Path("sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{locations}
+</urlset>
+''')
+Path("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")

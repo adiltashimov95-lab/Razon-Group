@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adiltashimov95-lab.github.io/Razon-Group/sitemap.xml

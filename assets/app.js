@@ -1,3 +1,4 @@
+import pageMetadata from "./pages.js";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
@@ -12578,7 +12579,9 @@ const $m = [
       title: copyRu.services_005,
       card: copyRu.services_006,
       lead: copyRu.services_007,
-      paragraphs: [copyRu.services_008, copyRu.services_009],
+      paragraphs: [copyRu.services_008, copyRu.services_009,
+        "В запросе на расчёт укажите станции отправления и назначения, груз, вес партии и дату погрузки. Если вагоны предоставляет грузоотправитель, сообщите об этом, чтобы мы учли это при расчёте ставки.",
+      ],
       scope: [
         {
           title: copyRu.services_010,
@@ -12608,7 +12611,9 @@ const $m = [
       title: copyRu.services_020,
       card: copyRu.services_021,
       lead: copyRu.services_022,
-      paragraphs: [copyRu.services_023, copyRu.services_024],
+      paragraphs: [copyRu.services_023, copyRu.services_024,
+        "Для перевозки зерна или масличных культур укажите культуру, массу партии, станцию погрузки и желаемую дату подачи. Если нужен зерновоз определённого объёма, укажите вместимость кузова в кубометрах. Мы проверим возможность подачи на вашу станцию.",
+      ],
       scope: [
         {
           title: copyRu.services_025,
@@ -12708,7 +12713,9 @@ const $m = [
       title: copyRu.services_069,
       card: copyRu.services_070,
       lead: copyRu.services_071,
-      paragraphs: [copyRu.services_072, copyRu.services_073],
+      paragraphs: [copyRu.services_072, copyRu.services_073,
+        "Для расчёта транзита через Казахстан сообщите станции отправления и назначения, наименование груза, вес и тип вагона или контейнера. Если пограничные переходы уже согласованы, укажите их в запросе. По этим данным мы уточним маршрут и необходимость перегруза.",
+      ],
       scope: [
         {
           title: copyRu.services_074,
@@ -16165,17 +16172,15 @@ const Mg = () => {
   const { pathname: e, hash: t } = $i();
   return (
     le.useEffect(() => {
-      const heading = document.querySelector("main h1")?.textContent;
-      document.title =
-        e === "/"
-          ? "Razon Group — Железнодорожные грузоперевозки"
-          : (heading || "Перевозки") + " | Razon Group";
-      const desc = document.querySelector('meta[name="description"]');
-      if (desc)
-        desc.content =
-          ng(e.split("/")[1])?.description ||
-          Zr.find((service) => e.split("/")[2] === service.slug)?.lead ||
-          (e.startsWith("/services") ? copyRu.details_006 : copyRu.home_015);
+      const path = e.replace(/\/$/, "") || "/";
+      const page = pageMetadata[path];
+      if (page) {
+        document.title = page.title;
+        document.querySelector('meta[name="description"]').content = page.description;
+        const canonical = document.querySelector('link[rel="canonical"]');
+        const base = new URL("../", import.meta.url);
+        if (canonical) canonical.href = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
+      }
       if (t) {
         const r = document.getElementById(t.slice(1));
         if (r) {
