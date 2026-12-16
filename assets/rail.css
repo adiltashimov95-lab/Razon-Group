@@ -1,0 +1,30 @@
+.rail-link{display:block;position:relative;padding:16px 20px;background:#ba873d;color:#081f36;font-weight:600}
+.rail-link:hover,.rail-controls button:hover{background:#e0bd7d;color:#081f36}
+.rail-wrap{padding-block:32px 64px;color:#10243b}
+.rail-frame{background:#e9f0f4}
+.rail-controls,.rail-caption,.rail-quote{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rail-controls{padding:10px;background:#10243b;color:white}
+.rail-controls button{border:1px solid #7891a3;padding:8px 12px;min-width:42px;min-height:42px;font-size:15px}
+.rail-controls button:nth-child(-n+2){font:22px/1 sans-serif}
+.rail-controls button:last-child{margin-left:auto}
+.rail-controls button:disabled{opacity:.45}
+.rail-area{overflow:auto;max-height:72vh;cursor:grab;user-select:none}
+.rail-area:active{cursor:grabbing}
+.rail-sheet{position:relative;aspect-ratio:1414/1000;max-width:24576px}
+.rail-sheet img{width:100%;height:100%;pointer-events:none}
+.rail-sheet img+img{position:absolute;width:25%;height:25%}
+.rail-full{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column}
+.rail-full .rail-area{max-height:none;flex:1}
+.rail-caption,.rail-quote{justify-content:space-between;padding-block:20px;gap:16px}
+.rail-caption span{font-size:14px;color:#4a6272}
+.rail-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;padding-block:28px;border-top:1px solid #d2dee2}
+.rail-notes h2{font-size:22px;font-weight:600;margin-bottom:10px;line-height:1.25}
+.rail-notes p,.rail-quote p{line-height:1.65;max-width:65ch}
+.rail-quote{border-top:2px solid #ba873d}
+@media(max-width:500px){.rail-controls{gap:4px;padding:6px}.rail-controls button{padding:6px;min-width:34px;font-size:13px}.rail-wrap{padding-top:16px}}
+.rail-fit .rail-sheet{margin:auto;max-width:101.7vh}
+.rail-full .rail-fit{display:flex;align-items:center}
+.rail-full .rail-fit .rail-sheet{max-width:calc(141.3dvh - 94px);flex:none}
+.rail-area:not(.rail-fit){height:72vh}
+.rail-full .rail-area:not(.rail-fit){height:auto;min-height:0}
+.rail-wrap .rail-sheet img{max-width:none}

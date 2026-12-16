@@ -3,7 +3,7 @@ function total(event) {
   if (!['razongroup.kz','www.razongroup.kz'].includes(location.hostname)) return;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = path.endsWith('/') || path === '/privacy.html' ? path : path + '/';
-  if (!/^\/(?:privacy\.html|contacts\/|documents\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/.test(page)) return;
+  if (!/^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/.test(page)) return;
   if (event === 'view') {
     if (counted === page) return;
     counted = page;

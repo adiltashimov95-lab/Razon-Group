@@ -1,7 +1,7 @@
-import { updateSearchData } from "./seo.js?v=11";
+import { updateSearchData } from "./seo.js?v=12";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
-import pageMetadata from "./pages.js?v=9";
+import pageMetadata from "./pages.js?v=10";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
@@ -13869,6 +13869,7 @@ function gg({ className: e }) {
           }),
         ],
       }),
+      f.jsx(se,{to:railPath,className:"rail-link",children:railName+" →"}),
     ],
   });
 }
@@ -15370,6 +15371,7 @@ function CompanyPage({ page }) {
             { className: "rg-data" },
             rgElement("h2", null, title),
             rgElement("p", null, page.note),
+            page.slug === "documents" && rgElement(se,{to:railPath,className:"rail-link"},railName+" →"),
             page.slug !== "news" &&
               page.items.map((item) =>
                 rgElement("div", { className: "rg-item", key: item }, item),
@@ -15404,6 +15406,100 @@ function CompanyPage({ page }) {
     ),
   );
 }
+const railPath = "/karta-zheleznyh-dorog-kazahstana/";
+const railName = "Карта железных дорог Казахстана";
+function RailMap() {
+  const h = rgElement, area = le.useRef(), sheet = le.useRef(), drag = le.useRef();
+  const [full,setFull] = le.useState(false);
+  const [level,setLevel] = le.useState(0);
+  const [tiles,setTiles] = le.useState([]);
+  const dir = siteBase + "/assets/rail/";
+  function refresh() {
+    const v = area.current, s = sheet.current;
+    if (!v || !s) return;
+    const ids = [];
+    if (s.clientWidth > 1500 || level) {
+      for (let i=0;i<16;i++) {
+        const x=i%4, y=Math.floor(i/4), w=s.clientWidth/4, k=s.clientHeight/4;
+        if (x*w<v.scrollLeft+v.clientWidth && (x+1)*w>v.scrollLeft &&
+            y*k<v.scrollTop+v.clientHeight && (y+1)*k>v.scrollTop) ids.push(i);
+      }
+    }
+    setTiles(prev=>prev.join()===ids.join()?prev:ids);
+  }
+  le.useEffect(()=>{
+    const ro=new ResizeObserver(refresh);
+    ro.observe(area.current);
+    ro.observe(sheet.current);
+    function close(e){if(e.key==="Escape")setFull(false)}
+    document.addEventListener("keydown",close);
+    const old=document.body.style.overflow;
+    if(full)document.body.style.overflow="hidden";
+    return ()=>{ro.disconnect();document.removeEventListener("keydown",close);document.body.style.overflow=old};
+  },[full,level]);
+  function zoom(next) {
+    const v=area.current, s=sheet.current;
+    const cx=v.clientWidth>=s.clientWidth ? .5 : (v.scrollLeft+v.clientWidth/2)/s.clientWidth;
+    const cy=v.clientHeight>=s.clientHeight ? .5 : (v.scrollTop+v.clientHeight/2)/s.clientHeight;
+    setLevel(next);
+    requestAnimationFrame(()=>{
+      v.scrollLeft=cx*s.clientWidth-v.clientWidth/2;
+      v.scrollTop=cy*s.clientHeight-v.clientHeight/2;
+      refresh();
+    });
+  }
+  function control(label,fn,disabled=false,title=label) {
+    return h("button",{type:"button",onClick:fn,disabled,title,"aria-label":title},label);
+  }
+  return h("div",{className:"rg-page"},
+    h("section",{className:"bg-brand-navy text-white"},
+      h("div",{className:"shell rg-intro"},
+        h("nav",{"aria-label":"Хлебные крошки"},h(se,{to:"/"},"Главная")," / ",h(se,{to:"/#geography"},"География")," / Карта ЖД"),
+        h("h1",null,railName+" со станциями"),
+        h("p",null,"Схема на 1 января 2024 года. Увеличьте карту, чтобы прочитать названия станций и расстояния между ними."))),
+    h("div",{className:"shell rail-wrap"},
+      h("figure",{className:"rail-frame"+(full?" rail-full":"")},
+        h("div",{className:"rail-controls"},
+          control("−",()=>zoom(level-1),!level,"Уменьшить"),
+          control("+",()=>zoom(level+1),level>=Math.ceil(Math.log2(12288/(area.current?.clientWidth||320))),"Увеличить"),
+          control("Вся карта",()=>zoom(0)),
+          control(full?"Свернуть":"На весь экран",()=>setFull(!full))),
+        h("div",{className:"rail-area"+(level?"":" rail-fit"),ref:area,tabIndex:0,onScroll:refresh,
+          "aria-label":"Карта с прокруткой",role:"region",
+          onPointerDown:e=>{
+            if(e.pointerType!=="mouse"||e.button!==0)return;
+            const v=e.currentTarget;
+            v.setPointerCapture(e.pointerId);
+            drag.current=[e.clientX+v.scrollLeft,e.clientY+v.scrollTop];
+          },
+          onPointerMove:e=>{
+            if(!drag.current)return;
+            e.currentTarget.scrollTo(drag.current[0]-e.clientX,drag.current[1]-e.clientY);
+          },onLostPointerCapture:()=>{drag.current=null},
+          onDoubleClick:e=>{
+            const b=sheet.current.getBoundingClientRect();
+            const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+            if(b.width>=12288)return;
+            setLevel(level+1);
+            requestAnimationFrame(()=>{
+              const v=area.current,s=sheet.current;
+              v.scrollTo(s.clientWidth*x-v.clientWidth/2,s.clientHeight*y-v.clientHeight/2);
+            });
+          }},
+          h("div",{className:"rail-sheet",ref:sheet,style:{width:100*2**level+"%"}},
+            h("img",{src:dir+"karta-zheleznyh-dorog-kazahstana.webp",alt:"Железные дороги Казахстана, узловые станции и пограничные переходы на 01.01.2024",draggable:false}),
+            ...tiles.map(i=>h("img",{key:i,alt:"",draggable:false,src:dir+i+".webp",style:{left:i%4*25+"%",top:Math.floor(i/4)*25+"%"}}))))),
+      h("div",{className:"rail-caption"},
+        h("span",null,"Масштаб оригинала 1 : 2 000 000 · Технический центр, А. Ж. Мурзагалиев"),
+        h("a",{className:"btn btn-navy",href:siteBase+"/rail-map.php",download:"karta-zheleznyh-dorog-kazahstana-2024.pdf"},"Скачать PDF · 15,5 МБ ↓")),
+      h("div",{className:"rail-notes"},
+        h("section",null,h("h2",null,"Как читать схему"),
+          h("p",null,"Треугольник обозначает узловую станцию, квадрат — внеклассную, круг — другие станции. Цифры в кружках показывают число путей. Жёлтым выделены электрифицированные участки, чёрным пунктиром — проектируемые линии.")),
+        h("section",null,h("h2",null,"Где искать пограничные станции"),
+          h("p",null,"На востоке, у границы с Китаем, найдите Достык и Алтынколь. На юге, в направлении Узбекистана, — Сарыагаш. Для ориентира в центре страны используйте Астану и Караганду, на западе — Актобе и Атырау."))),
+      h("div",{className:"rail-quote"},h("p",null,"Планируете отправку груза? Укажите станции отправления и назначения, груз и вес. Проверим маршрут и рассчитаем ставку."),h(se,{to:"/#request",className:"btn btn-accent"},"Рассчитать перевозку →"))));
+}
+
 function Og() {
   const { section: e } = Tc(),
     t = ng(e);
@@ -16083,6 +16179,7 @@ function Dg() {
                       children: copyRu.footer_024,
                     }),
                   }),
+                  f.jsx("li",{children:f.jsx(se,{to:railPath,className:"text-[13.5px] leading-5 text-white/70 transition-colors hover:text-white",children:railName})}),
                   Ui.map((e) =>
                     f.jsx(
                       "li",
@@ -16242,6 +16339,7 @@ const hw = () =>
             f.jsx(Mt, { path: "/", element: f.jsx(Sg, {}) }),
             f.jsx(Mt, { path: "/services", element: f.jsx(kg, {}) }),
             f.jsx(Mt, { path: "/services/:slug", element: f.jsx(jg, {}) }),
+            f.jsx(Mt, { path: railPath, element: f.jsx(RailMap, {}) }),
             f.jsx(Mt, { path: "/:section", element: f.jsx(Og, {}) }),
             f.jsx(Mt, { path: "*", element: f.jsx(uw, {}) }),
           ],

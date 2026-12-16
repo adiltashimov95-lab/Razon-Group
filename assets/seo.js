@@ -1,6 +1,6 @@
 export function updateSearchData(path, page, base, company, service) {
   if (["razongroup.kz","www.razongroup.kz"].includes(location.hostname)) {
-    import("./analytics.js?v=3").then(m => m.visit()).catch(() => {});
+    import("./analytics.js?v=4").then(m => m.visit()).catch(() => {});
   }
   const url = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
   const home = base.href;
@@ -30,7 +30,7 @@ export function updateSearchData(path, page, base, company, service) {
   if (!node.isConnected) document.head.append(node);
   const tags = { "og:title": page.title, "og:description": page.description, "og:url": url,
     "og:type": "website", "og:site_name": "Razon Group",
-    "og:image": new URL("assets/images/hero.webp", base).href };
+    "og:image": new URL(page.image || "assets/images/hero.webp", base).href };
   for (const [property,content] of Object.entries(tags)) {
     const tag = document.querySelector('meta[property="' + property + '"]') || document.createElement("meta");
     tag.setAttribute("property",property);
