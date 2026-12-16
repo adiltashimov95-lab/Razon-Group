@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-base = os.getenv("SITE_URL", "https://adiltashimov95-lab.github.io/Razon-Group/").rstrip("/") + "/"
+base = os.getenv("SITE_URL", "https://razongroup.kz/").rstrip("/") + "/"
 pages = json.loads(Path("assets/pages.js").read_text().removeprefix("export default ").strip().rstrip(";"))
 urls = {}
 for route, meta in pages.items():
@@ -42,7 +42,7 @@ def template(url, file, body, search_tags=""):
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=13"></script>
+  <script type="module" src="{assets}app.js?v=14"></script>
 </body>
 </html>
 '''

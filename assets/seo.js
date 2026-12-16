@@ -1,6 +1,6 @@
 export function updateSearchData(path, page, base, company, service) {
   if (["razongroup.kz","www.razongroup.kz"].includes(location.hostname)) {
-    import("./analytics.js").then(m => m.visit()).catch(() => {});
+    import("./analytics.js?v=2").then(m => m.visit()).catch(() => {});
   }
   const url = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
   const home = base.href;

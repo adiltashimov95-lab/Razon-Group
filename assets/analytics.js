@@ -1,5 +1,6 @@
-const key = 'rg:analytics:1';
+const key = 'rg:analytics:2';
 const id = 'G-F69L4G005P';
+const counter = 115137674;
 let choice, last, started = false;
 try { choice = localStorage.getItem(key); } catch {}
 function save(value) {
@@ -22,8 +23,18 @@ function sendPage() {
     tag.referrerPolicy = 'origin';
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(tag);
+    window.ym = function() { (window.ym.a ||= []).push(arguments); };
+    window.ym.l = Date.now();
+    window.ym(counter, 'init', {defer:true, webvisor:false, clickmap:false,
+      trackLinks:false, accurateTrackBounce:false, url, referrer:''});
+    const metrika = document.createElement('script');
+    metrika.async = true;
+    metrika.referrerPolicy = 'origin';
+    metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
+    document.head.append(metrika);
   }
   gtag('event','page_view',{page_location:url,page_title:document.title,page_referrer:last || ''});
+  window.ym(counter, 'hit', url, {title:document.title, referer:last || ''});
   last = url;
 }
 export function visit() {
@@ -41,7 +52,7 @@ export function visit() {
   box.id = 'rg-choice';
   box.setAttribute('aria-label','Настройки статистики');
   box.style.cssText = 'position:fixed;z-index:1100;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(376px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;background:#10243b;color:white;border-top:3px solid #bd8838;box-shadow:0 4px 18px #0003;font:14px/1.45 system-ui';
-  box.innerHTML = 'Разрешить Google Аналитике использовать cookie для статистики посещений? <a style="color:#fff;text-decoration:underline" href="/privacy.html#analytics">Подробнее</a><div style="display:flex;gap:10px;margin-top:10px"></div>';
+  box.innerHTML = 'Разрешить Google Аналитике и Яндекс Метрике использовать cookie для статистики посещений? <a style="color:#fff;text-decoration:underline" href="/privacy.html#analytics">Подробнее</a><div style="display:flex;gap:10px;margin-top:10px"></div>';
   for(const [value,label] of [['yes','Разрешить'],['no','Отказаться']]) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -65,5 +76,10 @@ window.addEventListener('storage', event => {
   choice = event.newValue;
   window["ga-disable-" + id] = choice !== "yes";
   document.getElementById("rg-choice")?.remove();
+  if (choice !== 'yes' && started) {
+    window.ym(counter, 'destruct');
+    started = false;
+    last = undefined;
+  }
   if (!settings) visit();
 });

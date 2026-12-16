@@ -1,4 +1,4 @@
-import { updateSearchData } from "./seo.js?v=9";
+import { updateSearchData } from "./seo.js?v=10";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
 import pageMetadata from "./pages.js?v=9";
