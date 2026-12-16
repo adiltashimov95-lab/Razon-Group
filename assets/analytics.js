@@ -1,3 +1,26 @@
+let counted;
+function total(event) {
+  if (!['razongroup.kz','www.razongroup.kz'].includes(location.hostname)) return;
+  const path = location.pathname.replace(/\/index\.html$/, '/');
+  const page = path.endsWith('/') || path === '/privacy.html' ? path : path + '/';
+  if (!/^\/(?:privacy\.html|contacts\/|documents\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/.test(page)) return;
+  if (event === 'view') {
+    if (counted === page) return;
+    counted = page;
+  }
+  fetch('/totals.php', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    keepalive:true, body:event + ' ' + page}).catch(()=>{});
+}
+document.addEventListener('click', e=>{
+  const link = e.target.closest?.('a[href]');
+  if (!link) return;
+  const type = {'wa.me':'whatsapp','www.instagram.com':'instagram'}[link.hostname] ||
+    {'tel:':'phone','mailto:':'email'}[link.protocol];
+  if (type) total(type);
+},true);
+window.addEventListener('rg-accepted', e => {
+  if (['request','message'].includes(e.detail)) total(e.detail);
+});
 const key = 'rg:analytics:2';
 const id = 'G-F69L4G005P';
 const counter = 115137674;
@@ -46,27 +69,14 @@ export function visit() {
     link.style.cssText = "display:block;text-decoration:underline;color:#bccad6";
     footer.append(link);
   }
-  if (choice) return sendPage();
-  if (document.getElementById('rg-choice')) return;
-  const box = document.createElement('aside');
-  box.id = 'rg-choice';
-  box.setAttribute('aria-label','Настройки статистики');
-  box.style.cssText = 'position:fixed;z-index:1100;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(376px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;background:#10243b;color:white;border-top:3px solid #bd8838;box-shadow:0 4px 18px #0003;font:14px/1.45 system-ui';
-  box.innerHTML = 'Разрешить Google Аналитике и Яндекс Метрике использовать cookie для статистики посещений? <a style="color:#fff;text-decoration:underline" href="/privacy.html#analytics">Подробнее</a><div style="display:flex;gap:10px;margin-top:10px"></div>';
-  for(const [value,label] of [['yes','Разрешить'],['no','Отказаться']]) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = label;
-    btn.style.cssText = 'flex:1;padding:10px 3px;border:1px solid #d1ab68;color:white;background:transparent;font:inherit;cursor:pointer';
-    btn.onclick = () => { save(value); box.remove(); sendPage(); };
-    box.lastElementChild.append(btn);
-  }
-  document.body.append(box);
+  total('view');
+  sendPage();
 }
 const settings = document.getElementById('rg-settings');
 if (settings) {
+  total('view');
   const status = settings.querySelector('output');
-  function show() { status.textContent = choice === 'yes' ? 'Статистика разрешена.' : 'Статистика отключена.'; }
+  function show() { status.textContent = choice === 'yes' ? 'Google и Яндекс подключены для основных страниц.' : 'Google и Яндекс отключены.'; }
   settings.querySelector('button').onclick = () => { save('no'); show(); };
   settings.querySelector('button:last-of-type').onclick = () => { save('yes'); show(); };
   show();
@@ -75,7 +85,6 @@ window.addEventListener('storage', event => {
   if(event.key !== key && event.key !== null) return;
   choice = event.newValue;
   window["ga-disable-" + id] = choice !== "yes";
-  document.getElementById("rg-choice")?.remove();
   if (choice !== 'yes' && started) {
     window.ym(counter, 'destruct');
     started = false;

@@ -1,4 +1,4 @@
-import { updateSearchData } from "./seo.js?v=10";
+import { updateSearchData } from "./seo.js?v=11";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
 import pageMetadata from "./pages.js?v=9";
@@ -15250,6 +15250,7 @@ function MailDraft({ data }) {
       });
       if (!response.ok || !(await response.json()).accepted) throw Error();
       setResult("sent");
+      window.dispatchEvent(new CustomEvent('rg-accepted',{detail:data.from?'request':'message'}));
     } catch {
       setResult("failed");
     }
