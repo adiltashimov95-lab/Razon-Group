@@ -14005,7 +14005,7 @@ function If({ value: e, onChange: t, onPreview, preview }) {
   });
 }
 const Vn = {
-    hero: siteBase + "/assets/images/hero.webp?v=6",
+    hero: siteBase + "/assets/images/hero.webp?v=7",
     rollingStock: siteBase + "/assets/images/rolling-stock.webp",
     containerTerminal: siteBase + "/assets/images/container-terminal.webp",
     forwardingDesk: siteBase + "/assets/images/forwarding-desk.webp",
@@ -14089,7 +14089,8 @@ function Sg() {
         children: [
           f.jsx("img", {
             src: Vn.hero,
-            style: { objectPosition: "87% 22%" },
+            fetchPriority: "high",
+            style: { objectPosition: "88% 16%" },
             alt: copyRu.home_012,
             className:
               "absolute inset-0 h-full w-full object-cover object-[62%_center]",
