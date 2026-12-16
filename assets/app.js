@@ -15235,9 +15235,37 @@ function MailDraft({ data }) {
       setState("Выделите и скопируйте текст ниже");
     }
   }
+  const [result, setResult] = le.useState("ready");
+  async function send(event) {
+    event.preventDefault();
+    if (result === "sending") return;
+    const form = new FormData(event.currentTarget);
+    setResult("sending");
+    try {
+      const response = await fetch(siteBase + "/send.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({...data, consent:form.has("consent"), website:form.get("website")}),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok || !(await response.json()).accepted) throw Error();
+      setResult("sent");
+    } catch {
+      setResult("failed");
+    }
+  }
+  if (result === "sent") return rgElement("p", {role:"status"}, "Обращение принято к отправке на info@razongroup.kz.");
   return rgElement(
-    "div",
-    { className: "rg-draft" },
+    "form",
+    {className:"rg-draft", onSubmit:send},
+    rgElement("input", {type:"text",name:"website",hidden:true, tabIndex:-1, autoComplete:"off"}),
+    rgElement("label", {style:{fontSize:13, lineHeight:1.5, width:"100%"}},
+      rgElement("input",{type:"checkbox",name:"consent",required:true}),
+      " Согласен на обработку указанных данных ТОО «Razon Group» для ответа на обращение. ",
+      rgElement("a",{href:"/privacy.html",target:"_blank",rel:"noopener",style:{textDecoration:"underline"}},"Условия обработки данных")),
+    rgElement("button",{type:"submit",className:"btn btn-accent",disabled:result==="sending"},
+      result==="sending" ? "Отправляем…" : "Отправить"),
+    result==="failed" && rgElement("p",{role:"alert"},"Отправку подтвердить не удалось. Используйте почту или WhatsApp."),
     rgElement(
       "a",
       { className: "btn btn-accent", href: url },
