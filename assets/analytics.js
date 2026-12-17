@@ -1,9 +1,14 @@
 let counted;
-function total(event) {
-  if (!['razongroup.kz','www.razongroup.kz'].includes(location.hostname)) return;
+function publicPage() {
+  if (!['razongroup.kz', 'www.razongroup.kz'].includes(location.hostname)) return null;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = path.endsWith('/') || path === '/privacy.html' ? path : path + '/';
-  if (!/^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/.test(page)) return;
+  const allowed = /^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/;
+  return allowed.test(page) ? page : null;
+}
+function total(event) {
+  const page = publicPage();
+  if (!page) return;
   if (event === 'view') {
     if (counted === page) return;
     counted = page;
@@ -21,74 +26,188 @@ document.addEventListener('click', e=>{
 window.addEventListener('rg-accepted', e => {
   if (['request','message'].includes(e.detail)) total(e.detail);
 });
-const key = 'rg:analytics:2';
-const id = 'G-F69L4G005P';
-const counter = 115137674;
-let choice, last, started = false;
-try { choice = localStorage.getItem(key); } catch {}
-function save(value) {
-  choice = value;
-  try { localStorage.setItem(key, value); } catch {}
-}
-function gtag() { window.dataLayer.push(arguments); }
-function sendPage() {
-  if (choice !== 'yes') return;
-  const url = location.origin + location.pathname;
-  if (url === last) return;
-  if (!started) {
-    started = true;
-    window.dataLayer = window.dataLayer || [];
-    gtag('js', new Date());
-    gtag('config', id, { send_page_view:false, allow_google_signals:false,
-      allow_ad_personalization_signals:false, page_location:url, page_referrer:'' });
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.referrerPolicy = 'origin';
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    document.head.append(tag);
-    window.ym = function() { (window.ym.a ||= []).push(arguments); };
-    window.ym.l = Date.now();
-    window.ym(counter, 'init', {defer:true, webvisor:false, clickmap:false,
-      trackLinks:false, accurateTrackBounce:false, url, referrer:''});
-    const metrika = document.createElement('script');
-    metrika.async = true;
-    metrika.referrerPolicy = 'origin';
-    metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
-    document.head.append(metrika);
-  }
-  gtag('event','page_view',{page_location:url,page_title:document.title,page_referrer:last || ''});
-  window.ym(counter, 'hit', url, {title:document.title, referer:last || ''});
-  last = url;
-}
-export function visit() {
-  const footer = document.querySelector("footer > div:last-child p:first-child");
-  if (footer && !document.querySelector('footer a[href="/privacy.html#analytics"]')) {
-    const link = document.createElement("a");
-    link.href = "/privacy.html#analytics";
-    link.textContent = "Настройки статистики";
-    link.style.cssText = "display:block;text-decoration:underline;color:#bccad6";
-    footer.append(link);
-  }
-  total('view');
-  sendPage();
-}
+
+const preferenceKey = 'rg:analytics:2';
+const googleId = 'G-F69L4G005P';
+const yandexId = 115137674;
+const googleOptOut = 'ga-disable-' + googleId;
+const yandexOptOut = 'disableYaCounter' + yandexId;
 const settings = document.getElementById('rg-settings');
-if (settings) {
-  total('view');
-  const status = settings.querySelector('output');
-  function show() { status.textContent = choice === 'yes' ? 'Google и Яндекс подключены для основных страниц.' : 'Google и Яндекс отключены.'; }
-  settings.querySelector('button').onclick = () => { save('no'); show(); };
-  settings.querySelector('button:last-of-type').onclick = () => { save('yes'); show(); };
-  show();
-}
-window.addEventListener('storage', event => {
-  if(event.key !== key && event.key !== null) return;
-  choice = event.newValue;
-  window["ga-disable-" + id] = choice !== "yes";
-  if (choice !== 'yes' && started) {
-    window.ym(counter, 'destruct');
-    started = false;
-    last = undefined;
+const browserOptOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+const googleDisabledAtLoad = window[googleOptOut] === true;
+const yandexDisabledAtLoad = window[yandexOptOut] === true;
+
+function readChoice() {
+  try {
+    const value = localStorage.getItem(preferenceKey);
+    if (value === null || value === 'basic') return 'basic';
+    return value === 'yes' ? 'yes' : 'no';
+  } catch {
+    return 'no';
   }
-  if (!settings) visit();
+}
+
+let choice = readChoice();
+let googleConsent;
+let googlePausedBySite = false;
+let yandexPausedBySite = false;
+let yandexLibraryRequested = false;
+let yandexActive = false;
+let lastVisited;
+let previousUrl = '';
+let reported = false;
+
+function loadScript(src) {
+  const script = document.createElement('script');
+  script.async = true;
+  script.referrerPolicy = 'origin';
+  script.src = src;
+  document.head.append(script);
+}
+
+function gtag() { window.dataLayer.push(arguments); }
+
+function configureGoogle(mode, url) {
+  if (googleDisabledAtLoad || (window[googleOptOut] && !googlePausedBySite)) return;
+  if (mode === 'no') {
+    if (googleConsent !== undefined) {
+      window[googleOptOut] = true;
+      googlePausedBySite = true;
+      if (googleConsent === 'granted') gtag('consent', 'update', {analytics_storage: 'denied'});
+      googleConsent = 'denied';
+    }
+    return;
+  }
+  if (googlePausedBySite) {
+    window[googleOptOut] = false;
+    googlePausedBySite = false;
+  }
+  const consent = mode === 'yes' ? 'granted' : 'denied';
+  if (googleConsent === undefined) {
+    window.dataLayer = window.dataLayer || [];
+    gtag('consent', 'default', {
+      analytics_storage: consent, ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('js', new Date());
+    gtag('config', googleId, {
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: url, page_referrer: previousUrl
+    });
+    loadScript('https://www.googletagmanager.com/gtag/js?id=' + googleId);
+  } else if (consent !== googleConsent) {
+    gtag('consent', 'update', {analytics_storage: consent});
+  }
+  googleConsent = consent;
+}
+
+function configureYandex(mode, url) {
+  if (yandexDisabledAtLoad || (window[yandexOptOut] && !yandexPausedBySite)) return;
+  if (mode !== 'yes') {
+    if (yandexActive) {
+      window.ym(yandexId, 'destruct');
+      window[yandexOptOut] = true;
+      yandexPausedBySite = true;
+      yandexActive = false;
+    }
+    return;
+  }
+  if (yandexActive) return;
+  if (yandexPausedBySite) {
+    window[yandexOptOut] = false;
+    yandexPausedBySite = false;
+  }
+  if (!window.ym) {
+    window.ym = function () { (window.ym.a ||= []).push(arguments); };
+    window.ym.l = Date.now();
+  }
+  window.ym(yandexId, 'init', {
+    defer: true, webvisor: false, clickmap: false, trackLinks: false,
+    accurateTrackBounce: false, url, referrer: previousUrl
+  });
+  yandexActive = true;
+  if (!yandexLibraryRequested) {
+    yandexLibraryRequested = true;
+    loadScript('https://mc.yandex.ru/metrika/tag.js?id=' + yandexId);
+  }
+}
+
+function measure(page) {
+  if (!page) return;
+  const url = location.origin + page;
+  const mode = browserOptOut ? 'no' : choice;
+  if (url !== lastVisited) {
+    previousUrl = lastVisited || '';
+    lastVisited = url;
+    reported = false;
+  }
+  configureGoogle(mode, url);
+  configureYandex(mode, url);
+  if (reported || mode === 'no') return;
+  reported = true;
+  if (!window[googleOptOut] && googleConsent !== undefined) {
+    gtag('event', 'page_view', {
+      send_to: googleId, page_location: url, page_title: document.title, page_referrer: previousUrl
+    });
+  }
+  if (yandexDisabledAtLoad || (window[yandexOptOut] && !yandexPausedBySite)) return;
+  if (mode === 'yes') {
+    window.ym(yandexId, 'hit', url, {title: document.title, referer: previousUrl});
+  } else {
+    // Metrica's image counter uses the Referer for the viewed page.
+    // Supply only its public canonical path and omit cookies in both directions.
+    fetch('https://mc.yandex.ru/watch/' + yandexId, {
+      mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true,
+      referrer: url, referrerPolicy: 'no-referrer-when-downgrade',
+      headers: {Accept: 'image/gif,image/*;q=0.8'}
+    }).catch(() => {});
+  }
+}
+
+const statusMessages = {
+  basic: 'Включён базовый учёт просмотров в Google и Яндексе.',
+  yes: 'Включена расширенная статистика Google и Яндекса.',
+  no: 'Внешняя статистика отключена.'
+};
+
+function refreshSettings() {
+  if (!settings) return;
+  settings.querySelector('output').textContent = browserOptOut
+    ? 'Внешняя статистика отключена настройками приватности браузера.'
+    : statusMessages[choice];
+  for (const button of settings.querySelectorAll('button[data-choice]')) {
+    button.disabled = browserOptOut;
+    button.setAttribute('aria-pressed', String(button.dataset.choice === (browserOptOut ? 'no' : choice)));
+  }
+}
+
+export function visit() {
+  total('view');
+  measure(publicPage());
+}
+
+if (settings) {
+  for (const button of settings.querySelectorAll('button[data-choice]')) {
+    button.addEventListener('click', () => {
+      choice = button.dataset.choice;
+      let persisted = true;
+      try { localStorage.setItem(preferenceKey, choice); } catch { persisted = false; }
+      measure(publicPage());
+      refreshSettings();
+      if (!persisted) settings.querySelector('output').textContent += ' Выбор действует только до закрытия страницы.';
+    });
+  }
+  refreshSettings();
+}
+
+window.addEventListener('storage', event => {
+  if (event.key !== preferenceKey && event.key !== null) return;
+  choice = readChoice();
+  measure(publicPage());
+  refreshSettings();
 });
+
+// Count direct entries even before the main application is ready.
+// The router calls visit() again after navigation; measure() deduplicates the first render.
+visit();

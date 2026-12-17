@@ -40,10 +40,11 @@ def template(url, file, body, search_tags=""):
   <link rel="stylesheet" href="{assets}wagons.css?v=13">
   <link rel="stylesheet" href="{assets}rail.css">
   {search_tags}
+  <script type="module" src="{assets}analytics.js?v=5"></script>
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=17"></script>
+  <script type="module" src="{assets}app.js?v=18"></script>
 </body>
 </html>
 '''
@@ -69,7 +70,7 @@ with sync_playwright() as playwright:
             form.replaceWith(link);
           }
           for (const a of copy.querySelectorAll('a[href]')) {
-            if (a.origin === location.origin && !a.pathname.endsWith('/')) a.pathname += '/';
+            if (a.origin === location.origin && !a.pathname.endsWith('/') && !a.pathname.split('/').pop().includes('.')) a.pathname += '/';
           }
           return copy.innerHTML;
         }""")

@@ -7,11 +7,12 @@
 <section id="rg-settings">
 <h2 id="analytics">Статистика посещений</h2>
 <p>На хостинге автоматически суммируются просмотры страниц, нажатия на ссылки WhatsApp, телефона, почты и Instagram, а также принятые сайтом заявки и сообщения. В суточном отчёте остаются только путь страницы, тип действия и число срабатываний. Этот счётчик не использует cookie и не определяет уникальных посетителей.</p>
-<h3>Дополнительная статистика Google и Яндекса</h3>
-<p>Только с вашего разрешения мы подключаем Google Analytics 4 и Яндекс Метрику. Эти сервисы получают сведения о посещённых страницах, прокрутке, скачивании файлов, устройстве и браузере. Для подсчёта посещений сервисы используют файлы cookie. Запись сессий отключена. Мы не передаём этим сервисам содержимое заявок. <a href="https://policies.google.com/privacy?hl=ru">Политика Google</a> и <a href="https://yandex.ru/legal/confidential/">политика Яндекса</a>.</p>
-<p>Выбор сохраняется в этом браузере. Его можно изменить в любое время. Отказ не влияет на работу форм. Чтобы удалить ранее сохранённые cookie, очистите данные сайта в браузере.</p>
+<h3>Google Analytics 4 и Яндекс Метрика</h3>
+<p>При открытии страницы Google получает сигнал о просмотре в режиме без аналитических cookie. Яндекс получает запрос пикселя Метрики с адресом публичной страницы без параметров и без cookie. При соединении сервисам виден IP-адрес устройства. Такой учёт помогает сравнивать просмотры страниц.</p>
+<p>Если включить расширенную статистику, сервисы смогут использовать cookie для учёта визитов и повторных посещений. Вебвизор отключён. Сайт не включает имена, контакты и тексты заявок в отправляемые события аналитики. <a href="https://policies.google.com/privacy?hl=ru">Политика Google</a> и <a href="https://yandex.ru/legal/confidential/">политика Яндекса</a>.</p>
+<p>Здесь можно изменить режим или полностью отключить отправку данных в Google и Яндекс. Выбор сохраняется в этом браузере. Сайт также учитывает сигналы приватности браузера Global Privacy Control и Do Not Track. Ранее сохранённые cookie можно удалить в настройках браузера.</p>
 <p><output aria-live="polite"></output></p>
-<button type="button">Отключить Google и Яндекс</button> <button type="button">Разрешить Google и Яндекс</button>
+<button type="button" data-choice="basic">Базовый учёт</button> <button type="button" data-choice="yes">Расширенная статистика</button> <button type="button" data-choice="no">Отключить Google и Яндекс</button>
 </section>
-<style>button{font:inherit;padding:9px 14px;background:#10243b;color:white;border:0;margin-bottom:8px;cursor:pointer}</style>
-<script type="module" src="/assets/analytics.js?v=3"></script></html>
+<style>button{font:inherit;padding:9px 14px;background:#10243b;color:white;border:0;margin-bottom:8px;cursor:pointer}button[aria-pressed="true"]{box-shadow:inset 0 -4px 0 #d4af65}button:disabled{opacity:.65}</style>
+<script type="module" src="/assets/analytics.js?v=5"></script></html>

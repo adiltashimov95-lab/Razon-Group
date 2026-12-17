@@ -1,4 +1,4 @@
-import { updateSearchData } from "./seo.js?v=12";
+import { updateSearchData } from "./seo.js?v=13";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
 import pageMetadata from "./pages.js?v=10";
@@ -16242,7 +16242,14 @@ function Dg() {
             "shell flex flex-col gap-3 py-5 text-[12px] leading-5 text-white/45 sm:flex-row sm:items-center sm:justify-between",
           children: [
             f.jsxs("p", {
-              children: ["© ", 2025, copyRu.footer_027],
+              children: [
+                "© ", 2025, copyRu.footer_027,
+                f.jsx("a", {
+                  href: siteBase + "/privacy.html#analytics",
+                  style: {display: "block", textDecoration: "underline", color: "#bccad6"},
+                  children: "Настройки статистики",
+                }),
+              ],
             }),
             f.jsx("p", {
               className: "max-w-[560px] sm:text-right",
