@@ -1,4 +1,5 @@
 import { updateSearchData } from "./seo.js?v=13";
+import { About } from "./about.js?v=20261219-ab1";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
 import pageMetadata from "./pages.js?v=10";
@@ -14058,28 +14059,6 @@ const Vn = {
       ],
     },
   ],
-  Ag = [
-    {
-      icon: mu,
-      title: copyRu.home_001,
-      text: copyRu.home_002,
-    },
-    {
-      icon: gu,
-      title: copyRu.home_003,
-      text: copyRu.home_004,
-    },
-    {
-      icon: yu,
-      title: copyRu.home_005,
-      text: copyRu.home_006,
-    },
-    {
-      icon: bu,
-      title: copyRu.home_007,
-      text: copyRu.home_008,
-    },
-  ],
   Cg = [copyRu.home_009, copyRu.home_010, copyRu.home_011];
 function Sg() {
   return f.jsxs("div", {
@@ -14381,116 +14360,7 @@ function Sg() {
           ],
         }),
       }),
-      f.jsx("section", {
-        id: "about",
-        className: "section-pad bg-white",
-        children: f.jsxs("div", {
-          className: "shell grid gap-10 lg:grid-cols-12 lg:gap-12",
-          children: [
-            f.jsxs("div", {
-              className: "lg:col-span-5",
-              children: [
-                f.jsx("p", {
-                  className: "eyebrow text-brand-teal",
-                  children: copyRu.home_041,
-                }),
-                f.jsx("h2", {
-                  className:
-                    "mt-4 font-display text-[28px] font-semibold leading-[34px] tracking-[-0.015em] text-brand-navy sm:text-[34px] sm:leading-[40px] lg:text-[38px] lg:leading-[44px]",
-                  children: copyRu.home_042,
-                }),
-                f.jsxs("div", {
-                  className:
-                    "mt-6 space-y-4 text-[15.5px] leading-[27px] text-ink-muted",
-                  children: [
-                    f.jsx("p", {
-                      children: copyRu.home_043,
-                    }),
-                    f.jsx("p", {
-                      children: copyRu.home_044,
-                    }),
-                  ],
-                }),
-                f.jsxs("figure", {
-                  className: "mt-8 overflow-hidden border border-line bg-mist",
-                  children: [
-                    f.jsx("img", {
-                      src: Vn.forwardingDesk,
-                      alt: copyRu.home_045,
-                      className: "aspect-[16/10] w-full bg-mist object-cover",
-                      style: Bf("forwardingDesk"),
-                      loading: "eager",
-                      decoding: "async",
-                    }),
-                    f.jsx("figcaption", {
-                      className:
-                        "border-t border-line bg-mist px-4 py-2.5 text-[12px] leading-[18px] text-ink-muted",
-                      children: copyRu.home_046,
-                    }),
-                  ],
-                }),
-              ],
-            }),
-            f.jsxs("div", {
-              className: "lg:col-span-7",
-              children: [
-                f.jsx("div", {
-                  className: "grid gap-px bg-line sm:grid-cols-2",
-                  children: Ag.map(({ icon: n, title: s, text: a }) =>
-                    f.jsxs(
-                      "div",
-                      {
-                        className: "bg-white p-6 lg:p-7",
-                        children: [
-                          f.jsx(n, {
-                            className: "h-6 w-6 text-brand-teal",
-                            strokeWidth: 1.5,
-                            "aria-hidden": "true",
-                          }),
-                          f.jsx("h3", {
-                            className:
-                              "mt-4 font-display text-[16px] font-semibold leading-[23px] text-brand-navy",
-                            children: s,
-                          }),
-                          f.jsx("p", {
-                            className:
-                              "mt-2 text-[13.5px] leading-[21px] text-ink-muted",
-                            children: a,
-                          }),
-                        ],
-                      },
-                      s,
-                    ),
-                  ),
-                }),
-                f.jsxs("div", {
-                  className:
-                    "mt-6 border border-brand-navy/12 bg-mist p-6 lg:p-7",
-                  children: [
-                    f.jsx("p", {
-                      className:
-                        "font-mono text-[12px] uppercase tracking-[0.16em] text-brand-navy/60",
-                      children: copyRu.home_047,
-                    }),
-                    f.jsx("p", {
-                      className: "mt-3 text-[14px] leading-[23px] text-ink",
-                      children: copyRu.home_048,
-                    }),
-                    f.jsxs(se, {
-                      to: "/services",
-                      className: "link-underline mt-4",
-                      children: [
-                        copyRu.home_049,
-                        f.jsx(Nr, { className: "h-4 w-4" }),
-                      ],
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ],
-        }),
-      }),
+      f.jsx(About, { photo: Vn.forwardingDesk }),
       f.jsx("section", {
         id: "request",
         className: "section-pad border-t border-line bg-mist",
@@ -15173,33 +15043,34 @@ const company = copyRu.contacts,
   rgElement = le.createElement;
 const phoneLink = "tel:" + company.phone.replace(/[^+0-9]/g, "");
 const whatsappLink = "https://wa.me/" + company.phone.replace(/\D/g, "");
+const telegramLink = "https://t.me/+" + company.phone.replace(/\D/g, "");
 const emailLink = "mailto:" + company.email;
 const mapLink =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(company.street);
 function ContactLinks({ place }) {
-  return rgElement(
-    "div",
-    { className: "rg-links rg-" + place },
-    (place === "top" || place === "foot")
-      ? rgElement("a", { href: whatsappLink, className: "rg-whatsapp", target: "_blank",
-          rel: "noopener noreferrer", "aria-label": "Написать в WhatsApp " + company.phone }, company.phone)
-      : rgElement("a", { href: phoneLink }, company.phone),
-    ["aside", "menu", "request"].includes(place) &&
-      rgElement("a", {href: whatsappLink, className: "rg-whatsapp", target: "_blank", rel: "noopener noreferrer", "aria-label": "WhatsApp " + company.phone}, "WhatsApp"),
-    rgElement("a", { href: emailLink }, company.email),
-    place === "foot" &&
-      rgElement(
-        "a",
-        {
-          href: "https://www.instagram.com/razon_group/",
-          className: "rg-instagram",
-          "aria-label": "Instagram @razon_group",
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
-        "@razon_group",
-      ),
+  const group = { className: "rg-links rg-" + place };
+  const external = { target: "_blank", rel: "noopener noreferrer" };
+  const phone = rgElement("a", { href: phoneLink }, company.phone);
+  const mail = rgElement("a", { href: emailLink }, company.email);
+  const whatsapp = { href: whatsappLink, className: "rg-whatsapp", ...external };
+  if (place === "top") {
+    return rgElement("div", group,
+      rgElement("a", { ...whatsapp, "aria-label": "Написать в WhatsApp " + company.phone }, company.phone),
+      mail,
+    );
+  }
+  if (place === "menu" || place === "aside") {
+    return rgElement("div", group, phone,
+      rgElement("a", { ...whatsapp, "aria-label": "WhatsApp " + company.phone }, "WhatsApp"),
+      mail,
+    );
+  }
+  const chat = rgElement("a", whatsapp, "WhatsApp");
+  const telegram = rgElement("a", { href: telegramLink, className: "rg-telegram", ...external }, "Telegram");
+  if (place === "request") return rgElement("div", group, phone, chat, mail, telegram);
+  return rgElement("div", group, phone, mail, chat, telegram,
+    rgElement("a", { href: "https://www.instagram.com/razon_group/", className: "rg-instagram", ...external }, "Instagram"),
   );
 }
 function MailDraft({ data }) {
