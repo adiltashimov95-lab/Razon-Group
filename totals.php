@@ -9,7 +9,7 @@ function done(int $code): never {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') done(405);
 if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', ['https://razongroup.kz','https://www.razongroup.kz'],true)) done(403);
 $body = file_get_contents('php://input',false,null,0,100);
-if (!$body || !preg_match('~^(view|whatsapp|phone|email|instagram|request|message) (/(?:privacy\.html|contacts/|documents/|karta-zheleznyh-dorog-kazahstana/|news/|vacancies/|services/(?:containers-multimodal/|freight-forwarding/|railway-freight/|rolling-stock/|tariff-payment/|transit/)?)?)$~D',$body,$matches)) done(400);
+if (!$body || !preg_match('~^(view|whatsapp|phone|email|instagram|request|message) (/(?:privacy\.html|contacts/|documents/|karta-zheleznyh-dorog-kazahstana/|news/|vacancies/|services/grain-kazakhstan/|services/grain-export/|services/oilseeds/|services/grain-wagon-rental/|services/boxcar-rental/|services/gondola-rental/|services/flour/|services/fertilizers/|services/china/|services/uzbekistan/|services/russia/|services/afghanistan/|services/iran/|services/azerbaijan/|tools/grain/|tools/wagons/|news/export-documents/|services/(?:containers-multimodal/|freight-forwarding/|railway-freight/|rolling-stock/|tariff-payment/|transit/)?)?)$~D',$body,$matches)) done(400);
 [, $event, $page] = $matches;
 $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Almaty')))->format('Y-m-d');
 $dir = dirname(__DIR__).'/razon-reports';

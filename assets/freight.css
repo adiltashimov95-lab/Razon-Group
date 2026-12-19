@@ -1,0 +1,53 @@
+.fr{color:#10243b;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.fr-section{padding-block:clamp(32px,5vw,72px)}
+.fr h2,.fr h3{font-family:Onest,sans-serif;line-height:1.22;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.fr h2{font-size:clamp(24px,2.35vw,36px);margin:0 0 20px}
+.fr h3{font-size:clamp(19px,1.55vw,24px);margin:0 0 12px}
+.fr p{color:#435563;max-width:72ch;margin-block:12px 18px}
+.fr small{display:block;color:#4b616e;font-size:.89em;margin:12px 0}
+.fr .fr-tag{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#256076;margin:0 0 18px}
+.fr-grid,.fr-split,.fr-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,50px);margin:26px 0 36px;align-items:start}
+.fr-split{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);margin-top:0}
+.fr-fields,.fr-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fr-related{margin-bottom:0}
+.fr-links a,.fr-stations li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid #d6dfe3;padding:12px 0}
+.fr-links a span{color:#916328}
+.fr-links a:hover,.fr-text,.fr-stations summary,.fr-picks button{color:#136278;text-decoration:underline;text-underline-offset:4px}
+.fr-band,.fr-panel{padding:clamp(19px,2.5vw,40px);background:#f1f6f8;border-top:3px solid #ba873d}
+.fr-band .fr-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fr-block{margin:28px 0;padding-top:28px;border-top:1px solid #dae4e7}
+.fr-block h2{font-size:clamp(21px,1.95vw,28px);margin-bottom:12px}
+.fr-specs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:20px}
+.fr-specs small{margin:4px 0}
+.fr-specs strong{font-size:1.25em;font-weight:600}
+.fr-quote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3vw,44px);background:#10243b;color:#fff;margin:32px 0}
+.fr-quote div{flex:1 1 370px}
+.fr-quote p{color:#deeaef;margin:0}
+.fr .btn{max-width:100%;white-space:normal;text-align:center;height:auto;min-height:50px;padding:13px 21px}
+.fr label{display:block;font-size:15px;font-weight:500}
+.fr input,.fr select{display:block;min-width:0;width:100%;border:1px solid #a3b6bd;background:white;color:#10243b;padding:11px 12px;min-height:48px;line-height:1.5;font-weight:400;margin-top:6px;border-radius:0;font-size:16px}
+.fr :focus-visible{outline:3px solid #21768b;outline-offset:3px}
+.fr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.fr-chips button{font-size:14px;line-height:1.3;min-height:40px;border:1px solid #bdcfd6;color:#174f63;padding:7px 12px}
+.fr-chips button:disabled{opacity:.4;cursor:default}
+.fr-chips button:enabled:hover,.fr-chips button[aria-pressed="true"]{background:#10243b;color:white}
+.fr .fr-total{font-size:clamp(40px,5vw,64px);color:#10243b;font-variant-numeric:tabular-nums}
+.fr-article{max-width:850px;font-size:clamp(16px,1.2vw,18px)}
+.fr-article .fr-panel,.fr-article .fr-links,.fr-news,.fr-sources{margin-bottom:32px}
+.fr-sources a{display:block;padding:6px 0}
+.fr-stations{margin-bottom:30px}
+.fr-stations li{flex-wrap:wrap}
+.fr-stations li small,.fr-stations li .fr-chips{margin:0}
+.fr-stations li strong{font-weight:550}
+.fr-stations summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:18px}
+.fr-stations details{border-block:1px solid #cdd9de;margin-bottom:22px}
+.fr-picks>div{padding:0 0 14px;border-bottom:1px solid #cdd9de}
+.fr-picks small{margin-bottom:4px}
+.fr-picks span{color:#576a74}
+.fr-picks button{text-align:left;font-weight:600}
+.fr-pin{position:absolute;border:3px solid #92291d;background:#f8bf4933;box-shadow:0 0 0 2px white;border-radius:50%;width:40px;height:40px;transform:translate(-50%,-50%);pointer-events:none}
+.fr-pin span{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);background:#10243b;color:white;white-space:nowrap;padding:5px 10px;font-size:14px}
+@media(max-width:860px){.fr-grid,.fr-split,.fr-band .fr-links{grid-template-columns:1fr}.fr-band .fr-links{gap:0}.fr-stations li{padding:10px 0}.fr-stations .fr-split{gap:20px}.fr-quote .btn{width:100%}}
+@media(max-width:520px){.fr-fields{grid-template-columns:1fr;gap:12px;margin-bottom:14px}.fr-chips button{min-height:44px;padding-inline:9px}.fr .btn{width:100%;font-size:15px}}
+.rg-page .rg-intro h1{overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+@media(max-width:520px){.rg-page .rg-intro h1{font-size:clamp(25px,7.3vw,34px)}}

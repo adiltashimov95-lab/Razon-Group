@@ -3,7 +3,7 @@ function publicPage() {
   if (!['razongroup.kz', 'www.razongroup.kz'].includes(location.hostname)) return null;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = path.endsWith('/') || path === '/privacy.html' ? path : path + '/';
-  const allowed = /^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/;
+  const allowed = /^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/grain-kazakhstan\/|services\/grain-export\/|services\/oilseeds\/|services\/grain-wagon-rental\/|services\/boxcar-rental\/|services\/gondola-rental\/|services\/flour\/|services\/fertilizers\/|services\/china\/|services\/uzbekistan\/|services\/russia\/|services\/afghanistan\/|services\/iran\/|services\/azerbaijan\/|tools\/grain\/|tools\/wagons\/|news\/export-documents\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/;
   return allowed.test(page) ? page : null;
 }
 function total(event) {

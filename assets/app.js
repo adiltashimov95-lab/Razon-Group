@@ -1,13 +1,13 @@
-import { updateSearchData } from "./seo.js?v=13";
+import { updateSearchData } from "./seo.js?v=14";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
-import pageMetadata from "./pages.js?v=10";
+import pageMetadata from "./pages.js?v=11";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js?v=9";
+import copyRu from "./content.js?v=10";
 import {
   a as iu,
   r as le,
@@ -13143,9 +13143,18 @@ const $m = [
     );
   };
 function hg({ compact: e = !1 }) {
-  const [t, r] = le.useState(_l),
+  const draft = $i().state?.railDraft;
+  const [t, r] = le.useState(() => {
+      const values = {..._l};
+      for (const field of ["from","to","volume"]) {
+        if (typeof draft?.[field] === "string") values[field] = draft[field].slice(0,100);
+      }
+      if (tg.includes(draft?.cargo)) values.cargo = draft.cargo;
+      if (Ft.some(item => item.id === draft?.wagon)) values.wagon = draft.wagon;
+      return values;
+    }),
     [n, s] = le.useState(""),
-    [a, i] = le.useState(""),
+    [a, i] = le.useState(() => typeof draft?.comment === "string" ? draft.comment.slice(0,400) : ""),
     [o, l] = le.useState({}),
     [c, u] = le.useState("idle"),
     [h, p] = le.useState(null),
@@ -14558,6 +14567,19 @@ function Sg() {
   });
 }
 const Ng = (e) => `/services/${e ?? "railway-freight"}`;
+// Keep the directory, calculators and secondary service content out of the home page bundle.
+function deferredPart(name, load = () => import("./freight.js?v=1")) {
+  const Component = le.lazy(() => load().then(module => ({default:module[name]})));
+  return function RailSection(props) {
+    const initial=$i().state?.railDraft || {};
+    return le.createElement(le.Suspense, {fallback:le.createElement("div",{className:"shell py-12",role:"status"},"Загрузка…")}, le.createElement(Component,{...props,initial}));
+  };
+}
+const FreightHub = deferredPart("Hub");
+const FreightRelated = deferredPart("More");
+const FreightNews = deferredPart("News");
+const RailExtraPage = deferredPart("RailExtra");
+const StationSearch = deferredPart("StationSearch", () => import("./station-search.js?v=1"));
 function kg() {
   return f.jsxs(f.Fragment, {
     children: [
@@ -14635,6 +14657,7 @@ function kg() {
           ],
         }),
       }),
+      f.jsx(FreightHub, {}),
       f.jsx("section", {
         className: "border-t border-line bg-mist section-pad",
         children: f.jsxs("div", {
@@ -15013,6 +15036,7 @@ function jg() {
           ],
         }),
       }),
+      f.jsx(FreightRelated, {slug:t.slug}),
       o && f.jsxs("section", {
         className: "shell fleet-service",
         children: [
@@ -15370,7 +15394,7 @@ function CompanyPage({ page }) {
             "div",
             { className: "rg-data" },
             rgElement("h2", null, title),
-            rgElement("p", null, page.note),
+            page.slug === "news" ? rgElement(FreightNews) : rgElement("p", null, page.note),
             page.slug === "documents" && rgElement(se,{to:railPath,className:"rail-link"},railName+" →"),
             page.slug !== "news" &&
               page.items.map((item) =>
@@ -15413,6 +15437,20 @@ function RailMap() {
   const [full,setFull] = le.useState(false);
   const [level,setLevel] = le.useState(0);
   const [tiles,setTiles] = le.useState([]);
+  const [pin,setPin] = le.useState(null);
+  function markStation(row) {
+    setPin(row);
+    if (!row?.[3]) return;
+    const [x,y] = row[3];
+    setLevel(Math.max(1,Math.ceil(Math.log2(2300/area.current.clientWidth))));
+    requestAnimationFrame(()=>{
+      const v=area.current, s=sheet.current;
+      if (!v || !s) return;
+      v.scrollTo(s.clientWidth*x/1600-v.clientWidth/2,s.clientHeight*y/1132-v.clientHeight/2);
+      v.scrollIntoView({block:"center"});
+      refresh();
+    });
+  }
   const dir = siteBase + "/assets/rail/";
   function refresh() {
     const v = area.current, s = sheet.current;
@@ -15458,11 +15496,12 @@ function RailMap() {
         h("h1",null,railName+" со станциями"),
         h("p",null,"Схема на 1 января 2024 года. Увеличьте карту, чтобы прочитать названия станций и расстояния между ними."))),
     h("div",{className:"shell rail-wrap"},
+      h(StationSearch,{onPin:markStation}),
       h("figure",{className:"rail-frame"+(full?" rail-full":"")},
         h("div",{className:"rail-controls"},
           control("−",()=>zoom(level-1),!level,"Уменьшить"),
           control("+",()=>zoom(level+1),level>=Math.ceil(Math.log2(12288/(area.current?.clientWidth||320))),"Увеличить"),
-          control("Вся карта",()=>zoom(0)),
+          control("Вся карта",()=>{setPin(null);zoom(0)}),
           control(full?"Свернуть":"На весь экран",()=>setFull(!full))),
         h("div",{className:"rail-area"+(level?"":" rail-fit"),ref:area,tabIndex:0,onScroll:refresh,
           "aria-label":"Карта с прокруткой",role:"region",
@@ -15488,7 +15527,8 @@ function RailMap() {
           }},
           h("div",{className:"rail-sheet",ref:sheet,style:{width:100*2**level+"%"}},
             h("img",{src:dir+"karta-zheleznyh-dorog-kazahstana.webp",alt:"Железные дороги Казахстана, узловые станции и пограничные переходы на 01.01.2024",draggable:false}),
-            ...tiles.map(i=>h("img",{key:i,alt:"",draggable:false,src:dir+i+".webp",style:{left:i%4*25+"%",top:Math.floor(i/4)*25+"%"}}))))),
+            ...tiles.map(i=>h("img",{key:i,alt:"",draggable:false,src:dir+i+".webp",style:{left:i%4*25+"%",top:Math.floor(i/4)*25+"%"}})),
+            pin && h("div",{className:"fr-pin",style:{left:pin[3][0]/16+"%",top:pin[3][1]/1132*100+"%"}},h("span",null,pin[1]))))),
       h("div",{className:"rail-caption"},
         h("span",null,"Масштаб оригинала 1 : 2 000 000 · Технический центр, А. Ж. Мурзагалиев"),
         h("a",{className:"btn btn-navy",href:siteBase+"/rail-map.php",download:"karta-zheleznyh-dorog-kazahstana-2024.pdf"},"Скачать PDF · 15,5 МБ ↓")),
@@ -16272,7 +16312,7 @@ const Mg = () => {
         document.querySelector('meta[name="description"]').content = page.description;
         const canonical = document.querySelector('link[rel="canonical"]');
         const base = new URL("../", import.meta.url);
-        updateSearchData(path, page, base, company, path.startsWith("/services/") ? eg(path.split("/")[2]) : null);
+        updateSearchData(path, page, base, company, path.startsWith("/services/") ? eg(path.split("/")[2]) || {title:page.heading,lead:page.description} : null);
         if (canonical) canonical.href = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
       }
       if (t) {
@@ -16345,6 +16385,8 @@ const hw = () =>
           children: [
             f.jsx(Mt, { path: "/", element: f.jsx(Sg, {}) }),
             f.jsx(Mt, { path: "/services", element: f.jsx(kg, {}) }),
+            ...Object.entries(pageMetadata).filter(([,page])=>page.extra).map(([path,page])=>
+              f.jsx(Mt,{path,element:f.jsx(RailExtraPage,{kind:page.extra,slug:path.split("/").pop()},path)},path)),
             f.jsx(Mt, { path: "/services/:slug", element: f.jsx(jg, {}) }),
             f.jsx(Mt, { path: railPath, element: f.jsx(RailMap, {}) }),
             f.jsx(Mt, { path: "/:section", element: f.jsx(Og, {}) }),
