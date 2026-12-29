@@ -1,4 +1,5 @@
 import { r as React } from "./ui-vendor-Em90KPoo.js";
+import { bindIllustration } from "./illustrations.js?v=1";
 const h = React.createElement;
 
 // The SVG fragments below are fixed artwork from the approved Razon Group layout.
@@ -54,24 +55,11 @@ const steps = [
 
 function Story({ item, number }) {
   const card = React.useRef(null);
-  const timer = React.useRef(null);
-  React.useEffect(() => () => clearTimeout(timer.current), []);
-
-  function play() {
-    const el = card.current;
-    clearTimeout(timer.current);
-    el.classList.remove("is-active");
-    void el.offsetWidth; // Restart the illustration even on a second tap.
-    el.classList.add("is-active");
-    timer.current = setTimeout(() => el.classList.remove("is-active"), 3200);
-  }
+  React.useEffect(() => bindIllustration(card.current, card.current, "is-active"), []);
 
   return h(number ? "li" : "article", {
     className: number ? "story step" : "story benefit",
     ref: card,
-    onPointerEnter(e) {
-      if (e.pointerType === "mouse" || e.pointerType === "pen") play();
-    },
   },
     number && h("span", { className: "number", "aria-hidden": true }, number),
     h("svg", {
@@ -86,8 +74,6 @@ function Story({ item, number }) {
     h("button", {
       className: "trigger", type: "button",
       "aria-label": "Оживить иллюстрацию «" + item.title.replace(/\u00a0/g, " ") + "»",
-      onFocus(e) { if (e.currentTarget.matches(":focus-visible")) play(); },
-      onClick: play,
     }),
   );
 }

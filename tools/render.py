@@ -37,17 +37,17 @@ def template(url, file, body, search_tags=""):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css?v=20261229-fleet">
-  <link rel="stylesheet" href="{assets}rail.css">
+  <link rel="stylesheet" href="{assets}wagons.css?v=20261229-motion">
+  <link rel="stylesheet" href="{assets}rail.css?v=20261229-motion">
   <link rel="stylesheet" href="{assets}about.css?v=20261219-ab1">
-  <link rel="stylesheet" href="{assets}glass.css?v=20261229-fleet">
+  <link rel="stylesheet" href="{assets}glass.css?v=20261229-motion">
   <link rel="stylesheet" href="{assets}enquiry.css?v=1">
   {search_tags}
   <script type="module" src="{assets}analytics.js?v=6"></script>
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=20261229-fleet"></script>
+  <script type="module" src="{assets}app.js?v=20261229-motion"></script>
 </body>
 </html>
 '''
@@ -67,6 +67,8 @@ with sync_playwright() as playwright:
         assert not errors, errors
         body = page.locator("#root").evaluate("""root => {
           const copy = root.cloneNode(true);
+          // The generated fallback must not inherit the build browser's scroll position.
+          copy.querySelector(".geo-canvas")?.classList.remove("routes-paused");
           for (const form of copy.querySelectorAll('form')) {
             const link = document.createElement('a');
             link.href = 'mailto:info@razongroup.kz';

@@ -1,5 +1,7 @@
-.rail-link{display:block;position:relative;padding:16px 20px;background:#ba873d;color:#081f36;font-weight:600}
-.rail-link:hover,.rail-controls button:hover{background:#e0bd7d;color:#081f36}
+/* Keep the link stationary at the map's clipped edge. Only its face moves. */
+.rail-link{display:block;position:relative;color:#081f36;font-weight:600}
+.rail-link>span{display:block;padding:16px 20px;background:#ba873d;pointer-events:none}
+.rail-link:hover>span,.rail-controls button:hover{background:#e0bd7d;color:#081f36}
 .rail-wrap{padding-block:32px 64px;color:#10243b}
 .rail-frame{background:#e9f0f4}
 .rail-controls,.rail-caption,.rail-quote{display:flex;align-items:center;flex-wrap:wrap;gap:8px}

@@ -1,5 +1,6 @@
 import { r as React } from "./ui-vendor-Em90KPoo.js";
 import { specifications } from "./catalog.js";
+import { isHoverMove } from "./illustrations.js?v=1";
 
 const h = React.createElement;
 const small = window.matchMedia("(max-width: 720px)");
@@ -119,7 +120,10 @@ export function WagonSelector({ wagons }) {
             "aria-controls": panel, "data-preview": !compact && active === id,
             ...(compact ? { "aria-haspopup": "dialog" } : {
               role: "radio", "aria-checked": selected === id, tabIndex: selected === id ? 0 : -1,
-              onPointerEnter: e => { if (e.pointerType === "mouse") showPreview(id); },
+              // A scroll can move this button under a stationary cursor.
+              onPointerMove: e => {
+                if (active !== id && e.pointerType === "mouse" && isHoverMove(e)) showPreview(id);
+              },
               onKeyDown: e => move(e, i),
             }),
             onClick: () => {

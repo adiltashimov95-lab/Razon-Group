@@ -1,15 +1,18 @@
 import { Enquiry } from "./enquiry.js?v=1";
 import { updateSearchData } from "./seo.js?v=14";
-import { About } from "./about.js?v=20261219-ab1";
+import { About } from "./about.js?v=20261229-motion";
+import { bindIllustration } from "./illustrations.js?v=1";
 import { artwork } from "./service-art.js";
 import { guides } from "./catalog.js";
-import { WagonSelector } from "./fleet.js?v=1";
+import { WagonSelector } from "./fleet.js?v=20261229-motion";
 import pageMetadata from "./pages.js?v=11";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
+// Keep the icon relative to the app when history navigation changes the page URL.
+document.querySelector('link[rel="icon"]')?.setAttribute("href", siteBase + "/assets/images/favicon-razon.png");
 import copyRu from "./content.js?v=10";
 import {
   a as iu,
@@ -12538,28 +12541,7 @@ function ServiceScene({ service }) {
   const ref = le.useRef(null);
   le.useEffect(() => {
     const el = ref.current;
-    const target = el.closest('a') || el;
-    const svg = el.querySelector('svg');
-    let timer;
-    function stop() {
-      clearTimeout(timer);
-      svg.classList.remove('run');
-    }
-    function play() {
-      stop();
-      svg.getBoundingClientRect();
-      svg.classList.add('run');
-      timer = setTimeout(stop, 3200);
-    }
-    function hover(event) {
-      if (event.pointerType === 'mouse') play();
-    }
-    const events = {pointerenter:hover, pointerdown:play, focus:play};
-    for (const [event, handler] of Object.entries(events)) target.addEventListener(event, handler);
-    return () => {
-      stop();
-      for (const [event, handler] of Object.entries(events)) target.removeEventListener(event, handler);
-    };
+    return bindIllustration(el.closest("a") || el, el.querySelector("svg"), "run");
   }, [service.slug]);
   return f.jsx("span", {
     ref,
@@ -13147,6 +13129,16 @@ function CompactMap() {
   });
 }
 function gg({ className: e }) {
+  const canvas = le.useRef(null);
+  le.useEffect(() => {
+    const el = canvas.current;
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      el.classList.toggle("routes-paused", !entries[entries.length - 1].isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return f.jsxs("div", {
     className: Ae(
       "geo-map relative overflow-hidden border border-white/12 bg-[#04283F]",
@@ -13184,6 +13176,7 @@ function gg({ className: e }) {
         }),
       }),
       f.jsx("div", {
+        ref: canvas,
         className: "geo-canvas",
         children: [
           f.jsx(CompactMap, {}),
@@ -13320,7 +13313,7 @@ function gg({ className: e }) {
           }),
         ],
       }),
-      f.jsx(se,{to:railPath,className:"rail-link",children:railName+" →"}),
+      f.jsx(RailLink, {}),
     ],
   });
 }
@@ -14484,7 +14477,7 @@ function CompanyPage({ page }) {
             { className: "rg-data" },
             rgElement("h2", null, title),
             rgElement("p", null, page.note),
-            page.slug === "documents" && rgElement(se,{to:railPath,className:"rail-link"},railName+" →"),
+            page.slug === "documents" && rgElement(RailLink),
             page.slug !== "news" &&
               page.items.map((item) =>
                 rgElement("div", { className: "rg-item", key: item }, item),
@@ -14521,46 +14514,78 @@ function CompanyPage({ page }) {
 }
 const railPath = "/karta-zheleznyh-dorog-kazahstana/";
 const railName = "Карта железных дорог Казахстана";
+function RailLink() {
+  return rgElement(se, {to: railPath, className: "rail-link"}, rgElement("span", null, railName+" →"));
+}
 function RailMap() {
   const h = rgElement, area = le.useRef(), sheet = le.useRef(), drag = le.useRef();
+  const center = le.useRef([.5, .5]);
   const [full,setFull] = le.useState(false);
   const [level,setLevel] = le.useState(0);
+  const [maxLevel,setMaxLevel] = le.useState(6);
   const [tiles,setTiles] = le.useState([]);
   const dir = siteBase + "/assets/rail/";
-  function refresh() {
+  le.useLayoutEffect(() => {
     const v = area.current, s = sheet.current;
-    if (!v || !s) return;
-    const ids = [];
-    if (level > 0 && s.clientWidth * Math.min(devicePixelRatio || 1, 2) > 1600) {
-      for (let i=0;i<16;i++) {
-        const x=i%4, y=Math.floor(i/4), w=s.clientWidth/4, k=s.clientHeight/4;
-        if (x*w<v.scrollLeft+v.clientWidth && (x+1)*w>v.scrollLeft &&
-            y*k<v.scrollTop+v.clientHeight && (y+1)*k>v.scrollTop) ids.push(i);
+    let width, height, tileW, tileH, frame;
+    let visible = tiles;
+    function refresh() {
+      frame = null;
+      if (!tileW || !tileH) return;
+      const left = v.scrollLeft, top = v.scrollTop;
+      center.current = [
+        width >= tileW*4 ? .5 : (left + width/2) / (tileW*4),
+        height >= tileH*4 ? .5 : (top + height/2) / (tileH*4),
+      ];
+      const ids = [];
+      if (level && tileW * 4 * Math.min(devicePixelRatio || 1, 2) > 1600) {
+        const col = Math.max(0, Math.floor(left/tileW));
+        const row = Math.max(0, Math.floor(top/tileH));
+        const endCol = Math.min(4, Math.ceil((left+width)/tileW));
+        const endRow = Math.min(4, Math.ceil((top+height)/tileH));
+        for (let y=row; y<endRow; y++) {
+          for (let x=col; x<endCol; x++) ids.push(y*4+x);
+        }
       }
+      if (ids.length === visible.length && ids.every((id, i) => id === visible[i])) return;
+      visible = ids;
+      setTiles(ids);
     }
-    setTiles(prev=>prev.join()===ids.join()?prev:ids);
-  }
+    // A drag only changes the scroll offsets. Measure the grid on resize.
+    function schedule() {
+      if (frame == null) frame = requestAnimationFrame(refresh);
+    }
+    const ro = new ResizeObserver(() => {
+      width = v.clientWidth;
+      height = v.clientHeight;
+      tileW = s.clientWidth / 4;
+      tileH = s.clientHeight / 4;
+      if (width) setMaxLevel(Math.ceil(Math.log2(12288 / width)));
+      // Keep the same point in view on zoom, resize and fullscreen changes.
+      if (level) {
+        const [x, y] = center.current;
+        v.scrollTo(x*tileW*4 - width/2, y*tileH*4 - height/2);
+      }
+      cancelAnimationFrame(frame);
+      refresh();
+    });
+    ro.observe(v);
+    ro.observe(s);
+    if (level) v.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      ro.disconnect();
+      v.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [level, full]);
   le.useEffect(()=>{
-    const ro=new ResizeObserver(refresh);
-    ro.observe(area.current);
-    ro.observe(sheet.current);
+    if (!full) return;
     function close(e){if(e.key==="Escape")setFull(false)}
     document.addEventListener("keydown",close);
     const old=document.body.style.overflow;
-    if(full)document.body.style.overflow="hidden";
-    return ()=>{ro.disconnect();document.removeEventListener("keydown",close);document.body.style.overflow=old};
-  },[full,level]);
-  function zoom(next) {
-    const v=area.current, s=sheet.current;
-    const cx=v.clientWidth>=s.clientWidth ? .5 : (v.scrollLeft+v.clientWidth/2)/s.clientWidth;
-    const cy=v.clientHeight>=s.clientHeight ? .5 : (v.scrollTop+v.clientHeight/2)/s.clientHeight;
-    setLevel(next);
-    requestAnimationFrame(()=>{
-      v.scrollLeft=cx*s.clientWidth-v.clientWidth/2;
-      v.scrollTop=cy*s.clientHeight-v.clientHeight/2;
-      refresh();
-    });
-  }
+    document.body.style.overflow="hidden";
+    return ()=>{document.removeEventListener("keydown",close);document.body.style.overflow=old};
+  },[full]);
   function control(label,fn,disabled=false,title=label) {
     return h("button",{type:"button",onClick:fn,disabled,title,"aria-label":title},label);
   }
@@ -14573,12 +14598,12 @@ function RailMap() {
     h("div",{className:"shell rail-wrap"},
       h("figure",{className:"rail-frame"+(full?" rail-full":"")},
         h("div",{className:"rail-controls"},
-          control("−",()=>zoom(level-1),!level,"Уменьшить"),
-          control("+",()=>zoom(level+1),level>=Math.ceil(Math.log2(12288/(area.current?.clientWidth||320))),"Увеличить"),
-          control("Вся карта",()=>zoom(0)),
+          control("−",()=>setLevel(level-1),!level,"Уменьшить"),
+          control("+",()=>setLevel(level+1),level>=maxLevel,"Увеличить"),
+          control("Вся карта",()=>setLevel(0)),
           h("output",{"aria-label":"Масштаб карты","aria-live":"polite"},"×" + 2**level),
           control(full?"Свернуть":"На весь экран",()=>setFull(!full))),
-        h("div",{className:"rail-area"+(level?"":" rail-fit"),ref:area,tabIndex:0,onScroll:refresh,
+        h("div",{className:"rail-area"+(level?"":" rail-fit"),ref:area,tabIndex:0,
           "aria-label":"Карта с прокруткой",role:"region",
           onPointerDown:e=>{
             if(e.pointerType!=="mouse"||e.button!==0)return;
@@ -14594,15 +14619,12 @@ function RailMap() {
             const b=sheet.current.getBoundingClientRect();
             const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
             if(b.width>=12288)return;
+            center.current = [x,y];
             setLevel(level+1);
-            requestAnimationFrame(()=>{
-              const v=area.current,s=sheet.current;
-              v.scrollTo(s.clientWidth*x-v.clientWidth/2,s.clientHeight*y-v.clientHeight/2);
-            });
           }},
           h("div",{className:"rail-sheet",ref:sheet,style:{width:100*2**level+"%"}},
             h("img",{src:dir+"karta-zheleznyh-dorog-kazahstana.webp",alt:"Железные дороги Казахстана, узловые станции и пограничные переходы на 01.01.2024",draggable:false}),
-            ...tiles.map(i=>h("img",{key:i,alt:"",draggable:false,src:dir+i+".webp",style:{left:i%4*25+"%",top:Math.floor(i/4)*25+"%"}}))))),
+            ...tiles.map(i=>h("img",{key:i,alt:"",draggable:false,decoding:"async",src:dir+i+".webp",style:{left:i%4*25+"%",top:Math.floor(i/4)*25+"%"}}))))),
       h("div",{className:"rail-caption"},
         h("span",null,"Масштаб оригинала 1 : 2 000 000 · Технический центр, А. Ж. Мурзагалиев"),
         h("a",{className:"btn btn-navy",href:siteBase+"/rail-map.php",download:"karta-zheleznyh-dorog-kazahstana-2024.pdf"},"Скачать PDF · 15,5 МБ ↓")),
@@ -14684,7 +14706,13 @@ function qi({ variant: e = "light", size: t = "header", className: r }) {
 function Pg() {
   const header = le.useRef(null);
   le.useEffect(() => {
-    const update = () => header.current?.classList.toggle("rg-scrolled", window.scrollY > 75);
+    let scrolled = false;
+    const update = () => {
+      const next = window.scrollY > 75;
+      if (next === scrolled) return;
+      scrolled = next;
+      header.current?.classList.toggle("rg-scrolled", next);
+    };
     update();
     window.addEventListener("scroll", update, {passive:true});
     return () => window.removeEventListener("scroll", update);
