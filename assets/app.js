@@ -1,14 +1,15 @@
-import { updateSearchData } from "./seo.js?v=13";
+import { Enquiry } from "./enquiry.js?v=1";
+import { updateSearchData } from "./seo.js?v=14";
 import { About } from "./about.js?v=20261219-ab1";
 import { artwork } from "./service-art.js";
 import { guides, specifications } from "./catalog.js";
-import pageMetadata from "./pages.js?v=10";
+import pageMetadata from "./pages.js?v=11";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
   try { window.localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
 }
 const siteBase = new URL("../", import.meta.url).pathname.slice(0,-1);
-import copyRu from "./content.js?v=9";
+import copyRu from "./content.js?v=10";
 import {
   a as iu,
   r as le,
@@ -12609,10 +12610,50 @@ function WagonSelector() {
   });
 }
 
+const pricePath = "/raschet-stoimosti-perevozki/";
+const quoteTips = {
+  "railway-freight": "Если знаете вес партии и плановую дату погрузки, укажите их в деталях заявки. Так можно сравнить ставку за вагон и стоимость перевозки одной тонны при разной загрузке.",
+  "rolling-stock": "Укажите станцию подачи, груз и желаемую дату. Если знаете тип и количество вагонов, добавьте их в деталях. Отдельно уточните, нужна ли оплата тарифа по маршруту.",
+  "tariff-payment": "Для расчёта тарифа укажите станции и наименование груза. Если известны код ЕТСНГ, вес в одном вагоне и принадлежность вагона, добавьте эти данные в комментарий.",
+  "freight-forwarding": "Укажите, какие участки маршрута уже согласованы и на каком этапе нужен экспедитор. Например, может потребоваться оформление накладной, оплата провозных платежей или сопровождение до выгрузки.",
+  "containers-multimodal": "Добавьте размер и количество контейнеров, вес груза и адреса автодоставки, если она нужна. Уточните, чей контейнер используется и потребуется ли возврат порожнего оборудования.",
+  "transit": "Укажите страны отправления и назначения. Для расчёта казахстанского участка добавьте пограничные переходы, если они уже выбраны, а также тип вагона или контейнера."
+};
+
+function CostPage() {
+  const h = rgElement;
+  const service = eg($i().state?.service);
+  return h("div",{className:"rg-page rg-cost"},
+    h("section",{className:"bg-brand-navy text-white"},
+      h("div",{className:"shell rg-intro"},
+        h("nav",{"aria-label":"Хлебные крошки"},h(se,{to:"/"},"Главная")," / ",h(se,{to:"/services/"},"Услуги")," / Расчёт стоимости"),
+        h("h1",null,"Расчёт стоимости железнодорожной перевозки"),
+        h("p",null,"Укажите маршрут и груз. Экспедитор уточнит условия и подготовит ставку за вагон, контейнер или тонну."))),
+    h("section",{className:"shell rg-cost-grid",id:"request"},
+      h("div",null,
+        h("h2",null,service?.title || "Запросить ставку"),
+        h("p",null,service ? quoteTips[service.slug] : "Можно начать с названий городов. Если код станции или тип вагона неизвестен, поможем их подобрать."),
+        h(se,{className:"rg-cost-link",to:railPath},"Карта станций Казахстана →"),
+        h(ContactLinks,{place:"request"})),
+      h(hg,{service:service?.title || ""})),
+    h("section",{className:"shell rg-cost-details"},
+      h("h2",null,"Из чего складывается стоимость перевозки"),
+      h("div",null,
+        h("article",null,h("h3",null,h(se,{to:"/services/tariff-payment/"},"Железнодорожный тариф")),
+          h("p",null,"Провозная плата зависит от расстояния по железной дороге, кода груза и массы отправки. На международном маршруте учитывают тарифы каждой задействованной железной дороги.")),
+        h("article",null,h("h3",null,h(se,{to:"/services/rolling-stock/"},"Вагон или контейнер")),
+          h("p",null,"На ставку влияют тип подвижного состава, наличие свободных вагонов на дату погрузки и расстояние подачи. Если вагон свой, укажите это в комментарии.")),
+        h("article",null,h("h3",null,h(se,{to:"/services/freight-forwarding/"},"Дополнительные услуги")),
+          h("p",null,"Погрузку, перегрузку, терминальную обработку, оформление документов и автодоставку учитывают по условиям маршрута. При сравнении ставок проверьте, какие операции уже включены."))),
+      h("h2",null,"Как сравнить ставку за вагон и за тонну"),
+      h("p",null,"Разделите сумму всех расходов по отправке на фактический вес груза в тоннах. Например, если два вагона загружены по 60 тонн, разделите стоимость всей отправки на 120. При меньшей загрузке цена одной тонны может вырасти даже при той же ставке за вагон."),
+      h("a",{className:"btn btn-accent",href:"#request"},"Запросить расчёт →")));
+}
+
 function ServiceGuide({ service }) {
   return f.jsx("div", {
     className: "service-guide",
-    children: guides[service.slug].map(([title, text]) =>
+    children: [...guides[service.slug], ["Что указать для расчёта ставки", quoteTips[service.slug]]].map(([title, text]) =>
       f.jsxs("section", {
         children: [f.jsx("h3", { children: title }), f.jsx("p", { children: text })],
       }, title)
@@ -12622,7 +12663,7 @@ function ServiceGuide({ service }) {
 
 function wo({ service: e }) {
   return f.jsxs(se, {
-    to: `/services/${e.slug}`,
+    to: `/services/${e.slug}/`,
     className:
       "group relative flex h-full flex-col border border-line bg-white p-6 transition-all duration-200 hover:border-[#9AAEB6] hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 lg:p-7",
     children: [
@@ -13099,560 +13140,9 @@ const $m = [
     { label: copyRu.pages_039, to: "/#geography" },
     { label: copyRu.pages_040, to: "/#about" },
   ],
-  Ui = Tf.map((e) => ({ label: e.title, to: `/${e.slug}` })),
-  sg = () => {
-    const e = new Date(),
-      t = `${String(e.getDate()).padStart(2, "0")}${String(e.getMonth() + 1).padStart(2, "0")}`,
-      r = String(Math.floor(1e3 + Math.random() * 9e3));
-    return `RG-${t}-${r}`;
-  },
-  fg = /^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/,
-  dg = /^(?=(?:\D*\d){9,15}\D*$)\+?[\d ()-]+$/,
-  _l = {
-    from: "",
-    to: "",
-    cargo: "",
-    wagon: "",
-    volume: "",
-    name: "",
-    phone: "",
-    email: "",
-  },
-  ug = (e) => {
-    const t = {};
-    return (
-      e.from.trim().length < 2 && (t.from = copyRu.form_001),
-      e.to.trim().length < 2 && (t.to = copyRu.form_002),
-      e.from.trim().length >= 2 &&
-        e.to.trim().length >= 2 &&
-        e.from.trim().toLowerCase() === e.to.trim().toLowerCase() &&
-        (t.to = copyRu.form_003),
-      e.cargo || (t.cargo = copyRu.form_004),
-      e.wagon || (t.wagon = copyRu.form_005),
-      e.volume.trim()
-        ? (/[1-9]/.test(e.volume) && !/^[-−]/.test(e.volume.trim())) ||
-          (t.volume = copyRu.form_006)
-        : (t.volume = copyRu.form_007),
-      e.name.trim().length < 2 && (t.name = copyRu.form_008),
-      !e.phone.trim() && !e.email.trim()
-        ? (t.phone = copyRu.form_009)
-        : e.phone.trim() &&
-          !dg.test(e.phone.trim()) &&
-          (t.phone = copyRu.form_010),
-      e.email.trim() && !fg.test(e.email.trim()) && (t.email = copyRu.form_011),
-      t
-    );
-  };
-function hg({ compact: e = !1 }) {
-  const [t, r] = le.useState(_l),
-    [n, s] = le.useState(""),
-    [a, i] = le.useState(""),
-    [o, l] = le.useState({}),
-    [c, u] = le.useState("idle"),
-    [h, p] = le.useState(null),
-    d = (x, v) => {
-      (r((A) => ({ ...A, [x]: v })), o[x] && l((A) => ({ ...A, [x]: void 0 })));
-    },
-    b = async (x) => {
-      var A;
-      x.preventDefault();
-      const v = ug(t);
-      if ((l(v), Object.keys(v).length > 0)) {
-        const S = document.querySelector('[data-invalid="true"]');
-        S == null || S.focus();
-        return;
-      }
-      u("submitting");
-      try {
-        const S = {
-          number: sg(),
-          from: t.from.trim(),
-          to: t.to.trim(),
-          cargo: t.cargo,
-          wagon:
-            ((A = Ft.find((w) => w.id === t.wagon)) == null
-              ? void 0
-              : A.name) ?? t.wagon,
-          volume: t.volume.trim(),
-          name: t.name.trim(),
-          company: n.trim() || void 0,
-          phone: t.phone.trim(),
-          email: t.email.trim(),
-          comment: a.trim() || void 0,
-        };
-        (p(S), u("success"));
-      } catch {
-        (u("idle"),
-          l({
-            form: copyRu.form_012,
-          }));
-      }
-    },
-    m = () => {
-      (r(_l), s(""), i(""), l({}), p(null), u("idle"));
-    },
-    y = (x) => ({
-      "data-invalid": o[x] ? "true" : void 0,
-      "aria-invalid": !!o[x],
-      "aria-describedby": o[x] ? `request-${x}-error` : void 0,
-    }),
-    g = (x) =>
-      o[x]
-        ? f.jsx("p", {
-            id: `request-${x}-error`,
-            className: "field-error",
-            role: "alert",
-            children: o[x],
-          })
-        : null;
-  return c === "success" && h
-    ? f.jsxs("div", {
-        className: "border border-line bg-white",
-        children: [
-          f.jsxs("div", {
-            className:
-              "flex items-start gap-4 border-b border-line bg-brand-teal-soft/60 px-6 py-6 sm:px-8",
-            children: [
-              f.jsx("span", {
-                className:
-                  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white",
-                children: f.jsx(Nc, { className: "h-5 w-5" }),
-              }),
-              f.jsxs("div", {
-                children: [
-                  f.jsxs("p", {
-                    className:
-                      "font-mono text-[12px] uppercase tracking-[0.16em] text-brand-navy/60",
-                    children: [copyRu.form_013, h.number],
-                  }),
-                  f.jsx("h3", {
-                    className:
-                      "mt-1.5 font-display text-[21px] font-semibold leading-7 text-brand-navy",
-                    children: copyRu.form_014,
-                  }),
-                  f.jsx("p", {
-                    className: "mt-1.5 text-[14px] leading-6 text-ink-muted",
-                    children: copyRu.form_015,
-                  }),
-                ],
-              }),
-            ],
-          }),
-          f.jsx("dl", {
-            className: "divide-y divide-line px-6 sm:px-8",
-            children: [
-              [copyRu.form_016, h.from],
-              [copyRu.form_017, h.to],
-              [copyRu.form_018, h.cargo],
-              [copyRu.form_019, h.wagon],
-              [copyRu.form_020, h.volume],
-              [
-                copyRu.form_021,
-                [h.name, h.phone, h.email].filter(Boolean).join(" · "),
-              ],
-            ].map(([x, v]) =>
-              f.jsxs(
-                "div",
-                {
-                  className:
-                    "grid gap-1 py-3.5 sm:grid-cols-[200px_1fr] sm:gap-4",
-                  children: [
-                    f.jsx("dt", {
-                      className: "text-[12.5px] leading-5 text-ink-muted",
-                      children: x,
-                    }),
-                    f.jsx("dd", {
-                      className: "text-[14px] leading-5 text-ink",
-                      children: v,
-                    }),
-                  ],
-                },
-                x,
-              ),
-            ),
-          }),
-          f.jsxs("div", {
-            className:
-              "flex flex-col gap-3 border-t border-line px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-8",
-            children: [
-              f.jsx("p", {
-                className: "text-[12.5px] leading-5 text-ink-muted",
-                children: copyRu.form_022,
-              }),
-              f.jsx(MailDraft, { data: h }),
-              f.jsxs("button", {
-                type: "button",
-                onClick: m,
-                className: "btn btn-outline h-10 px-4 text-[13px]",
-                children: [
-                  f.jsx(pu, { className: "h-3.5 w-3.5" }),
-                  copyRu.form_023,
-                ],
-              }),
-            ],
-          }),
-        ],
-      })
-    : f.jsxs("form", {
-        onSubmit: b,
-        noValidate: !0,
-        className: "border border-line bg-white",
-        children: [
-          f.jsxs("fieldset", {
-            className: "border-b border-line px-5 py-6 sm:px-8 sm:py-7",
-            children: [
-              f.jsxs("legend", {
-                className:
-                  "mb-5 flex items-center gap-3 px-0 font-display text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-navy",
-                children: [
-                  f.jsx("span", {
-                    className:
-                      "font-mono text-[12px] font-medium text-brand-ochre",
-                    children: "01",
-                  }),
-                  copyRu.form_024,
-                ],
-              }),
-              f.jsxs("div", {
-                className: "grid gap-4 sm:grid-cols-2",
-                children: [
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-from",
-                        children: [
-                          copyRu.form_025,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsx("input", {
-                        id: "request-from",
-                        name: "from",
-                        className: Ae("field", o.from && "field-invalid"),
-                        placeholder: copyRu.form_026,
-                        value: t.from,
-                        onChange: (x) => d("from", x.target.value),
-                        autoComplete: "off",
-                        ...y("from"),
-                      }),
-                      g("from"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-to",
-                        children: [
-                          copyRu.form_027,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsx("input", {
-                        id: "request-to",
-                        name: "to",
-                        className: Ae("field", o.to && "field-invalid"),
-                        placeholder: copyRu.form_028,
-                        value: t.to,
-                        onChange: (x) => d("to", x.target.value),
-                        autoComplete: "off",
-                        ...y("to"),
-                      }),
-                      g("to"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-cargo",
-                        children: [
-                          copyRu.form_029,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsxs("select", {
-                        id: "request-cargo",
-                        name: "cargo",
-                        className: Ae(
-                          "field appearance-none bg-white pr-9",
-                          o.cargo && "field-invalid",
-                        ),
-                        value: t.cargo,
-                        onChange: (x) => d("cargo", x.target.value),
-                        ...y("cargo"),
-                        children: [
-                          f.jsx("option", {
-                            value: "",
-                            children: copyRu.form_030,
-                          }),
-                          tg.map((x) =>
-                            f.jsx("option", { value: x, children: x }, x),
-                          ),
-                        ],
-                      }),
-                      g("cargo"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-wagon",
-                        children: [
-                          copyRu.form_031,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsxs("select", {
-                        id: "request-wagon",
-                        name: "wagon",
-                        className: Ae(
-                          "field appearance-none bg-white pr-9",
-                          o.wagon && "field-invalid",
-                        ),
-                        value: t.wagon,
-                        onChange: (x) => d("wagon", x.target.value),
-                        ...y("wagon"),
-                        children: [
-                          f.jsx("option", {
-                            value: "",
-                            children: copyRu.form_032,
-                          }),
-                          Ft.map((x) =>
-                            f.jsx(
-                              "option",
-                              { value: x.id, children: x.name },
-                              x.id,
-                            ),
-                          ),
-                        ],
-                      }),
-                      g("wagon"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    className: e ? "" : "sm:col-span-2",
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-volume",
-                        children: [
-                          copyRu.form_033,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsx("input", {
-                        id: "request-volume",
-                        name: "volume",
-                        className: Ae("field", o.volume && "field-invalid"),
-                        placeholder: copyRu.form_034,
-                        value: t.volume,
-                        onChange: (x) => d("volume", x.target.value),
-                        ...y("volume"),
-                      }),
-                      g("volume"),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-          f.jsxs("fieldset", {
-            className: Ae("border-b border-line px-5 py-6 sm:px-8 sm:py-7"),
-            children: [
-              f.jsxs("legend", {
-                className:
-                  "mb-5 flex items-center gap-3 px-0 font-display text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-navy",
-                children: [
-                  f.jsx("span", {
-                    className:
-                      "font-mono text-[12px] font-medium text-brand-ochre",
-                    children: "02",
-                  }),
-                  copyRu.form_035,
-                ],
-              }),
-              f.jsxs("div", {
-                className: "grid gap-4 sm:grid-cols-2",
-                children: [
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-name",
-                        children: [
-                          copyRu.form_036,
-                          f.jsx("span", {
-                            className: "text-brand-ochre",
-                            children: "*",
-                          }),
-                        ],
-                      }),
-                      f.jsx("input", {
-                        id: "request-name",
-                        name: "name",
-                        className: Ae("field", o.name && "field-invalid"),
-                        placeholder: copyRu.form_037,
-                        value: t.name,
-                        onChange: (x) => d("name", x.target.value),
-                        autoComplete: "name",
-                        ...y("name"),
-                      }),
-                      g("name"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsx("label", {
-                        className: "field-label",
-                        htmlFor: "request-company",
-                        children: copyRu.form_038,
-                      }),
-                      f.jsx("input", {
-                        id: "request-company",
-                        name: "company",
-                        className: "field",
-                        placeholder: copyRu.form_039,
-                        value: n,
-                        onChange: (x) => s(x.target.value),
-                        autoComplete: "organization",
-                      }),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsxs("label", {
-                        className: "field-label",
-                        htmlFor: "request-phone",
-                        children: [
-                          copyRu.form_040,
-                          f.jsx("span", {
-                            className: "text-ink-muted",
-                            children: copyRu.form_041,
-                          }),
-                        ],
-                      }),
-                      f.jsx("input", {
-                        id: "request-phone",
-                        name: "phone",
-                        type: "tel",
-                        className: Ae("field", o.phone && "field-invalid"),
-                        placeholder: "+7 (___) ___-__-__",
-                        value: t.phone,
-                        onChange: (x) => d("phone", x.target.value),
-                        autoComplete: "tel",
-                        ...y("phone"),
-                      }),
-                      g("phone"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    children: [
-                      f.jsx("label", {
-                        className: "field-label",
-                        htmlFor: "request-email",
-                        children: "E-mail",
-                      }),
-                      f.jsx("input", {
-                        id: "request-email",
-                        name: "email",
-                        type: "email",
-                        className: Ae("field", o.email && "field-invalid"),
-                        placeholder: "name@company.kz",
-                        value: t.email,
-                        onChange: (x) => d("email", x.target.value),
-                        autoComplete: "email",
-                        ...y("email"),
-                      }),
-                      g("email"),
-                    ],
-                  }),
-                  f.jsxs("div", {
-                    className: "sm:col-span-2",
-                    children: [
-                      f.jsx("label", {
-                        className: "field-label",
-                        htmlFor: "request-comment",
-                        children: copyRu.form_042,
-                      }),
-                      f.jsx("textarea", {
-                        id: "request-comment",
-                        name: "comment",
-                        className: "field field-textarea",
-                        placeholder: copyRu.form_043,
-                        value: a,
-                        onChange: (x) => i(x.target.value),
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-          f.jsxs("div", {
-            className: "px-5 py-5 sm:px-8",
-            children: [
-              o.form
-                ? f.jsx("p", {
-                    className:
-                      "mb-4 border border-[#B42318]/25 bg-[#FDECEA] px-3 py-2 text-[13px] leading-5 text-[#B42318]",
-                    role: "alert",
-                    children: o.form,
-                  })
-                : null,
-              f.jsxs("div", {
-                className:
-                  "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
-                children: [
-                  f.jsx("p", {
-                    className:
-                      "max-w-[360px] text-[12px] leading-[19px] text-ink-muted",
-                    children: copyRu.form_044,
-                  }),
-                  f.jsx("button", {
-                    type: "submit",
-                    disabled: c === "submitting",
-                    "aria-busy": c === "submitting",
-                    className:
-                      "btn btn-navy w-full shrink-0 sm:w-auto rg-prepare",
-                    children:
-                      c === "submitting"
-                        ? f.jsxs(f.Fragment, {
-                            children: [
-                              f.jsx(kc, { className: "h-4 w-4 animate-spin" }),
-                              copyRu.form_045,
-                            ],
-                          })
-                        : f.jsxs(f.Fragment, {
-                            children: [
-                              copyRu.form_046,
-                              f.jsx(Nr, { className: "h-4 w-4" }),
-                            ],
-                          }),
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ],
-      });
+  Ui = Tf.map((e) => ({ label: e.title, to: `/${e.slug}/` }));
+function hg({ service = "" }) {
+  return f.jsx(Enquiry, { cargo: tg, wagons: Ft, service });
 }
 const rn = { x: 505, y: 283 },
   pg =
@@ -14067,15 +13557,18 @@ function Sg() {
       f.jsxs("section", {
         className: "relative isolate overflow-hidden bg-brand-navy",
         children: [
-          f.jsx("img", {
-            src: Vn.hero,
-            fetchPriority: "high",
-            style: { objectPosition: "88% 16%" },
-            alt: copyRu.home_012,
-            className:
-              "absolute inset-0 h-full w-full object-cover object-[62%_center]",
-            loading: "eager",
-          }),
+          f.jsxs("picture", {children: [
+            f.jsx("source", {media:"(max-width: 430px)",srcSet:siteBase+"/assets/images/hero-mobile.webp"}),
+            f.jsx("img", {
+              src: Vn.hero,
+              fetchPriority: "high",
+              style: { objectPosition: "88% 16%" },
+              alt: copyRu.home_012,
+              className:
+                "absolute inset-0 h-full w-full object-cover object-[62%_center]",
+              loading: "eager",
+            }),
+          ]}),
           f.jsx("div", {
             className:
               "absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/94 to-brand-navy/35",
@@ -14227,7 +13720,7 @@ function Sg() {
               title: copyRu.home_020,
               description: copyRu.home_021,
               action: f.jsxs(se, {
-                to: "/services",
+                to: "/services/",
                 className: "link-underline",
                 children: [
                   copyRu.home_022,
@@ -14383,6 +13876,7 @@ function Sg() {
                   className: "mt-4 text-[15px] leading-[26px] text-ink-muted",
                   children: copyRu.home_054,
                 }),
+                f.jsx(se, { to: pricePath, className:"rg-cost-link", children:"Из чего складывается стоимость →" }),
                 f.jsx(ContactLinks, { place: "request" }),
                 f.jsx("ol", {
                   className: "mt-7 space-y-4 border-t border-line pt-6",
@@ -14427,7 +13921,7 @@ function Sg() {
     ],
   });
 }
-const Ng = (e) => `/services/${e ?? "railway-freight"}`;
+const Ng = (e) => `/services/${e ?? "railway-freight"}/`;
 function kg() {
   return f.jsxs(f.Fragment, {
     children: [
@@ -14658,7 +14152,7 @@ function kg() {
               ],
             }),
             f.jsx(se, {
-              to: "/#request",
+              to: pricePath,
               className: "btn btn-navy shrink-0",
               children: copyRu.details_016,
             }),
@@ -14691,12 +14185,12 @@ function Eg() {
           className: "mt-7 flex flex-wrap gap-3",
           children: [
             f.jsx(se, {
-              to: "/services",
+              to: "/services/",
               className: "btn btn-navy",
               children: copyRu.details_020,
             }),
             f.jsx(se, {
-              to: "/#request",
+              to: pricePath,
               className: "btn btn-outline",
               children: copyRu.details_021,
             }),
@@ -14735,7 +14229,7 @@ function jg() {
                   children: "/",
                 }),
                 f.jsx(se, {
-                  to: "/services",
+                  to: "/services/",
                   className: "transition-colors hover:text-white",
                   children: copyRu.details_024,
                 }),
@@ -14775,7 +14269,7 @@ function jg() {
                       className: "mt-7 flex flex-col gap-3 sm:flex-row",
                       children: [
                         f.jsxs(se, {
-                          to: "/#request",
+                          to: pricePath, state: {service:t.slug},
                           className: "btn btn-accent w-full sm:w-auto",
                           children: [
                             copyRu.details_026,
@@ -14783,7 +14277,7 @@ function jg() {
                           ],
                         }),
                         f.jsx(se, {
-                          to: "/services",
+                          to: "/services/",
                           className: "btn btn-outline-light w-full sm:w-auto",
                           children: copyRu.details_027,
                         }),
@@ -14869,7 +14363,7 @@ function jg() {
                   f.jsx("div", {
                     className: "border-t border-line px-5 py-4",
                     children: f.jsxs(se, {
-                      to: "/#request",
+                      to: pricePath, state: {service:t.slug},
                       className: "link-underline",
                       children: [
                         copyRu.details_036,
@@ -14988,7 +14482,7 @@ function jg() {
                   ],
                 }),
                 f.jsxs(se, {
-                  to: "/services",
+                  to: "/services/",
                   className: "link-underline shrink-0",
                   children: [
                     copyRu.details_046,
@@ -15045,6 +14539,7 @@ const phoneLink = "tel:" + company.phone.replace(/[^+0-9]/g, "");
 const whatsappLink = "https://wa.me/" + company.phone.replace(/\D/g, "");
 const telegramLink = "https://t.me/+" + company.phone.replace(/\D/g, "");
 const emailLink = "mailto:" + company.email;
+const yandexMapLink = "https://yandex.kz/maps/?text=" + encodeURIComponent(company.street);
 const mapLink =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(company.street);
@@ -15071,88 +14566,6 @@ function ContactLinks({ place }) {
   if (place === "request") return rgElement("div", group, phone, chat, mail, telegram);
   return rgElement("div", group, phone, mail, chat, telegram,
     rgElement("a", { href: "https://www.instagram.com/razon_group/", className: "rg-instagram", ...external }, "Instagram"),
-  );
-}
-function MailDraft({ data }) {
-  const [state, setState] = le.useState("");
-  const subject = data.from
-    ? "Расчёт ставки " + data.number + " — " + data.from + " → " + data.to
-    : "Обращение с сайта Razon Group";
-  const body = data.from
-    ? [
-        "Станция отправления — " + data.from,
-        "Станция назначения — " + data.to,
-        "Груз — " + data.cargo,
-        "Вагон — " + data.wagon,
-        "Объём — " + data.volume,
-        "Имя — " + data.name,
-        data.company,
-        data.phone,
-        data.email,
-        data.comment,
-      ]
-        .filter(Boolean)
-        .join("\n")
-    : [data.name, data.contact, "", data.message].join("\n");
-  const url =
-    emailLink +
-    "?subject=" +
-    encodeURIComponent(subject) +
-    "&body=" +
-    encodeURIComponent(body);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(body);
-      setState("Текст скопирован");
-    } catch {
-      setState("Выделите и скопируйте текст ниже");
-    }
-  }
-  const [result, setResult] = le.useState("ready");
-  async function send(event) {
-    event.preventDefault();
-    if (result === "sending") return;
-    const form = new FormData(event.currentTarget);
-    setResult("sending");
-    try {
-      const response = await fetch(siteBase + "/send.php", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({...data, consent:form.has("consent"), website:form.get("website")}),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok || !(await response.json()).accepted) throw Error();
-      setResult("sent");
-      window.dispatchEvent(new CustomEvent('rg-accepted',{detail:data.from?'request':'message'}));
-    } catch {
-      setResult("failed");
-    }
-  }
-  if (result === "sent") return rgElement("p", {role:"status"}, "Обращение принято к отправке на info@razongroup.kz.");
-  return rgElement(
-    "form",
-    {className:"rg-draft", onSubmit:send},
-    rgElement("input", {type:"text",name:"website",hidden:true, tabIndex:-1, autoComplete:"off"}),
-    rgElement("label", {style:{fontSize:13, lineHeight:1.5, width:"100%"}},
-      rgElement("input",{type:"checkbox",name:"consent",required:true}),
-      " Согласен на обработку указанных данных ТОО «Razon Group» для ответа на обращение. ",
-      rgElement("a",{href:"/privacy.html",target:"_blank",rel:"noopener",style:{textDecoration:"underline"}},"Условия обработки данных")),
-    rgElement("button",{type:"submit",className:"btn btn-accent",disabled:result==="sending"},
-      result==="sending" ? "Отправляем…" : "Отправить"),
-    result==="failed" && rgElement("p",{role:"alert"},"Отправку подтвердить не удалось. Используйте почту или WhatsApp."),
-    rgElement(
-      "a",
-      { className: "btn btn-accent", href: url },
-      "Открыть в почте ↗",
-    ),
-    rgElement("button", { type: "button", onClick: copy }, "Скопировать текст"),
-    rgElement("small", { "aria-live": "polite" }, state),
-    state.startsWith("Выделите") &&
-      rgElement("textarea", {
-        readOnly: true,
-        value: body,
-        onFocus: (e) => e.target.select(),
-      }),
   );
 }
 function CompanyPage({ page }) {
@@ -15217,6 +14630,7 @@ function CompanyPage({ page }) {
                       null,
                       company.office,
                       rgElement("br"),
+                      rgElement("a",{className:"rg-map",href:yandexMapLink,target:"_blank",rel:"noopener noreferrer"},"Яндекс Карты ↗"),
                       rgElement(
                         "a",
                         {
@@ -15225,7 +14639,7 @@ function CompanyPage({ page }) {
                           target: "_blank",
                           rel: "noopener noreferrer",
                         },
-                        "Открыть на карте ↗",
+                        "Google Карты ↗",
                       ),
                     ),
                 ),
@@ -15271,7 +14685,7 @@ function CompanyPage({ page }) {
               le.Fragment,
               null,
               rgElement(ContactLinks, { place: "aside" }),
-              rgElement(se, { to: "/contacts" }, "Адрес и контакты →"),
+              rgElement(se, { to: "/contacts/" }, "Адрес и контакты →"),
             ),
       ),
     ),
@@ -15289,7 +14703,7 @@ function RailMap() {
     const v = area.current, s = sheet.current;
     if (!v || !s) return;
     const ids = [];
-    if (s.clientWidth > 1500 || level) {
+    if (level > 0 && s.clientWidth * Math.min(devicePixelRatio || 1, 2) > 1600) {
       for (let i=0;i<16;i++) {
         const x=i%4, y=Math.floor(i/4), w=s.clientWidth/4, k=s.clientHeight/4;
         if (x*w<v.scrollLeft+v.clientWidth && (x+1)*w>v.scrollLeft &&
@@ -15334,6 +14748,7 @@ function RailMap() {
           control("−",()=>zoom(level-1),!level,"Уменьшить"),
           control("+",()=>zoom(level+1),level>=Math.ceil(Math.log2(12288/(area.current?.clientWidth||320))),"Увеличить"),
           control("Вся карта",()=>zoom(0)),
+          h("output",{"aria-label":"Масштаб карты","aria-live":"polite"},"×" + 2**level),
           control(full?"Свернуть":"На весь экран",()=>setFull(!full))),
         h("div",{className:"rail-area"+(level?"":" rail-fit"),ref:area,tabIndex:0,onScroll:refresh,
           "aria-label":"Карта с прокруткой",role:"region",
@@ -15368,7 +14783,7 @@ function RailMap() {
           h("p",null,"Треугольник обозначает узловую станцию, квадрат — внеклассную, круг — другие станции. Цифры в кружках показывают число путей. Жёлтым выделены электрифицированные участки, чёрным пунктиром — проектируемые линии.")),
         h("section",null,h("h2",null,"Где искать пограничные станции"),
           h("p",null,"На востоке, у границы с Китаем, найдите Достык и Алтынколь. На юге, в направлении Узбекистана, — Сарыагаш. Для ориентира в центре страны используйте Астану и Караганду, на западе — Актобе и Атырау."))),
-      h("div",{className:"rail-quote"},h("p",null,"Планируете отправку груза? Укажите станции отправления и назначения, груз и вес. Проверим маршрут и рассчитаем ставку."),h(se,{to:"/#request",className:"btn btn-accent"},"Рассчитать перевозку →"))));
+      h("div",{className:"rail-quote"},h("p",null,"Планируете отправку груза? Укажите маршрут и вид груза. Проверим маршрут и рассчитаем ставку."),h(se,{to:pricePath,className:"btn btn-accent"},"Рассчитать перевозку →"))));
 }
 
 function Og() {
@@ -15403,7 +14818,7 @@ function Og() {
                   children: copyRu.company_012,
                 }),
                 f.jsx(se, {
-                  to: "/services",
+                  to: "/services/",
                   className: "btn btn-outline",
                   children: copyRu.company_013,
                 }),
@@ -15439,7 +14854,17 @@ function qi({ variant: e = "light", size: t = "header", className: r }) {
       });
 }
 function Pg() {
-  const { pathname: e } = $i(),
+  const header = le.useRef(null);
+  le.useEffect(() => {
+    const update = () => header.current?.classList.toggle("rg-scrolled", window.scrollY > 75);
+    update();
+    window.addEventListener("scroll", update, {passive:true});
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  const { pathname: e, state } = $i(),
+    requestLink = e.replace(/\/$/, "") + "/" === pricePath
+      ? { to:pricePath + "#request", state }
+      : { to:"/#request" },
     [t, r] = le.useState(!1),
     n = le.useRef(null);
   return (
@@ -15464,7 +14889,7 @@ function Pg() {
       );
     }, [t]),
     f.jsxs("header", {
-      className: "sticky top-0 z-40",
+      ref: header, className: "sticky top-0 z-40",
       children: [
         f.jsx("div", {
           className: "hidden bg-brand-navy text-white/70 lg:block",
@@ -15543,7 +14968,7 @@ function Pg() {
                                     f.jsxs(
                                       se,
                                       {
-                                        to: `/services/${a.slug}`,
+                                        to: `/services/${a.slug}/`,
                                         className:
                                           "flex items-start gap-3 px-3 py-2.5 transition-colors hover:bg-mist",
                                         children: [
@@ -15563,7 +14988,7 @@ function Pg() {
                                     ),
                                   ),
                                   f.jsxs(se, {
-                                    to: "/services",
+                                    to: "/services/",
                                     className:
                                       "mt-1 flex items-center justify-between border-t border-line px-3 py-2.5 font-display text-[13px] font-medium text-brand-navy transition-colors hover:text-brand-teal",
                                     children: [
@@ -15598,7 +15023,7 @@ function Pg() {
                         ),
                   ),
                   f.jsx(se, {
-                    to: "/#request",
+                    ...requestLink,
                     className: "btn btn-accent ml-3 h-11 px-5 text-[14px]",
                     children: copyRu.header_009,
                   }),
@@ -15632,7 +15057,7 @@ function Pg() {
                     ),
                   ),
                   f.jsx(se, {
-                    to: "/#request",
+                    ...requestLink,
                     className: "btn btn-accent h-10 px-4 text-[13px]",
                     children: copyRu.header_010,
                   }),
@@ -15705,7 +15130,7 @@ function Pg() {
                           ),
                           f.jsx("li", {
                             children: f.jsxs(se, {
-                              to: "/services",
+                              to: "/services/",
                               onClick: () => r(!1),
                               className:
                                 "flex items-center justify-between border-b border-white/10 py-3.5 font-display text-[19px] font-medium text-white",
@@ -15745,7 +15170,7 @@ function Pg() {
                       ),
                     }),
                     f.jsx(se, {
-                      to: "/#request",
+                      ...requestLink,
                       onClick: () => r(!1),
                       className: "btn btn-accent mt-8 w-full",
                       children: copyRu.header_016,
@@ -15763,219 +15188,8 @@ function Pg() {
     })
   );
 }
-const Ig = /^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/;
-function Bg({ tone: e = "dark" }) {
-  const t = e === "dark",
-    [r, n] = le.useState(""),
-    [s, a] = le.useState(""),
-    [i, o] = le.useState(""),
-    [l, c] = le.useState({}),
-    [u, h] = le.useState("idle"),
-    p = () => {
-      const g = {};
-      return (
-        r.trim().length < 2 && (g.name = copyRu.footer_001),
-        s.trim()
-          ? !/^(?=(?:\D*\d){9,15}\D*$)\+?[\d ()-]+$/.test(s.trim()) &&
-            !Ig.test(s.trim()) &&
-            (g.contact = copyRu.footer_002)
-          : (g.contact = copyRu.footer_003),
-        i.trim().length < 10 && (g.message = copyRu.footer_004),
-        g
-      );
-    },
-    d = async (g) => {
-      g.preventDefault();
-      const x = p();
-      if ((c(x), !(Object.keys(x).length > 0))) {
-        h("success");
-      }
-    },
-    b = Ae(
-      "field h-11 px-3 text-[14px]",
-      t &&
-        "border-white/20 bg-white/5 text-white placeholder:text-white/40 focus:border-brand-teal",
-    ),
-    m = Ae(
-      "mb-1.5 block font-display text-[12px] font-medium leading-4",
-      t ? "text-white/60" : "text-ink",
-    ),
-    y = Ae(
-      "mt-1 text-[12px] leading-4",
-      t ? "text-[#F3A9A2]" : "text-[#B42318]",
-    );
-  return u === "success"
-    ? f.jsxs("div", {
-        className: Ae(
-          "mt-5 flex items-start gap-3 border p-4",
-          t
-            ? "border-brand-teal/40 bg-white/5"
-            : "border-brand-teal/30 bg-brand-teal-soft",
-        ),
-        role: "status",
-        children: [
-          f.jsx(Nc, {
-            className: Ae(
-              "mt-0.5 h-4 w-4 shrink-0",
-              t ? "text-brand-teal" : "text-brand-navy",
-            ),
-          }),
-          f.jsxs("div", {
-            children: [
-              f.jsx("p", {
-                className: Ae(
-                  "text-[13.5px] font-medium leading-5",
-                  t ? "text-white" : "text-brand-navy",
-                ),
-                children: copyRu.footer_006,
-              }),
-              f.jsx("p", {
-                className: Ae(
-                  "mt-1 text-[12.5px] leading-5",
-                  t ? "text-white/60" : "text-ink-muted",
-                ),
-                children: copyRu.footer_007,
-              }),
-              f.jsx(MailDraft, { data: { name: r, contact: s, message: i } }),
-              f.jsx("button", {
-                type: "button",
-                onClick: () => h("idle"),
-                className: Ae(
-                  "mt-2 font-display text-[12.5px] font-medium underline decoration-1 underline-offset-4",
-                  t
-                    ? "text-white/70 hover:text-white"
-                    : "text-brand-navy hover:text-brand-teal",
-                ),
-                children: copyRu.footer_008,
-              }),
-            ],
-          }),
-        ],
-      })
-    : f.jsxs("form", {
-        className: "mt-5 space-y-3",
-        onSubmit: d,
-        noValidate: !0,
-        children: [
-          f.jsxs("div", {
-            children: [
-              f.jsx("label", {
-                className: m,
-                htmlFor: "feedback-name",
-                children: copyRu.footer_009,
-              }),
-              f.jsx("input", {
-                id: "feedback-name",
-                name: "name",
-                value: r,
-                onChange: (g) => n(g.target.value),
-                className: Ae(b, l.name && "border-[#F3A9A2]"),
-                placeholder: copyRu.footer_010,
-                "aria-invalid": !!l.name,
-                "aria-describedby": l.name ? "feedback-name-error" : void 0,
-              }),
-              l.name
-                ? f.jsx("p", {
-                    id: "feedback-name-error",
-                    className: y,
-                    role: "alert",
-                    children: l.name,
-                  })
-                : null,
-            ],
-          }),
-          f.jsxs("div", {
-            children: [
-              f.jsx("label", {
-                className: m,
-                htmlFor: "feedback-contact",
-                children: copyRu.footer_011,
-              }),
-              f.jsx("input", {
-                id: "feedback-contact",
-                name: "contact",
-                value: s,
-                onChange: (g) => a(g.target.value),
-                className: Ae(b, l.contact && "border-[#F3A9A2]"),
-                placeholder: copyRu.footer_012,
-                "aria-invalid": !!l.contact,
-                "aria-describedby": l.contact
-                  ? "feedback-contact-error"
-                  : void 0,
-              }),
-              l.contact
-                ? f.jsx("p", {
-                    id: "feedback-contact-error",
-                    className: y,
-                    role: "alert",
-                    children: l.contact,
-                  })
-                : null,
-            ],
-          }),
-          f.jsxs("div", {
-            children: [
-              f.jsx("label", {
-                className: m,
-                htmlFor: "feedback-message",
-                children: copyRu.footer_013,
-              }),
-              f.jsx("textarea", {
-                id: "feedback-message",
-                name: "message",
-                value: i,
-                onChange: (g) => o(g.target.value),
-                className: Ae(
-                  b,
-                  "min-h-[92px] resize-y py-2.5",
-                  l.message && "border-[#F3A9A2]",
-                ),
-                placeholder: copyRu.footer_014,
-                "aria-invalid": !!l.message,
-                "aria-describedby": l.message
-                  ? "feedback-message-error"
-                  : void 0,
-              }),
-              l.message
-                ? f.jsx("p", {
-                    id: "feedback-message-error",
-                    className: y,
-                    role: "alert",
-                    children: l.message,
-                  })
-                : null,
-            ],
-          }),
-          l.form
-            ? f.jsx("p", { className: y, role: "alert", children: l.form })
-            : null,
-          f.jsx("button", {
-            type: "submit",
-            disabled: u === "submitting",
-            "aria-busy": u === "submitting",
-            className: Ae(
-              "btn h-11 w-full text-[13.5px]",
-              t ? "bg-white text-brand-navy hover:bg-white/90" : "btn-navy",
-            ),
-            children:
-              u === "submitting"
-                ? f.jsxs(f.Fragment, {
-                    children: [
-                      f.jsx(kc, { className: "h-4 w-4 animate-spin" }),
-                      copyRu.footer_015,
-                    ],
-                  })
-                : copyRu.footer_016,
-          }),
-          f.jsx("p", {
-            className: Ae(
-              "text-[12px] leading-4",
-              t ? "text-white/35" : "text-ink-muted",
-            ),
-            children: copyRu.footer_017,
-          }),
-        ],
-      });
+function Bg({ tone = "dark" }) {
+  return f.jsx(Enquiry, { dark: tone === "dark" });
 }
 function Dg() {
   const isContacts = $i().pathname.replace(/\/$/, "") === "/contacts";
@@ -16018,7 +15232,7 @@ function Dg() {
                     "li",
                     {
                       children: f.jsx(se, {
-                        to: `/services/${e.slug}`,
+                        to: `/services/${e.slug}/`,
                         className:
                           "text-[13.5px] leading-5 text-white/70 transition-colors hover:text-white",
                         children: e.title,
@@ -16050,6 +15264,7 @@ function Dg() {
                       children: copyRu.footer_024,
                     }),
                   }),
+                  f.jsx("li",{children:f.jsx(se,{to:pricePath,className:"text-[13.5px] leading-5 text-white/70 transition-colors hover:text-white",children:"Расчёт стоимости перевозки"})}),
                   f.jsx("li",{children:f.jsx(se,{to:railPath,className:"text-[13.5px] leading-5 text-white/70 transition-colors hover:text-white",children:railName})}),
                   Ui.map((e) =>
                     f.jsx(
@@ -16149,7 +15364,7 @@ const Mg = () => {
       if (t) {
         const r = document.getElementById(t.slice(1));
         if (r) {
-          r.scrollIntoView({ behavior: "smooth", block: "start" });
+          r.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
           return;
         }
       }
@@ -16198,7 +15413,7 @@ function uw() {
               children: copyRu.footer_032,
             }),
             f.jsx(se, {
-              to: "/services",
+              to: "/services/",
               className: "btn btn-outline",
               children: copyRu.footer_033,
             }),
@@ -16218,6 +15433,7 @@ const hw = () =>
             f.jsx(Mt, { path: "/services", element: f.jsx(kg, {}) }),
             f.jsx(Mt, { path: "/services/:slug", element: f.jsx(jg, {}) }),
             f.jsx(Mt, { path: railPath, element: f.jsx(RailMap, {}) }),
+            f.jsx(Mt, { path: pricePath, element: f.jsx(CostPage, {}) }),
             f.jsx(Mt, { path: "/:section", element: f.jsx(Og, {}) }),
             f.jsx(Mt, { path: "*", element: f.jsx(uw, {}) }),
           ],

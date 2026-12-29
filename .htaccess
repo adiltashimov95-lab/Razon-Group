@@ -1,0 +1,11 @@
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Only redirect explicit public requests, never the internal directory index.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+/)*index\.html(?:[?\s]) [NC]
+RewriteRule ^((?:[a-z0-9-]+/)*)index\.html$ https://razongroup.kz/$1 [R=301,L,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^www\.razongroup\.kz(?::\d+)?$ [NC]
+RewriteRule ^ https://razongroup.kz%{REQUEST_URI} [R=301,L,NE]
+</IfModule>

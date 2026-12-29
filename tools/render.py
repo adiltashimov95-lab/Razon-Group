@@ -37,14 +37,17 @@ def template(url, file, body, search_tags=""):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css?v=13">
+  <link rel="stylesheet" href="{assets}wagons.css?v=20261219-ab1">
   <link rel="stylesheet" href="{assets}rail.css">
+  <link rel="stylesheet" href="{assets}about.css?v=20261219-ab1">
+  <link rel="stylesheet" href="{assets}glass.css?v=1">
+  <link rel="stylesheet" href="{assets}enquiry.css?v=1">
   {search_tags}
-  <script type="module" src="{assets}analytics.js?v=5"></script>
+  <script type="module" src="{assets}analytics.js?v=6"></script>
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=18"></script>
+  <script type="module" src="{assets}app.js?v=20261229-glass1"></script>
 </body>
 </html>
 '''
@@ -52,13 +55,15 @@ def template(url, file, body, search_tags=""):
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     page = browser.new_page()
+    page.set_default_timeout(60000)
     page.route("**/*", serve)
     errors = []
-    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.on("pageerror", lambda err: (print(err, flush=True),errors.append(str(err))))
     output = {}
     for url, file in urls.items():
+        print(url,flush=True)
         page.goto(url)
-        page.wait_for_selector("main h1", timeout=4000)
+        page.wait_for_selector("main h1", timeout=30000)
         assert not errors, errors
         body = page.locator("#root").evaluate("""root => {
           const copy = root.cloneNode(true);
@@ -74,7 +79,7 @@ with sync_playwright() as playwright:
           }
           return copy.innerHTML;
         }""")
-        page.wait_for_selector("#rg-schema", state="attached", timeout=4000)
+        page.wait_for_selector("#rg-schema", state="attached", timeout=30000)
         tags = page.locator('head #rg-schema, head meta[property^="og:"]').evaluate_all("els => els.map(el=>el.outerHTML)")
         assert len(tags) == 7, url
         output[file] = template(url, file, body, "\n  ".join(tags))
@@ -89,4 +94,4 @@ Path("sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 {locations}
 </urlset>
 ''')
-Path("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
+Path("robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /totals.php\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&ymclid /\n\nSitemap: {base}sitemap.xml\n")

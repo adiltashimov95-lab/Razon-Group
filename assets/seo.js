@@ -1,6 +1,6 @@
 export function updateSearchData(path, page, base, company, service) {
   if (["razongroup.kz","www.razongroup.kz"].includes(location.hostname)) {
-    import("./analytics.js?v=5").then(m => m.visit()).catch(() => {});
+    import("./analytics.js?v=6").then(m => m.visit()).catch(() => {});
   }
   const url = new URL(path === "/" ? "" : path.slice(1) + "/", base).href;
   const home = base.href;
@@ -14,6 +14,11 @@ export function updateSearchData(path, page, base, company, service) {
   }];
   if (path !== "/") {
     const steps = [["Главная", home]];
+    if (path === "/raschet-stoimosti-perevozki") {
+      steps.push(["Услуги", new URL("services/", base).href]);
+      graph.push({"@type":"Service","@id":url+"#service",url,provider,
+        name:"Расчёт стоимости железнодорожной перевозки",description:page.description});
+    }
     if (service) {
       steps.push(["Услуги", new URL("services/", base).href]);
       graph.push({ "@type": "Service", "@id": url + "#service", url,

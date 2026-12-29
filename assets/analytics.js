@@ -3,7 +3,7 @@ function publicPage() {
   if (!['razongroup.kz', 'www.razongroup.kz'].includes(location.hostname)) return null;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = path.endsWith('/') || path === '/privacy.html' ? path : path + '/';
-  const allowed = /^\/(?:privacy\.html|contacts\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/;
+  const allowed = /^\/(?:privacy\.html|contacts\/|raschet-stoimosti-perevozki\/|documents\/|karta-zheleznyh-dorog-kazahstana\/|news\/|vacancies\/|services\/(?:containers-multimodal\/|freight-forwarding\/|railway-freight\/|rolling-stock\/|tariff-payment\/|transit\/)?)?$/;
   return allowed.test(page) ? page : null;
 }
 function total(event) {
@@ -24,7 +24,19 @@ document.addEventListener('click', e=>{
   if (type) total(type);
 },true);
 window.addEventListener('rg-accepted', e => {
-  if (['request','message'].includes(e.detail)) total(e.detail);
+  const path = publicPage();
+  if (!path || !['request','message'].includes(e.detail)) return;
+  total(e.detail);
+  if (browserOptOut || choice === 'no') return;
+  const form_type = e.detail === 'request' ? 'freight_quote' : 'contact';
+  if (googleConsent !== undefined && !window[googleOptOut]) {
+    gtag('event', 'generate_lead', {
+      send_to: googleId, form_type, page_location:location.origin + path, page_referrer:previousUrl
+    });
+  }
+  if (choice === 'yes' && yandexActive && !window[yandexOptOut]) {
+    window.ym(yandexId, 'reachGoal', 'generate_lead', {form_type});
+  }
 });
 
 const preferenceKey = 'rg:analytics:2';
@@ -166,7 +178,7 @@ function measure(page) {
 }
 
 const statusMessages = {
-  basic: 'Включён базовый учёт просмотров в Google и Яндексе.',
+  basic: 'Включён базовый учёт без аналитических cookie.',
   yes: 'Включена расширенная статистика Google и Яндекса.',
   no: 'Внешняя статистика отключена.'
 };

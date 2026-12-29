@@ -1,0 +1,36 @@
+.rg-enquiry{min-width:0;color:#10243b;line-height:1.45}
+.rg-enquiry.rg-quote{background:#fff;border:1px solid #d9e0e3;padding:clamp(18px,3vw,36px)}
+.rg-enquiry.rg-dark{color:white;margin-top:18px}
+.rg-enquiry fieldset{min-width:0}
+.rg-fields{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.rg-enquiry label,.rg-enquiry summary{display:block;font:550 14px/1.45 Onest,Arial,sans-serif}
+.rg-enquiry .field{font-size:16px;width:100%;min-width:0;padding:10px 12px;line-height:1.4;height:48px;color:#10243b;background-color:white;scroll-margin-top:124px;margin-top:6px;border:1px solid #a5b6c2}
+.rg-enquiry .field:focus{outline:2px solid #007687;outline-offset:2px}
+.rg-enquiry .field::placeholder{color:#586c78;opacity:1}
+.rg-enquiry textarea.field{height:auto;display:block;resize:vertical}
+.rg-enquiry .field[aria-invalid=true]{border-color:#ae2614;box-shadow:inset 0 0 0 1px #ae2614}
+.rg-enquiry.rg-dark .field{background:#ffffff12;border-color:#ffffff80;color:#fff}
+.rg-dark .field::placeholder{color:#c8d5df}
+.rg-form-hint{font-size:16px;margin-bottom:20px;color:#324c62}
+.rg-enquiry details{border-block:1px solid #d9e0e3;margin-top:22px}
+.rg-enquiry summary{cursor:pointer;display:list-item;padding-block:14px;color:#00677b}
+.rg-enquiry summary span{font-size:12px;color:#536776;margin-left:12px;font-weight:400;display:inline-block}
+.rg-enquiry details .rg-fields{margin-bottom:20px}
+.rg-enquiry .rg-consent{display:flex;align-items:flex-start;gap:10px;margin-top:18px}
+.rg-consent input{width:21px;height:21px;flex-shrink:0;accent-color:#00677b;scroll-margin-top:110px}
+.rg-enquiry .rg-consent label{cursor:pointer;font-size:13px;line-height:20px;font-weight:420}
+.rg-enquiry a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.rg-enquiry .btn{width:100%;margin-top:18px;min-height:48px;height:auto;white-space:normal;padding:12px;font-size:15px}
+.rg-enquiry .rg-field-error,.rg-enquiry .rg-failed{color:#a32a18;margin:6px 0 0;font-size:14px}
+.rg-dark .rg-field-error,.rg-dark .rg-failed{color:#ffd6c8}
+.rg-failed,.rg-receipt{scroll-margin-top:124px;overflow-wrap:anywhere}
+.rg-failed{padding:12px 0}
+.rg-receipt{border-left:3px solid #00a6ad;padding:6px 12px}
+.rg-receipt h3{font-weight:650;font-size:20px}
+.rg-receipt p{margin:8px 0;font-size:14px}
+.rg-wide{grid-column:1/-1}
+@media(min-width:700px){.rg-quote .rg-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-quote .btn{width:auto;padding-inline:28px}}
+@media(max-width:699px){.rg-enquiry.rg-quote{padding:17px}.rg-enquiry summary span{display:block;margin:2px 0 0 17px}
+#request{padding-block:34px}#request .shell{gap:18px}
+#request .shell>div:first-child>ol,#request .shell>div:first-child>ol+div,#request .shell>div:first-child>p:not(.eyebrow){display:none}
+#request .rg-request{margin-top:15px}#request .shell>div:first-child h2{margin-top:8px}}
