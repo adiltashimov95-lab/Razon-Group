@@ -110,7 +110,7 @@ html{background:#e8f0fd}
 #root section.bg-mist,#root .rg-page{background:var(--rg-fill)}
 #root main section.section-pad.bg-white,#root #about.rg-about{background:radial-gradient(ellipse at 5% 35%,#d4e9ff8c,transparent 57%),radial-gradient(ellipse at 94% 74%,#dddffc8c,transparent 63%),linear-gradient(160deg,#f6f7fd,#f8fbff)}
 #root #services,#root #request,#root .bg-mist{border-color:transparent}
-#root .service-cover .service-scene,#root a:has(>.service-scene),#root .fleet-info,#root .rg-aside,#root #request form,#root .rg-draft,#root main aside>div.border,#root .rg-body .rg-aside,#root .rail-notes>article{
+#root .service-cover .service-scene,#root a:has(>.service-scene),#root .rg-aside,#root #request form,#root .rg-draft,#root main aside>div.border,#root .rg-body .rg-aside,#root .rail-notes>article{
  background:var(--rg-panel);box-shadow:var(--rg-shadow);border-radius:29px;border-color:#ffffffdb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
 #root main aside>div.border{overflow:hidden}
 #root .service-cover .service-scene{background:linear-gradient(150deg,#fff,#e0eaffcc);box-shadow:var(--rg-rim)}
@@ -127,14 +127,7 @@ html{background:#e8f0fd}
 #root main .grid.bg-line{background:#ffffff73;border:1px solid #fff;gap:1px;border-radius:26px;box-shadow:var(--rg-shadow);overflow:hidden}
 #root main .grid.bg-line>.bg-white{background:#ffffff82;box-shadow:inset 0 0 0 .5px var(--rg-edge)}
 #root main .grid.bg-line>a:hover{background:#e5efff}
-#root .fleet [role=radiogroup]{background:none;border:none;box-shadow:none;gap:9px;overflow:visible;border-radius:0}
-#root .fleet [role=radio]{border-radius:22px;box-shadow:var(--rg-shadow);background:var(--rg-panel);color:var(--rg-ink);border:none}
-#root .fleet [role=radio]:is([aria-checked=true],[data-preview=true]){color:white;background:var(--rg-bluefill);box-shadow:var(--rg-rim),0 5px 18px #2975e924}
-#root .fleet [role=radio] .wagon-profile,#root .fleet-info .wagon-profile{color:#1855b4}
-#root .fleet [role=radio]:is([aria-checked=true],[data-preview=true]) .wagon-profile{color:white}
-#root .fleet-info dl{background:#e2eeffad;border-radius:17px;border:none;padding:14px}
-#root .fleet-info dd{color:#0d4ba4}
-#root .fleet-info p,#root .fleet-note,#root .fleet-caption,#root main .service-guide p{color:#455a77}
+#root main .service-guide p{color:#455a77}
 #root #geography .geo-map{--route-gold:#9dedff;border-radius:28px;color:#fff;background:linear-gradient(136deg,#f5f8ff1a,#0d2752ab);border-color:#ffffff50;box-shadow:inset 0 1px 1px #ffffff52,0 19px 36px #011b3723}
 #root #geography .geo-key span{color:#ecf7ff}
 #root #geography .geo-key .bg-brand-ochre{background:#fcba46}
@@ -183,8 +176,6 @@ html{background:#e8f0fd}
  #root header .shell:has(>.rg-mobile)>.rg-mobile{gap:3px}
  #root .rg-mobile .btn{padding-inline:10px}
  #root #about .story.benefit,#root #about .story.step{border-radius:21px}
- #root .fleet [role=radio]{border-radius:19px}
- #root .fleet-info dl{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){#root .btn{transition:none;transform:none}}
 

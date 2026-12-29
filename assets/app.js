@@ -2,7 +2,8 @@ import { Enquiry } from "./enquiry.js?v=1";
 import { updateSearchData } from "./seo.js?v=14";
 import { About } from "./about.js?v=20261219-ab1";
 import { artwork } from "./service-art.js";
-import { guides, specifications } from "./catalog.js";
+import { guides } from "./catalog.js";
+import { WagonSelector } from "./fleet.js?v=1";
 import pageMetadata from "./pages.js?v=11";
 // Remove only the two legacy form caches when the visitor returns.
 for (const key of ["razon:requests:v1", "razon:feedback:v1"]) {
@@ -12569,47 +12570,6 @@ function ServiceScene({ service }) {
   });
 }
 
-function WagonSelector() {
-  const [selected, select] = le.useState(Ft[0].id);
-  const [preview, showPreview] = le.useState(null);
-  const wagon = Ft.find(item => item.id === (preview || selected));
-  const [measure, capacity, payload, cargo, note] = specifications[wagon.id];
-  function choose(id) {
-    showPreview(null);
-    select(id);
-  }
-  return f.jsxs("div", {
-    className: "fleet",
-    children: [
-      f.jsxs("div", {
-        className: "fleet-layout",
-        children: [
-          f.jsx(If, { value: selected, onChange: choose, onPreview: showPreview, preview }),
-          f.jsxs("article", {
-            className: "fleet-info",
-            "aria-live": "polite",
-            children: [
-              f.jsx("h3", { children: wagon.name }),
-              f.jsx(WagonIcon, { variant: wagon.id }),
-              f.jsx("dl", {
-                children: [[measure, capacity], ["Грузоподъёмность", payload]].map(([term, value]) =>
-                  f.jsxs("div", { children: [
-                    f.jsx("dt", { children: term }),
-                    f.jsx("dd", { children: value }),
-                  ] }, term)
-                ),
-              }),
-              f.jsx("p", { children: cargo }),
-              f.jsx("p", { className: "fleet-note", children: note }),
-            ],
-          }),
-        ],
-      }),
-      f.jsx("p", { className: "fleet-caption", children: "Характеристики приведены для примера. Точные параметры и наличие вагонов уточняем по модели, станции и дате погрузки." }),
-    ],
-  });
-}
-
 const pricePath = "/raschet-stoimosti-perevozki/";
 const quoteTips = {
   "railway-freight": "Если знаете вес партии и плановую дату погрузки, укажите их в деталях заявки. Так можно сравнить ставку за вагон и стоимость перевозки одной тонны при разной загрузке.",
@@ -13364,138 +13324,6 @@ function gg({ className: e }) {
     ],
   });
 }
-const wagonProfiles = {
-  "grain-hopper": {
-    body: "M8 11L15 7H85L92 11V19L79 31H21L8 19Z",
-    details: "M8 12H92M17 7V4H83V7M17 13L26 31M29 13L34 31M42 13L44 31M58 13L56 31M71 13L66 31M83 13L74 31M35 33H43M57 33H65",
-  },
-  gondola: {
-    body: "M6 12H94V31H6Z",
-    details: "M5 11H95M6 28H94M10 13V28M20 13V28M30 13V28M40 13V28M50 13V28M60 13V28M70 13V28M80 13V28M90 13V28",
-  },
-  boxcar: {
-    body: "M7 10Q10 6 17 6H83Q90 6 93 10V31H7Z",
-    details: "M7 11H93M14 11V30M24 11V30M34 11V30M66 11V30M76 11V30M86 11V30M39 30V13H61V30M50 14V30M46 22H54M10 16H19M81 16H90",
-  },
-  tank: {
-    body: "M18 9H82A11 11 0 0 1 82 31H18A11 11 0 0 1 18 9Z",
-    details: "M17 10Q12 20 17 30M83 10Q88 20 83 30M27 10V30M73 10V30M45 9V5H55V9M38 9V3H62V9M46 10V31M54 10V31M46 15H54M46 20H54M46 25H54",
-  },
-  flat: {
-    body: "M5 22H95V31H5Z",
-    details: "M5 15V30M95 15V30M7 26H93M10 22V31M29 22V31M50 22V31M71 22V31M90 22V31M17 20V22M83 20V22",
-  },
-  "container-flat": {
-    body: "M6 28H94V31H6ZM15 8H68V27H15Z",
-    details: "M20 11V24M26 11V24M32 11V24M38 11V24M44 11V24M50 11V24M56 11V24M62 11V24M8 28V24H11M72 28V24H75M91 28V24H94",
-  },
-  "mineral-hopper": {
-    body: "M9 12L20 6H80L91 12L81 27H19ZM26 27L32 33H40L45 27M55 27L60 33H68L74 27",
-    details: "M10 12H90M22 6V3H34V6M44 6V3H56V6M66 6V3H78V6M20 12L29 27L38 12L50 27L62 12L71 27L80 12M50 12V26",
-  },
-  "cement-hopper": {
-    body: "M15 10Q17 7 24 7H76Q83 7 85 10V19L75 32H68L60 20L54 32H46L40 20L32 32H25L15 19Z",
-    details: "M15 12H85M15 19H85M40 12V20M60 12V20M23 7V4H32V7M46 7V4H54V7M68 7V4H77V7M10 10V31M10 14H15M10 19H15M10 24H19",
-  },
-};
-
-function WagonIcon({ variant }) {
-  const profile = wagonProfiles[variant];
-  return f.jsxs("svg", {
-    viewBox: "0 0 100 46",
-    className: "wagon-profile",
-    "aria-hidden": true,
-    stroke: "currentColor",
-    strokeWidth: 2.3,
-    strokeLinejoin: "round",
-    strokeLinecap: "round",
-    fill: "none",
-    children: [
-      f.jsx("path", { d: profile.body, fill: "currentColor", fillOpacity: 0.12 }),
-      f.jsx("path", { d: profile.details, strokeWidth: 1.8 }),
-      f.jsx("path", { d: "M5 33H95M2 35H6M94 35H98M11 35L16 39H26L31 35M69 35L74 39H84L89 35M42 36H58" }),
-      [15, 27, 73, 85].map((cx) =>
-        f.jsx("circle", { cx, cy: 39, r: 4.2, strokeWidth: 3 }, cx),
-      ),
-    ],
-  });
-}
-function If({ value: e, onChange: t, onPreview, preview }) {
-  const r = le.useId(),
-    n = le.useRef([]),
-    s = (a, i) => {
-      var c;
-      const { key: o } = a;
-      if (
-        ![
-          "ArrowDown",
-          "ArrowRight",
-          "ArrowUp",
-          "ArrowLeft",
-          "Home",
-          "End",
-        ].includes(o)
-      )
-        return;
-      a.preventDefault();
-      let l = i;
-      ((o === "ArrowDown" || o === "ArrowRight") && (l = (i + 1) % Ft.length),
-        (o === "ArrowUp" || o === "ArrowLeft") &&
-          (l = (i - 1 + Ft.length) % Ft.length),
-        o === "Home" && (l = 0),
-        o === "End" && (l = Ft.length - 1),
-        t(Ft[l].id),
-        (c = n.current[l]) == null || c.focus());
-    };
-  return f.jsxs("div", {
-    role: "radiogroup",
-    "aria-labelledby": `${r}-label`,
-    className: "grid gap-px bg-line sm:grid-cols-2",
-    children: [
-      f.jsx("span", {
-        id: `${r}-label`,
-        className: "sr-only",
-        children: copyRu.form_054,
-      }),
-      Ft.map((a, i) => {
-        const o = a.id === (preview || e);
-        return f.jsxs(
-          "button",
-          {
-            ref: (l) => {
-              n.current[i] = l;
-            },
-            type: "button",
-            role: "radio",
-            "aria-checked": a.id === e,
-            "data-preview": o,
-            tabIndex: a.id === e ? 0 : -1,
-            onPointerEnter: event => {
-              if (event.pointerType === "mouse") onPreview(a.id);
-            },
-            onPointerLeave: () => onPreview(null),
-            onClick: () => t(a.id),
-            onKeyDown: (l) => s(l, i),
-            className: Ae(
-              "flex items-center gap-3 px-4 py-3.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal",
-              o
-                ? "bg-brand-navy text-white"
-                : "bg-white text-ink hover:bg-mist",
-            ),
-            children: [
-              f.jsx(WagonIcon, { variant: a.id }),
-              f.jsx("span", {
-                className: "font-display text-[14px] font-medium leading-5",
-                children: a.name,
-              }),
-            ],
-          },
-          a.id,
-        );
-      }),
-    ],
-  });
-}
 const Vn = {
     hero: siteBase + "/assets/images/hero.webp?v=7",
     rollingStock: siteBase + "/assets/images/rolling-stock.webp",
@@ -13747,7 +13575,7 @@ function Sg() {
               title: copyRu.home_024,
               description: copyRu.home_025,
             }),
-            f.jsx(WagonSelector, {}),
+            f.jsx(WagonSelector, { wagons: Ft }),
                     f.jsx("div", {
                       className: "mt-4 grid gap-px bg-line sm:grid-cols-3",
                       children: [
@@ -14381,7 +14209,7 @@ function jg() {
         className: "shell fleet-service",
         children: [
           f.jsx("h2", { children: "Характеристики грузовых вагонов" }),
-          f.jsx(WagonSelector, {}),
+          f.jsx(WagonSelector, { wagons: Ft }),
         ],
       }),
       t.slug === "containers-multimodal"
