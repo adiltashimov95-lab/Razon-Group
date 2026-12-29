@@ -126,7 +126,26 @@ html{background:#e8f0fd}
 #root a:has(>.service-scene)>span:last-child{color:#0168dc;border-color:#376cbd24}
 #root a:has(>.service-scene)>span:last-child span{color:#085bd1}
 #root a:has(>.service-scene):hover,#root #about .step:hover{border-color:#7ebefe;box-shadow:0 20px 36px #1b64da1d,inset 0 0 0 1px #fff;background:#ffffffeb}
-#root .rg-page aside .rg-links a{border-color:var(--rg-edge);border-radius:18px}
+/* The three company pages share one panel with full-width contact targets. */
+#root .rg-contact-card{
+ padding:clamp(20px,2.6vw,36px);
+ padding-bottom:clamp(14px,1.6vw,22px);
+}
+#root .rg-contact-card > h2{margin-bottom:14px}
+#root .rg-contact-card .rg-links{margin:0 0 15px;gap:2px;font-size:16px}
+#root .rg-contact-card .rg-links a{
+ align-self:stretch;min-height:44px;padding-left:8px;gap:20px;border-radius:10px;
+ color:var(--rg-ink);
+ background:radial-gradient(circle at 18px center,#1175ff14 17px,transparent 18px);
+}
+#root .rg-contact-card .rg-links a::before,
+#root .rg-contact-card .rg-links a:is(:hover,:focus-visible,:active){color:var(--rg-blue)}
+#root .rg-contact-details{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ border-top:1px solid var(--rg-edge);min-height:54px;padding-top:10px;
+ font-size:15.5px;font-weight:550;
+}
+#root .rg-contact-details span{font-size:20px}
 #root .rg-item,#root .rg-row,#root .service-guide section{border-color:var(--rg-edge)}
 #root .rg-page .rg-item{background:var(--rg-panel);border-radius:18px;border:0;box-shadow:var(--rg-shadow);padding-inline:20px;margin-top:15px}
 #root .rg-data .btn,#root .rail-link{color:#fff}

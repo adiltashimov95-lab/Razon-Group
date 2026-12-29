@@ -40,14 +40,14 @@ def template(url, file, body, search_tags=""):
   <link rel="stylesheet" href="{assets}wagons.css?v=20261229-stroke">
   <link rel="stylesheet" href="{assets}rail.css?v=20261229-motion">
   <link rel="stylesheet" href="{assets}about.css?v=20261219-ab1">
-  <link rel="stylesheet" href="{assets}glass.css?v=20261229-motion">
+  <link rel="stylesheet" href="{assets}glass.css?v=20261229-contacts">
   <link rel="stylesheet" href="{assets}enquiry.css?v=1">
   {search_tags}
   <script type="module" src="{assets}analytics.js?v=6"></script>
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=20261229-motion"></script>
+  <script type="module" src="{assets}app.js?v=20261229-contacts"></script>
 </body>
 </html>
 '''

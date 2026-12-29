@@ -14365,7 +14365,8 @@ const mapLink =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(company.street);
 function ContactLinks({ place }) {
-  const group = { className: "rg-links rg-" + place };
+  // Only the enclosing aside should get the glass panel and its padding.
+  const group = { className: place === "aside" ? "rg-links" : "rg-links rg-" + place };
   const external = { target: "_blank", rel: "noopener noreferrer" };
   const phone = rgElement("a", { href: phoneLink }, company.phone);
   const mail = rgElement("a", { href: emailLink }, company.email);
@@ -14493,7 +14494,7 @@ function CompanyPage({ page }) {
           ),
       rgElement(
         "aside",
-        { className: "rg-aside" },
+        { className: contacts ? "rg-aside" : "rg-aside rg-contact-card" },
         rgElement("h2", null, contacts ? "Написать нам" : "Контакты"),
         contacts
           ? rgElement(
@@ -14506,7 +14507,12 @@ function CompanyPage({ page }) {
               le.Fragment,
               null,
               rgElement(ContactLinks, { place: "aside" }),
-              rgElement(se, { to: "/contacts/" }, "Адрес и контакты →"),
+              rgElement(
+                se,
+                { to: "/contacts/", className: "rg-contact-details" },
+                "Адрес и контакты",
+                rgElement("span", { "aria-hidden": true }, "→"),
+              ),
             ),
       ),
     ),
