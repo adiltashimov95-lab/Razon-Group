@@ -15348,7 +15348,7 @@ function Dg() {
   });
 }
 const Mg = () => {
-  const { pathname: e, hash: t } = $i();
+  const { pathname: e, hash: t, key: navigationKey } = $i();
   return (
     le.useEffect(() => {
       const path = e.replace(/\/$/, "") || "/";
@@ -15369,7 +15369,7 @@ const Mg = () => {
         }
       }
       window.scrollTo({ top: 0, behavior: "auto" });
-    }, [e, t]),
+    }, [e, t, navigationKey]),
     null
   );
 };

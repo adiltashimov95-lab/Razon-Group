@@ -47,7 +47,7 @@ def template(url, file, body, search_tags=""):
 </head>
 <body>
   <div id="root">{body}</div>
-  <script type="module" src="{assets}app.js?v=20261229-glass1"></script>
+  <script type="module" src="{assets}app.js?v=20261229-glass2"></script>
 </body>
 </html>
 '''
