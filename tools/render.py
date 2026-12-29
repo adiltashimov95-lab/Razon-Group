@@ -37,7 +37,7 @@ def template(url, file, body, search_tags=""):
   <link rel="canonical" href="{escape(url)}">
   <link rel="icon" href="{assets}images/favicon-razon.png">
   <link rel="stylesheet" href="{assets}styles.css">
-  <link rel="stylesheet" href="{assets}wagons.css?v=20261229-motion">
+  <link rel="stylesheet" href="{assets}wagons.css?v=20261229-stroke">
   <link rel="stylesheet" href="{assets}rail.css?v=20261229-motion">
   <link rel="stylesheet" href="{assets}about.css?v=20261219-ab1">
   <link rel="stylesheet" href="{assets}glass.css?v=20261229-motion">

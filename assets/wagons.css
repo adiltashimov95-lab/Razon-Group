@@ -12,9 +12,10 @@ form fieldset > legend + div { clear: both; }
 a.group > .service-scene { flex-shrink:0; margin:0; }
 .service-scene svg {max-width:100%}
 
-.service-scene svg{width:100%;height:auto;display:block;--gold:#D4AF65;--ink:#10243B;--tone:var(--ink);cursor:pointer}
+/* All wheels and sleepers share a single stroke color transition per drawing. */
+.service-scene svg{width:100%;height:auto;display:block;--gold:#D4AF65;--ink:#10243B;--tone:var(--ink);cursor:pointer;color:var(--tone);transition:color .22s}
 .service-scene svg.run{--tone:var(--gold)}
-.service-scene .sleeper,.service-scene .accent,.service-scene .rim,.service-scene .wire,.service-scene .dash,.service-scene .wave,.service-scene .tick,.service-scene .rail,.service-scene .spin{stroke:var(--tone);transition:stroke .22s}
+.service-scene .sleeper,.service-scene .accent,.service-scene .rim,.service-scene .wire,.service-scene .dash,.service-scene .wave,.service-scene .tick,.service-scene .rail,.service-scene .spin{stroke:currentColor}
 .service-scene .spin{stroke-width:1.5}.service-scene .fine{stroke-width:1.6}.service-scene .country{fill:#D4AF65;stroke-width:1.5}
 .service-scene .dash{stroke-dasharray:4 6}.service-scene .light,.service-scene .marker,.service-scene .digit{opacity:0;stroke:none}.service-scene .digit{fill:var(--ink)}
 .service-scene .wire{transform-origin:147px 33px}.service-scene .lamp{stroke:none;fill:var(--tone)}
@@ -24,7 +25,8 @@ a.group > .service-scene { flex-shrink:0; margin:0; }
 .service-scene .run .spin{animation:rg-turn .8s linear infinite}
 .service-scene .run .sleep{animation:rg-roll .4s linear infinite}
 .service-scene .run .train{animation:rg-drive 3.2s ease-in-out infinite}
-.service-scene .run .motor,.service-scene .run .lift rect,.service-scene .run .card rect:nth-child(2){fill:#f9eacb;stroke:var(--gold)}
+.service-scene .run .motor,.service-scene .run .lift rect{fill:#f9eacb;stroke:var(--gold)}
+.service-scene .run .card rect:nth-child(2){fill:#f9eacb}
 .service-scene .run .light{animation:rg-beam 3.2s infinite}
 .service-scene .run .car,.service-scene .run .key{animation:rg-flash 3.2s infinite}
 .service-scene .run .dash{animation:rg-dash .6s linear infinite}
