@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 const $=(s,base=document)=>base.querySelector(s), all=(s,base=document)=>Array.from(base.querySelectorAll(s));
-const header=$("header"),home=$("#homepage"),inner=$("#secondary"),menu=$("#menu"),artbox=$("#lightbox"),wagonBox=$("#wagon");
+const header=$("header"),home=$("#homepage"),inner=$("#secondary"),menu=$("#menu"),wagonBox=$("#wagon");
 /* Short motions start as an illustration enters the viewport, even on touchscreens. */
 const silent=window.matchMedia('(prefers-reduced-motion: reduce)');
 const motions={
@@ -81,7 +81,7 @@ function playWhenReady(el){
  const images=el.matches("img")?[el]:all(".component",el);
  const listitem=el.closest("article.frost,li.phase,.fleet-option,.service-small,.doc-row,.concept-scene");
  const order=listitem?Array.prototype.indexOf.call(listitem.parentNode.children,listitem):0;
- const delay=el.closest(".stage,.wagon-copy")?0:(order%4)*78;
+ const delay=el.closest(".wagon-copy")?0:(order%4)*78;
  const start=()=>{if(visibleArt.has(el))playArt(el,delay)};
  if(images.every(im=>im.complete&&im.naturalWidth))start();
  else Promise.all(images.map(i=>i.decode?i.decode().catch(()=>null):null)).then(start)
@@ -248,7 +248,7 @@ const hoverNodes=new WeakMap();
 const hoverState={area:null,pending:0,runs:[]};
 function hoverArea(el){
  if(!(el instanceof Element))return null;
- const area=el.closest(".unit,.phase,.fact,.fleet-option,.fleet-figure,.service-small,.doc-row,.rail-link,.stage,.tray button,h1.solo,.contact-val")
+ const area=el.closest(".unit,.phase,.fact,.fleet-option,.fleet-figure,.service-small,.doc-row,.rail-link,h1.solo,.contact-val")
            ||el.closest("a,button,summary,.art[data-icon]");
  if(area&&(area.matches('.art[data-icon]')||area.querySelector('.art[data-icon]')))return area;
  return null
@@ -321,141 +321,6 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseHove
 const motionPref=()=>{if(silent.matches)releaseHover(true)};
 if(silent.addEventListener)silent.addEventListener("change",motionPref);else silent.addListener(motionPref);
 
-
-const captions={
-  "rail": "Железнодорожные грузоперевозки",
-  "stock": "Предоставление подвижного состава",
-  "forward": "Транспортно-экспедиционное обслуживание",
-  "tariff": "Оплата железнодорожных тарифов",
-  "transit": "Транзитные перевозки",
-  "multimodal": "Контейнерные и мультимодальные перевозки",
-  "estimate": "Расчёт стоимости перевозки",
-  "plan": "Планирование перевозок",
-  "waybill": "Оформление перевозочных документов",
-  "tracking": "Дислокация и мониторинг вагонов",
-  "routing": "Разработка логистических маршрутов",
-  "empty": "Организация порожнего пробега",
-  "redirect": "Переадресовка вагонов",
-  "speed": "Скорость",
-  "secure": "Надёжность",
-  "clear": "Прозрачность",
-  "experience": "Опыт",
-  "query": "Запрос",
-  "contact": "Связь с клиентом",
-  "price": "Маршрут и расчёт",
-  "contract": "Договор",
-  "partner": "Партнёрство",
-  "w-grain-hopper": "Зерновоз",
-  "w-gondola": "Полувагон",
-  "w-boxcar": "Крытый вагон",
-  "w-tank": "Цистерна",
-  "w-flat": "Платформа",
-  "w-container-flat": "Фитинговая платформа",
-  "w-mineral-hopper": "Минераловоз",
-  "w-cement-hopper": "Цементовоз",
-  "phone": "Телефон",
-  "mail": "Электронная почта",
-  "whatsapp": "WhatsApp",
-  "telegram": "Telegram",
-  "instagram": "Instagram",
-  "map": "Карта направлений",
-  "download": "Скачать карту",
-  "pin": "Пункт на карте",
-  "cargo": "Контейнер",
-  "case": "Вакансии",
-  "news": "Новости",
-  "docs": "Документы",
-  "next": "Далее",
-  "back": "Назад",
-  "jump": "Перейти",
-  "down": "Скачать",
-  "angle": "Открыть список",
-  "burger": "Меню",
-  "expand": "Развернуть карту",
-  "collapse": "Свернуть карту",
-  "close": "Закрыть"
-};
-const drawings={
-  "rail": "<span class=\"art scene\" data-icon=\"rail\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"train\" src=\"/assets/illustrations/rail_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "stock": "<span class=\"art scene\" data-icon=\"stock\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/stock_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"cars\" src=\"/assets/illustrations/stock_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "forward": "<span class=\"art scene\" data-icon=\"forward\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/forward_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"pins\" src=\"/assets/illustrations/forward_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"paper\" src=\"/assets/illustrations/forward_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"lens\" src=\"/assets/illustrations/forward_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "tariff": "<span class=\"art scene\" data-icon=\"tariff\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/tariff_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"card\" src=\"/assets/illustrations/tariff_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"calculator\" src=\"/assets/illustrations/tariff_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"money\" src=\"/assets/illustrations/tariff_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "transit": "<span class=\"art scene\" data-icon=\"transit\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/transit_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"globe\" src=\"/assets/illustrations/transit_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/transit_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"train\" src=\"/assets/illustrations/transit_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/transit_4.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "multimodal": "<span class=\"art scene\" data-icon=\"multimodal\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" data-move=\"ship\" src=\"/assets/illustrations/multimodal_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/multimodal_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"ropes\" src=\"/assets/illustrations/multimodal_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"hoist\" src=\"/assets/illustrations/multimodal_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"truck\" src=\"/assets/illustrations/multimodal_4.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "estimate": "<span class=\"art scene\" data-icon=\"estimate\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/estimate_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"bars\" src=\"/assets/illustrations/estimate_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"graph\" src=\"/assets/illustrations/estimate_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"calculator\" src=\"/assets/illustrations/estimate_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"money\" src=\"/assets/illustrations/estimate_4.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "plan": "<span class=\"art scene\" data-icon=\"plan\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/plan_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"approach\" src=\"/assets/illustrations/plan_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"paper\" src=\"/assets/illustrations/plan_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/plan_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"clock\" src=\"/assets/illustrations/plan_4.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "waybill": "<span class=\"art scene\" data-icon=\"waybill\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/waybill_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"bill\" src=\"/assets/illustrations/waybill_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"writebill\" src=\"/assets/illustrations/waybill_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"approve\" src=\"/assets/illustrations/waybill_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "tracking": "<span class=\"art scene\" data-icon=\"tracking\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/tracking_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagons\" src=\"/assets/illustrations/tracking_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"pins\" src=\"/assets/illustrations/tracking_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"tracklens\" src=\"/assets/illustrations/tracking_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "routing": "<span class=\"art scene\" data-icon=\"routing\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/routing_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagons\" src=\"/assets/illustrations/routing_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"pins\" src=\"/assets/illustrations/routing_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"fold\" src=\"/assets/illustrations/routing_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"stopmap\" src=\"/assets/illustrations/routing_4.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "empty": "<span class=\"art scene\" data-icon=\"empty\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/empty_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"cars\" src=\"/assets/illustrations/empty_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/empty_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"circle\" src=\"/assets/illustrations/empty_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "redirect": "<span class=\"art scene\" data-icon=\"redirect\" style=\"--aspect:3.40909090909\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/redirect_0.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"train\" src=\"/assets/illustrations/redirect_1.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"pins\" src=\"/assets/illustrations/redirect_2.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"change\" src=\"/assets/illustrations/redirect_3.svg\" alt=\"\" width=\"900\" height=\"264\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "speed": "<span class=\"art scene\" data-icon=\"speed\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/speed_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"hand\" src=\"/assets/illustrations/speed_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wind\" src=\"/assets/illustrations/speed_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/speed_3.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"sprint\" src=\"/assets/illustrations/speed_4.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "secure": "<span class=\"art scene\" data-icon=\"secure\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/secure_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"guard-car\" src=\"/assets/illustrations/secure_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/secure_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"tick\" src=\"/assets/illustrations/secure_3.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "clear": "<span class=\"art scene\" data-icon=\"clear\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/clear_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"study\" src=\"/assets/illustrations/clear_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "experience": "<span class=\"art scene\" data-icon=\"experience\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/experience_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"sphere\" src=\"/assets/illustrations/experience_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/experience_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"years\" src=\"/assets/illustrations/experience_3.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "query": "<span class=\"art scene\" data-icon=\"query\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/query_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"letter\" src=\"/assets/illustrations/query_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" src=\"/assets/illustrations/query_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"airmail\" src=\"/assets/illustrations/query_3.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "contact": "<span class=\"art scene\" data-icon=\"contact\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/contact_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"audioA\" src=\"/assets/illustrations/contact_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"audioB\" src=\"/assets/illustrations/contact_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "price": "<span class=\"art scene\" data-icon=\"price\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/price_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"stop\" src=\"/assets/illustrations/price_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"tally\" src=\"/assets/illustrations/price_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "contract": "<span class=\"art scene\" data-icon=\"contract\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/contract_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"writing\" src=\"/assets/illustrations/contract_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "partner": "<span class=\"art scene\" data-icon=\"partner\" style=\"--aspect:1.59574468085\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/partner_0.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"shake\" src=\"/assets/illustrations/partner_1.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"sparks\" src=\"/assets/illustrations/partner_2.svg\" alt=\"\" width=\"300\" height=\"188\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-grain-hopper": "<span class=\"art scene\" data-icon=\"w-grain-hopper\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-grain-hopper.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-gondola": "<span class=\"art scene\" data-icon=\"w-gondola\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-gondola.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-boxcar": "<span class=\"art scene\" data-icon=\"w-boxcar\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-boxcar.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-tank": "<span class=\"art scene\" data-icon=\"w-tank\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-tank.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-flat": "<span class=\"art scene\" data-icon=\"w-flat\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-flat.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-container-flat": "<span class=\"art scene\" data-icon=\"w-container-flat\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-container-flat.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-mineral-hopper": "<span class=\"art scene\" data-icon=\"w-mineral-hopper\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-mineral-hopper.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "w-cement-hopper": "<span class=\"art scene\" data-icon=\"w-cement-hopper\" style=\"--aspect:3.48214285714\" aria-hidden=\"true\"><span class=\"matrix\"><img class=\"component\" src=\"/assets/illustrations/rail-bed.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"><img class=\"component\" data-move=\"wagon\" src=\"/assets/illustrations/w-cement-hopper.svg\" alt=\"\" width=\"780\" height=\"224\" draggable=\"false\" decoding=\"async\"></span></span>",
-  "phone": "<img src=\"/assets/illustrations/phone.svg\" class=\"art \" data-icon=\"phone\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "mail": "<img src=\"/assets/illustrations/mail.svg\" class=\"art \" data-icon=\"mail\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "whatsapp": "<img src=\"/assets/illustrations/whatsapp.svg\" class=\"art \" data-icon=\"whatsapp\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "telegram": "<img src=\"/assets/illustrations/telegram.svg\" class=\"art \" data-icon=\"telegram\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "instagram": "<img src=\"/assets/illustrations/instagram.svg\" class=\"art \" data-icon=\"instagram\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "map": "<img src=\"/assets/illustrations/map.svg\" class=\"art \" data-icon=\"map\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "download": "<img src=\"/assets/illustrations/download.svg\" class=\"art \" data-icon=\"download\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "pin": "<img src=\"/assets/illustrations/pin.svg\" class=\"art \" data-icon=\"pin\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "cargo": "<img src=\"/assets/illustrations/cargo.svg\" class=\"art \" data-icon=\"cargo\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "case": "<img src=\"/assets/illustrations/case.svg\" class=\"art \" data-icon=\"case\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "news": "<img src=\"/assets/illustrations/news.svg\" class=\"art \" data-icon=\"news\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "docs": "<img src=\"/assets/illustrations/docs.svg\" class=\"art \" data-icon=\"docs\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "next": "<img src=\"/assets/illustrations/next.svg\" class=\"art \" data-icon=\"next\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "back": "<img src=\"/assets/illustrations/back.svg\" class=\"art \" data-icon=\"back\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "jump": "<img src=\"/assets/illustrations/jump.svg\" class=\"art \" data-icon=\"jump\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "down": "<img src=\"/assets/illustrations/down.svg\" class=\"art \" data-icon=\"down\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "angle": "<img src=\"/assets/illustrations/angle.svg\" class=\"art \" data-icon=\"angle\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "burger": "<img src=\"/assets/illustrations/burger.svg\" class=\"art \" data-icon=\"burger\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "expand": "<img src=\"/assets/illustrations/expand.svg\" class=\"art \" data-icon=\"expand\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "collapse": "<img src=\"/assets/illustrations/collapse.svg\" class=\"art \" data-icon=\"collapse\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">",
-  "close": "<img src=\"/assets/illustrations/close.svg\" class=\"art \" data-icon=\"close\" width=\"144\" height=\"144\" alt=\"\" draggable=\"false\" decoding=\"async\">"
-};
-const names=Object.keys(captions);
-let currentArt=0;
-function preview(k){
- if(!drawings[k])return;
- currentArt=names.indexOf(k);
- forgetPictures($(".stage"));$(".stage").innerHTML=drawings[k];observePictures($(".stage"));
- $("#art-name").textContent=captions[k];
- $(".dlg-count").textContent="Иллюстрация "+(currentArt+1)+" из "+names.length;
- $(".tray").hidden=true;
- $(".see-all").setAttribute("aria-expanded","false");
- $(".see-all").textContent="Все иллюстрации";
- if(!artbox.open)artbox.showModal();
- if(artbox.contains(document.activeElement)&&document.activeElement.closest(".tray"))$(".see-all").focus({preventScroll:true});
- artbox.scrollTop=0;
- showStep($(".viewer-progress"),(currentArt+1)/names.length);
-}
-function gallery(){
- const tray=$(".tray"),toggle=$(".see-all");
- if(!tray.hasChildNodes()){
-  tray.innerHTML=names.map(k=>'<button type="button" data-art="'+k+'">'+drawings[k]+captions[k]+'</button>').join("")
- }
- observePictures(tray);all("button",tray).forEach((b,i)=>b.classList.toggle("selected",i===currentArt));
- tray.hidden=!tray.hidden;
- toggle.textContent=tray.hidden?"Все иллюстрации":"Скрыть список";
- toggle.setAttribute("aria-expanded",String(!tray.hidden));
- if(!tray.hidden)toggle.scrollIntoView({block:'start',behavior:'instant'});else artbox.scrollTop=0
-}
-function moveArt(dir){preview(names[(currentArt+dir+names.length)%names.length])}
 function setFleet(el,commit=false){
  const grid=el.closest(".fleet-layout"),buttons=all(".fleet-option",grid),info=$(".fleet-info",grid);
  const ix=buttons.indexOf(el),pieces=all("article",info);
@@ -499,10 +364,6 @@ function initFleet(main){
    })
   });
   grid.addEventListener("pointerleave",()=>{const b=$('[aria-checked="true"]',grid);if(b)setFleet(b)});
-  grid.addEventListener("click",e=>{
-   const el=e.target.closest(".fleet-figure .art");if(!el)return;
-   preview(el.dataset.icon)
-  })
  })
 }
 // The full-size railway sheet is a 4x4 grid. Load detailed tiles on demand only.
@@ -631,11 +492,6 @@ document.addEventListener("click",event=>{
     menuTrigger.setAttribute("aria-expanded","true");
     return;
   }
-  const open=t.closest("[data-art]");
-  if(open){preview(open.dataset.art);return}
-  const step=t.closest("[data-by]");
-  if(step){moveArt(Number(step.dataset.by));return}
-  if(t.closest(".see-all")){gallery();return}
   const link=t.closest("a");
   if(!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
   if(menu.open && !link.hasAttribute("download"))menu.close();
@@ -656,17 +512,12 @@ document.addEventListener("keydown",e=>{
     const focused=document.activeElement;
     if(focused?.closest("header .group"))focused.blur();
   }
-  if(artbox.open && (e.key==="ArrowLeft" || e.key==="ArrowRight")){
-    e.preventDefault();moveArt(e.key==="ArrowLeft"?-1:1)
-  }
 });
 menu.addEventListener("close",()=>menuTrigger.setAttribute("aria-expanded","false"));
-for(const modal of [wagonBox,artbox]){
-  modal.addEventListener("close",()=>{
-    for(const el of all(".art",modal))stopArt(el);
-    releaseHover(true);
-  });
-}
+wagonBox.addEventListener("close",()=>{
+  for(const el of all(".art",wagonBox))stopArt(el);
+  releaseHover(true);
+});
 window.addEventListener("pagehide",()=>{
   for(const modal of all("dialog[open]"))modal.close();
 });

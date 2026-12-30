@@ -29,19 +29,18 @@ body{margin:0}
 #root .frost{box-shadow:var(--soft);border:1px solid #ffffffed;border-radius:clamp(22px,2vw,32px);background:var(--frost);min-width:0}
 #root .part :where(.frost) h3,#root .quote-copy>h3,#root .about-summary>h3{font:660 clamp(19px,1.53vw,23px)/1.18 Onest,Arial,sans-serif;letter-spacing:-.036em;color:#102645;margin:0;text-wrap:balance}
 #root .part :where(.frost) p,#root .about-summary p,#root .quote-copy ol{font:400 clamp(14px,1.06vw,16px)/1.55 'Golos Text',sans-serif;letter-spacing:-.012em;color:var(--smallFill);margin:12px 0 0;text-wrap:pretty}
-#root button.examine{display:block;cursor:zoom-in;text-align:left;background:none;border:0;box-shadow:none;outline-offset:1px;border-radius:8px;touch-action:manipulation}
-#root .examine .art{width:100%}
+#root .card-art{display:block;text-align:left;border-radius:8px}
+#root .card-art .art{width:100%}
 #root .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.35vw,24px)}
 #root .unit{display:flex;flex-direction:column;padding:clamp(20px,1.8vw,30px) clamp(22px,1.95vw,31px) 0}
 #root .unit:focus-within,#root .unit:hover{border-color:#96c6ff;background:linear-gradient(142deg,#fff,#ffffffcf)}
-#root .unit .examine{width:100%;margin:1px 0 clamp(19px,1.58vw,25px)}
+#root .unit .card-art{width:100%;margin:1px 0 clamp(19px,1.58vw,25px)}
 #root .unit h3{min-height:2.36em;display:flex;align-items:flex-start}
 #root .unit p{margin-block:11px 23px}
 #root .unit .more{margin-top:auto;border-top:1px solid #a6bde45e;justify-content:space-between;width:100%;padding-block:16px 18px;font-size:15px}
 #root .fleet-layout{margin:0}
 #root .fleet-option{box-shadow:0 12px 25px -18px #21487a42,inset 0 1px 1px white}
 #root .fleet-info .art{width:100%;max-width:100%}
-#root .fleet-info .fleet-figure .art{cursor:zoom-in}
 #root .fleet-info article[aria-hidden=true]{visibility:hidden}
 #root .fleet-info .fleet-description{font-size:16px}
 #root .bio{display:grid;grid-template-columns:.84fr 1.4fr;gap:clamp(28px,3.4vw,60px);align-items:stretch}
@@ -51,11 +50,11 @@ body{margin:0}
 #root .about-summary img{margin-top:26px;display:block;flex:1 1 0;width:100%;min-height:250px;max-height:420px;object-fit:cover;border-radius:26px;box-shadow:var(--soft)}
 #root .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #root .fact{padding:clamp(18px,1.6vw,26px)}
-#root .fact .examine{width:clamp(126px,10vw,160px);margin:0 0 15px}
+#root .fact .card-art{width:clamp(126px,10vw,160px);margin:0 0 15px}
 #root .fact p{font-size:clamp(14px,1.035vw,16px)}
 #root .phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
 #root .phase{position:relative;padding:23px clamp(16px,1.4vw,25px) 27px;border-radius:24px}
-#root .phase .examine{width:min(71%,144px);margin:0 0 22px}
+#root .phase .card-art{width:min(71%,144px);margin:0 0 22px}
 #root .phase h3{font-size:clamp(17px,1.36vw,21px)}
 #root .phase p{font-size:clamp(14px,1.04vw,16px)}
 .step-n{position:absolute;top:19px;right:17px;font:645 14px/1 Onest,sans-serif;color:#fff;width:34px;height:34px;display:grid;place-items:center;background:var(--rg-bluefill);border-radius:50%;box-shadow:inset 0 1px 1px #ffffffc9,0 5px 10px -2px #0866dc33}
@@ -114,7 +113,6 @@ body{margin:0}
 #root #secondary .rg-intro p{max-width:740px}
 #root #secondary .concept-scene{width:100%;aspect-ratio:auto;background:transparent;display:block;padding:0;margin:0}
 #root #secondary .service-cover .concept-scene{padding:clamp(20px,2.5vw,38px) clamp(15px,1.7vw,29px);background:linear-gradient(135deg,#fff,#e6f1ff);border-radius:25px;box-shadow:var(--soft)}
-#root #secondary .service-cover .concept-scene .art{cursor:zoom-in}
 #root #secondary a>.concept-scene{padding:0}
 #root #secondary .service-guide h2{font:690 25px/1.16 Onest,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:20px}
 #root #secondary .service-guide h2:before{content:none}
@@ -124,26 +122,17 @@ html:has(.rail-full){overflow:hidden}
 /* Illustration catalogue, mobile navigation */
 #root dialog.overlay{position:fixed;inset:0;margin:auto;width:min(92vw,1120px);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:32px;border:1px solid #fff8;padding:clamp(22px,3vw,45px);background:linear-gradient(145deg,#fff,#f7fbff 62%,#e8f2ff);box-shadow:0 28px 100px -20px #00123699}
 #root .overlay::backdrop{background:#061733aa}
-.dialogbar,.dlg-controls{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.dialogbar{display:flex;align-items:center;gap:14px;justify-content:space-between}
 .dialogbar{font:570 16px/1.4 Onest,sans-serif;color:var(--smallFill)}
 .dialogbar img{width:190px;max-width:68%;height:auto}
-#root .overlay :is(.x,.dlg-controls button){display:grid;place-items:center;background:white;color:#1c4c8a;font:500 24px/1 Onest,sans-serif;border:1px solid #d6e5f9;box-shadow:0 4px 12px -5px #15467b26;min-width:44px;height:44px;border-radius:24px;cursor:pointer}
+#root .overlay .x{display:grid;place-items:center;background:white;color:#1c4c8a;font:500 24px/1 Onest,sans-serif;border:1px solid #d6e5f9;box-shadow:0 4px 12px -5px #15467b26;min-width:44px;height:44px;border-radius:24px;cursor:pointer}
 #root .overlay .x{font:420 28px/1 Onest,sans-serif}
-#root .overlay :is(.x,.dlg-controls button):hover{background:#e2f0ff}
+#root .overlay .x:hover{background:#e2f0ff}
 #root dialog#menu,#root dialog#wagon{width:min(92vw,500px);padding:20px}
 #root #menu nav{display:grid;margin-top:15px}
 #root #menu nav a{padding:12px 3px;border-bottom:1px solid #adcceb87;display:flex;justify-content:space-between;font:600 18px/1.3 Onest,sans-serif}
 #root #menu nav a:last-child{color:var(--az)}
 .smallinks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;font:500 15px/1.3 Onest,sans-serif}
-#root .stage{width:100%;display:grid;place-items:center;margin-top:17px;border-radius:22px;padding:12px;min-height:clamp(160px,27vw,312px)}
-#root .stage .art{object-fit:contain;width:100%;max-height:min(51vh,402px)}
-#root .overlay #art-name{text-align:center;font:650 clamp(22px,2.3vw,36px)/1.1 Onest,sans-serif;letter-spacing:-.036em;margin:25px auto 30px;text-wrap:balance}
-#root .overlay .dlg-controls{justify-content:center}
-#root .overlay .dlg-controls .see-all{font:565 15px/1.1 Onest,sans-serif;padding:0 22px}
-#root .tray{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#root .tray button{border:1px solid #d2e4fa;background:#fffd;border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;font:515 13px/1.4 Onest,sans-serif;overflow-wrap:anywhere}
-#root .tray button:is(:hover,.selected){border-color:#2883f6;background:white}
-#root .tray .art{object-fit:contain;margin:0 auto 10px;width:100%;height:75px}
 #root .wagon-copy.fleet-info{padding:16px 0 5px;border:none;background:transparent;box-shadow:none;display:block}
 #root .wagon-copy.fleet-info .art{cursor:default}
 #root .wagon-copy.fleet-info article{display:flex;flex-direction:column}
@@ -160,7 +149,7 @@ html:has(.rail-full){overflow:hidden}
  #root .part .unit h3{font-size:clamp(17px,1.69vw,20px)}
  #root .phase{padding-inline:15px}
  #root .phases{gap:10px}
- #root .phase .examine{width:70%}
+ #root .phase .card-art{width:70%}
  #root .phase .step-n{width:30px;height:30px;font-size:13px;right:12px;top:14px}
  #root .bio{gap:25px}
  #root .quote-grid{gap:3%}
@@ -189,7 +178,7 @@ html:has(.rail-full){overflow:hidden}
  #root .phases{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
  #root .phase{grid-column:span 2;padding:18px 20px 23px}
  #root .phase:nth-last-child(-n+2){grid-column:span 3}
- #root .phase .examine{width:123px}
+ #root .phase .card-art{width:123px}
  #root .phase h3{font-size:19px}
  #root .phase .step-n{width:33px;height:33px;right:16px;top:16px}
  #root #geography .caption-row p{font-size:14px;max-width:28%}
@@ -202,7 +191,6 @@ html:has(.rail-full){overflow:hidden}
  #root .inputs{gap:14px 12px}
  #root .quote-box{padding:22px}
  #root .inputs input,#root .inputs select{font-size:14px;padding:13px 10px}
- #root .tray{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(max-width:819px){
@@ -216,7 +204,7 @@ html:has(.rail-full){overflow:hidden}
  #root .inputs input,#root .inputs select{font-size:16px}
  #root .quote-grid{grid-template-columns:.85fr 1.15fr;gap:4%}
  #root .quote-box summary small{display:block;margin:3px 0 0 16px}
- #root .phase .examine{width:112px}
+ #root .phase .card-art{width:112px}
  #root .part .unit h3{font-size:18px}
 }
 @media(max-width:720px){
@@ -244,10 +232,10 @@ html:has(.rail-full){overflow:hidden}
  #root .about-summary p{margin-top:12px}
  #root .fact-grid{gap:12px}
  #root .fact{padding:17px}
- #root .fact .examine{width:115px;margin-bottom:14px}
+ #root .fact .card-art{width:115px;margin-bottom:14px}
  #root .phases{grid-template-columns:1fr;gap:12px}
  #root .phases .phase{display:grid;grid-template-columns:116px 1fr;grid-column:span 1;gap:6px 18px;align-items:center;padding:20px}
- #root .phase .examine{grid-row:span 2;width:100%;margin:0}
+ #root .phase .card-art{grid-row:span 2;width:100%;margin:0}
  #root .phase .step-n{position:static;grid-column:2;grid-row:1;justify-self:start;width:30px;height:30px}
  #root .phase h3{grid-column:2;grid-row:1;margin-left:40px}
  #root .phase p{margin:0;grid-column:2}
@@ -257,7 +245,6 @@ html:has(.rail-full){overflow:hidden}
  #root .quote-copy li{gap:10px}
  #root .main-connect{grid-template-columns:1fr 1fr}
  #root .compact-form :is(textarea,input){font-size:16px}
- #root .overlay .tray{grid-template-columns:repeat(2,minmax(0,1fr))}
  #root #secondary h1.new-title{font-size:clamp(25px,6.52vw,38px);letter-spacing:-.038em}
  #root #secondary h1.new-title.solo{font-size:clamp(30px,7.3vw,40px)}
  #root #secondary h2.sec-title{font-size:23px}
@@ -279,7 +266,7 @@ html:has(.rail-full){overflow:hidden}
  #root .fact{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:10px 13px;padding:17px 20px 19px}
  #root .fact p{grid-column:1/-1;margin:0;font-size:15px}
  #root .fact h3{font-size:21px}
- #root .fact .examine{width:100%;margin:0}
+ #root .fact .card-art{width:100%;margin:0}
  #root .phases .phase{grid-template-columns:87px 1fr;padding:17px;gap:8px 15px}
  #root .phase h3{font-size:17.5px;margin-left:35px}
  #root .phase .step-n{width:27px;height:27px;font-size:12px}
@@ -288,14 +275,7 @@ html:has(.rail-full){overflow:hidden}
  #root .quote-box{padding:19px}
  #root .quote-box .btn{width:100%}
  #root .quote-box h3{font-size:23px}
- #root .overlay .dlg-controls{gap:9px}
- #root .overlay .dlg-controls .see-all{font-size:14px;padding:0 12px}
- #root .overlay .stage{padding:0;min-height:115px}
  #root dialog.overlay{padding:16px;border-radius:24px}
- #root .stage .art{max-height:240px}
- #root .overlay #art-name{font-size:21px;margin-block:22px}
- #root .overlay .tray{gap:9px}
- #root .overlay .tray button{font-size:12px;padding:11px 6px;line-height:1.25}
 }
 @media(max-width:375px){
  :root{--layout:calc(100% - 28px)}
@@ -318,7 +298,6 @@ html:has(.rail-full){overflow:hidden}
 #root .part .phase h3{margin-block:0}
 #root .part .quote-box>h3{margin-bottom:20px}
 #root .part .frost.fact h3{margin:0}
-#root .part .phase .examine{outline-offset:4px}
 /* Lightweight independent SVG artwork. */
 #root .art{object-fit:contain;user-select:none}
 #root .art.navicon,#root .art.goarrow{width:19px;height:19px;flex:none;object-fit:contain}
@@ -332,7 +311,7 @@ html:has(.rail-full){overflow:hidden}
 #root .btn>.art.nav-next{background:none;filter:brightness(0) invert(1);width:18px}
 #root .rail-action .art.nav-jump{width:17px;height:17px;filter:brightness(0) invert(1)}
 #root .overlay img.art.control{width:22px;height:22px}
-#root .examine .art{margin-inline:auto}
+#root .card-art .art{margin-inline:auto}
 #root .rg-row .chan{font:570 17px/1.45 Onest,Arial,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--az)}
 #root .rg-row>span:has(.pin-contact){display:flex;align-items:center;gap:8px}
 #root .rg-row .art.pin-contact{width:18px;height:20px;order:-1}
@@ -342,7 +321,7 @@ html:has(.rail-full){overflow:hidden}
 #root #secondary .service-small>span.font-display{font:615 17px/1.22 Onest,Arial,sans-serif;letter-spacing:-.02em}
 #root #secondary .service-small>span.text-ink-muted{font-size:14px;line-height:1.52;margin-top:8px}
 #root .service-small .nav-next{width:17px}
-#root :is(.btn,.examine,.art){-webkit-touch-callout:none}
+#root :is(.btn,.card-art,.art){-webkit-touch-callout:none}
 #root header .shell:has(>.rg-mobile) nav a[aria-current=page]:not(.btn){background:#ffffffb5;color:#094486;box-shadow:inset 0 1px 1px #ffffffab}
 #root header.rg-scrolled .shell:has(>.rg-mobile)::before{background:linear-gradient(130deg,#f3fafff0,#e8f4ffe0 48%,#f9fbfff2)}
 #root #secondary .new-title em{font:inherit;font-style:normal}
@@ -370,8 +349,7 @@ html:has(.rail-full){overflow:hidden}
 }
 
 
-@media(max-width:960px){
-}
+
 @media(min-width:721px) and (max-width:960px){
 }
 #root .art.navicon.inline-arrow{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;object-fit:contain}
@@ -405,13 +383,13 @@ html:has(.overlay[open]){overflow:hidden}
 .lane-lines{fill:none;stroke-linecap:round}
 .line-base{stroke:#0064a8;opacity:.48;stroke-width:5.5}
 .moving-route{stroke:#f0fbff;stroke-width:3.1;stroke-dasharray:9 8}
-.geo-mobile .place{font-size:13.25px;font-weight:624;stroke-width:3.1;letter-spacing:-.018em}
-.geo-mobile .leader,.geo-mobile .pole{stroke-width:.85}
+.geo-mobile .place{font-size:13.75px;font-weight:630;stroke-width:3.35;letter-spacing:-.012em}
+.geo-mobile .leader,.geo-mobile .pole{stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
 .geo-mobile .arrival{stroke-width:1.2}
 .geo-mobile .central,.geo-mobile .departure-ring{stroke-width:1.4}
 .geo-mobile .kz{font-size:12.2px}
 .geo-mobile .tag{stroke-width:1}
-.geo-mobile .hub-name{font-size:10.3px}
+.geo-mobile .hub-name{font-size:10.8px;stroke:#ffcc77;stroke-width:1.75;paint-order:stroke;stroke-linejoin:round}
 .geo-mobile .line-base{stroke-width:2.7}
 .geo-mobile .moving-route{stroke-width:1.6;stroke-dasharray:4 4}
 .geo-captions{display:flex;align-items:center;gap:clamp(16px,2vw,40px);color:#e9f4ff;font:460 clamp(14px,1.05vw,17px)/1.45 Onest,Arial,sans-serif;letter-spacing:-.005em;padding-top:25px}
@@ -430,7 +408,11 @@ html:has(.overlay[open]){overflow:hidden}
 @media(min-width:841px) and (max-width:1150px){.geo-desktop .place{font-size:24px}.geo-desktop .kz{font-size:23px}}
 @media(max-width:840px){
  .geo-section .geo-desktop{position:absolute;inset:0;width:0;height:0;visibility:hidden}
- .geo-section .geo-mobile{display:block;width:min(100%,590px);margin-inline:auto}
+ /* All three layers use a single undistorted viewBox. The land continues to the tablet edges. */
+ .geo-section .geo-mobile{display:block;width:100%;height:min(76vw,456px)}
+ @supports(aspect-ratio:400 / 304){.geo-section .geo-mobile{height:auto;aspect-ratio:400 / 304;max-height:456px}}
+ .geo-section .geo-mobile>svg{position:absolute;inset:0;width:100%;height:100%}
+ #root #homepage #geography.part{scroll-margin-top:calc(var(--rg-top,103px) + 12px)}
  .geo-section{background:linear-gradient(90deg,transparent,#2e618d50 40%,#2e618d50 60%,transparent)}
  .geo-captions{flex-wrap:wrap;gap:9px 20px;font-size:14px;padding-top:17px}
  #root #geography .caption-row{display:block}
@@ -440,13 +422,13 @@ html:has(.overlay[open]){overflow:hidden}
 @media(max-width:600px){
  #root #geography h2.headline br{display:block}
  #root #geography .caption-row>p{font-size:15px;line-height:1.4;max-width:340px}
- #root #geography .track-rule{margin:21px 0 7px}
+ #root #geography .track-rule{margin:21px 0 12px}
  #root #geography .geo-captions{font-size:13px;gap:8px 16px;line-height:1.35}
  .geo-captions span{gap:7px}
  .geo-captions small{margin:0;flex-basis:100%;font-size:12px}
 }
 @media(max-width:360px){#root #geography .geo-captions{font-size:12px;gap:8px 12px}}
-@media(min-width:591px) and (max-width:840px){.geo-mobile{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}}
+@media(max-width:360px){.geo-mobile .place{font-size:14.45px}}
 @media print{.moving-route{animation:none!important}}
 /* On screen the continents and labels have their own surfaces. */
 .geo-plan{position:relative}
@@ -545,8 +527,7 @@ html:has(.overlay[open]){overflow:hidden}
 #root section.isolate div[class*="backdrop-blur"] :is(p,li){border-color:#d8e7ff45}
 #root .overlay::backdrop{background:#0a214b5e;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #root dialog.overlay{background:linear-gradient(143deg,#fafffff0,#ebf3ffe0 60%,#dfeeffed);box-shadow:inset 1px 1px 1px #fff,inset -1px -1px 2px #fffb,0 34px 110px #07214f45}
-#root .tray button,#root .overlay .dlg-controls button,#root .overlay .x{background:var(--whiteglass);border:1px solid #fff9;box-shadow:var(--soft)}
-#root .tray button.selected{border-color:#1475ff}
+#root .overlay .x{background:var(--whiteglass);border:1px solid #fff9;box-shadow:var(--soft)}
 #root footer{background:linear-gradient(156deg,#0c2857cf,#072855b5),var(--stream2) center/cover no-repeat,var(--glassnight)}
 #root footer .bg-white:has(>img){background:linear-gradient(135deg,#faffffe0,#eaf5ffb2)}
 @media(max-width:1023px){
@@ -607,7 +588,7 @@ html:has(.overlay[open]){overflow:hidden}
 #root #secondary .stats-options button[aria-pressed=true]{background:var(--rg-bluefill);color:white}
 #root #secondary .data-mode output{display:block;margin-top:21px;font-size:14px;line-height:1.52}
 #root #secondary .data-info.recovery{grid-template-columns:1fr 1.35fr;align-items:center}
-#root #secondary .recovery :is(.examine,.scene){width:100%;height:auto;max-height:none}
+#root #secondary .recovery :is(.card-art,.scene){width:100%;height:auto;max-height:none}
 #root #secondary .lost-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
 #root #secondary .lost-links .btn{display:inline-flex;align-items:center;gap:12px;font-size:16px;padding:14px 20px}
 #root #secondary .lost-links .btn .goarrow{width:21px;filter:brightness(0) invert(1)}
@@ -616,7 +597,7 @@ html:has(.overlay[open]){overflow:hidden}
  #root #secondary .data-info,#root #secondary .data-info.recovery{grid-template-columns:minmax(0,1fr);padding:clamp(20px,4.4vw,34px)}
  #root #secondary .data-info .policy-scene{width:min(65%,190px)}
  #root #secondary .data-info h3{margin-top:5px}
- #root #secondary .recovery .examine{grid-row:1}
+ #root #secondary .recovery .card-art{grid-row:1}
 }
 @media(max-width:520px){#root #secondary .lost-links .btn{width:100%}}
 @media(max-width:375px){#root #secondary .data-info h2{font-size:20px}#root #secondary .data-info p{font-size:14px}}
@@ -632,12 +613,7 @@ html:has(.overlay[open]){overflow:hidden}
 #root .scene.art.list-art{margin-inline:auto}
 #root .scene.art.wagon-profile{margin:auto}
 #root .fleet-info article[aria-hidden=true] .scene{visibility:hidden}
-#root .stage .scene.art{width:100%;max-height:min(48vh,400px)}
-#root .tray .scene.art{width:100%;height:78px;margin:0 auto 12px}
 #root .rg-row .contact-val .pin-contact{position:absolute;left:0;top:1px;width:23px;height:23px}
-#root .overlay .tray button{align-content:start}
-#root .overlay .tray .art:not(.scene){width:100%}
-#root .overlay .stage img.art:not(.scene){width:auto;max-height:clamp(118px,23vw,235px)}
 #root .track-rule{--line:#126bfa;--dot-size:15px;--ring:#fff;--dot-line:#176cf4;--tr-soft:#2a6bc334;--line-w:3px;display:block;isolation:isolate;position:relative;height:1.5px;border:0;border-radius:5px;pointer-events:none;background:linear-gradient(90deg,#84acf591,var(--tr-soft) 55%,#6a90e341)}
 #root .track-rule::before,#root .track-rule i::after,#root .track-rule i::before{content:none}
 #root .track-rule .filled,#root .track-rule .runner{position:absolute;display:block;top:50%;height:var(--line-w);margin:0;width:100%;left:0;border-radius:6px;transform-origin:left center;translate:0 -50%}
@@ -653,8 +629,6 @@ html:has(.overlay[open]){overflow:hidden}
 #root #secondary h1.new-title:after,#root #secondary h2.sec-title:after{content:none}
 #root #secondary .mini-progress{width:min(100%,270px);margin:17px 0 0 0;--line-w:2.6px;--dot-size:10px}
 #root #secondary h1 .mini-progress{margin-top:22px;width:min(100%,530px);--dot-size:12px}
-#root .track-rule.viewer-progress{margin:22px 0 0}
-#root .viewer-progress :is(.filled,.runner){transition:transform .48s cubic-bezier(.2,.66,.18,1)}
 @media(max-width:1023px){
  #root header .shell .nav-progress{bottom:1px;left:7%;right:7%}
  #root .track-rule{--dot-size:13px}
@@ -667,7 +641,6 @@ html:has(.overlay[open]){overflow:hidden}
  #root header .shell .nav-progress{--line-w:2px;--dot-size:9px;bottom:1.5px;left:10%;right:10%}
  #root .track-rule.end-stop .runner:after{display:none}
  #root .track-rule:not(.mini-progress):not(.nav-progress) .runner:after{width:6px}
- #root .overlay .tray .scene.art{height:56px}
 }
 @media(prefers-reduced-motion:reduce){#root .track-rule :is(.filled,.runner),#root .nav-progress{transition:none}}
 
@@ -1033,9 +1006,6 @@ html:has(dialog.overlay[open]){overflow:hidden}
 @media(max-width:600px){
  #root #request .rg-enquiry .btn{padding:12px 10px}
  #root #request .rg-enquiry .condition{font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){
- #root .track-rule.viewer-progress :is(.filled,.runner){transition:none}
 }
 
 /* The outer glass panel already provides the form's background. */
