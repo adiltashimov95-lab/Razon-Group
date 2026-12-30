@@ -323,7 +323,6 @@ html:has(.rail-full){overflow:hidden}
 #root .service-small .nav-next{width:17px}
 #root :is(.btn,.card-art,.art){-webkit-touch-callout:none}
 #root header .shell:has(>.rg-mobile) nav a[aria-current=page]:not(.btn){background:#ffffffb5;color:#094486;box-shadow:inset 0 1px 1px #ffffffab}
-#root header.rg-scrolled .shell:has(>.rg-mobile)::before{background:linear-gradient(130deg,#f3fafff0,#e8f4ffe0 48%,#f9fbfff2)}
 #root #secondary .new-title em{font:inherit;font-style:normal}
 #root #secondary .compact-form{margin-top:20px}
 #root .avatar{height:initial}
@@ -402,33 +401,76 @@ html:has(.overlay[open]){overflow:hidden}
 @media (min-width:841px) and (prefers-reduced-motion:no-preference){
  .geo-section.flowing .geo-desktop .moving-route{animation:line-run 2.15s linear infinite}
 }
-@media (max-width:840px) and (prefers-reduced-motion:no-preference){
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference){
  .geo-section.flowing .geo-mobile .moving-route{animation:small-line-run 2.42s linear infinite}
 }
 @media(min-width:841px) and (max-width:1150px){.geo-desktop .place{font-size:24px}.geo-desktop .kz{font-size:23px}}
-@media(max-width:840px){
+@media(max-width:840px), (max-width:1023px) and (max-height:540px){
  .geo-section .geo-desktop{position:absolute;inset:0;width:0;height:0;visibility:hidden}
  /* All three layers use a single undistorted viewBox. The land continues to the tablet edges. */
  .geo-section .geo-mobile{display:block;width:100%;height:min(76vw,456px)}
  @supports(aspect-ratio:400 / 304){.geo-section .geo-mobile{height:auto;aspect-ratio:400 / 304;max-height:456px}}
  .geo-section .geo-mobile>svg{position:absolute;inset:0;width:100%;height:100%}
- #root #homepage #geography.part{scroll-margin-top:calc(var(--rg-top,103px) + 12px)}
  .geo-section{background:linear-gradient(90deg,transparent,#2e618d50 40%,#2e618d50 60%,transparent)}
  .geo-captions{flex-wrap:wrap;gap:9px 20px;font-size:14px;padding-top:17px}
  #root #geography .caption-row{display:block}
  #root #geography .caption-row p{margin:15px 0 0;max-width:100%;font-size:16px}
  #root #geography h2.headline br{display:none}
 }
-@media(max-width:600px){
+/* Reserve the sticky header first. Distribute spare room around the heading,
+   full-width 400:304 map and key without stretching any of the three layers. */
+@media(max-width:600px), (max-width:840px) and (max-height:810px){
+ #root #geography.part{
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:space-evenly;
+  padding-block:16px;min-height:min(calc(100svh - 104px),calc(76vw + 310px))
+ }
+ #root #geography h2.headline{font-size:clamp(34px,9.45vw,43px);line-height:.98}
  #root #geography h2.headline br{display:block}
- #root #geography .caption-row>p{font-size:15px;line-height:1.4;max-width:340px}
- #root #geography .track-rule{margin:21px 0 12px}
- #root #geography .geo-captions{font-size:13px;gap:8px 16px;line-height:1.35}
+ #root #geography .caption-row>p{margin-top:10px;font-size:15px;line-height:1.36;max-width:340px}
+ #root #geography .track-rule{margin:15px 0 9px}
+ #root #geography .geo-captions{font-size:13px;gap:5px 16px;line-height:1.35;padding-top:9px}
  .geo-captions span{gap:7px}
  .geo-captions small{margin:0;flex-basis:100%;font-size:12px}
 }
-@media(max-width:360px){#root #geography .geo-captions{font-size:12px;gap:8px 12px}}
-@media(max-width:360px){.geo-mobile .place{font-size:14.45px}}
+@media(max-width:360px){
+ #root #geography .geo-captions{font-size:12px;column-gap:12px}
+ .geo-mobile .place{font-size:14.45px}
+}
+/* On short phones use a single-line title before giving up any map area. */
+@media(max-width:840px) and (max-height:min(76vw + 341px,797px)){
+ #root #geography.part{padding-block:12px 10px;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100svh - 104px)}
+ .geo-section{display:flex;align-items:center}
+ .geo-section .geo-mobile{max-height:min(100%,456px)}
+ #root #geography h2.headline{font-size:min(7vw,34px)}
+ #root #geography h2.headline br{display:none}
+ #root #geography .caption-row>p{font-size:14px;line-height:1.26;margin-top:6px;max-width:none}
+ #root #geography .track-rule{margin:10px 0 7px}
+ #root #geography .geo-captions{padding-top:6px;row-gap:4px;line-height:1.25}
+}
+/* In landscape put the legend under the heading so the map can use
+   the whole height below the navigation. All SVG layers scale together. */
+@media(max-width:1023px) and (max-height:540px) and (orientation:landscape){
+ #root #geography.part{
+  display:grid;grid-template-columns:clamp(235px,35%,346px) minmax(0,1fr);
+  grid-template-rows:auto auto;align-content:center;min-height:0;height:auto;padding:5px 0 0
+ }
+ .geo-section.flowing .geo-desktop .moving-route{animation:none}
+ #root #geography>.inside{width:auto;margin-inline:clamp(12px,3vw,32px) 12px}
+ #root #geography>.inside:first-child{grid-area:1/1;align-self:end}
+ #root #geography h2.headline{font-size:clamp(21px,min(4.5vw,8svh),39px);line-height:.98}
+ #root #geography h2.headline br{display:block}
+ #root #geography .caption-row>p{font-size:clamp(12px,3.6svh,16px);line-height:1.3;margin-top:2svh}
+ #root #geography .track-rule{margin:3svh 0}
+ #root #geography .geo-section{grid-area:1/2/3/3;align-self:center}
+ .geo-section .geo-mobile{height:calc(100vh - 109px);height:calc(100svh - 109px);aspect-ratio:auto;max-height:none}
+ #root #geography .geo-captions{grid-area:2/1;align-self:start;display:grid;gap:1.5svh;padding:0;font-size:clamp(12px,3.45svh,15px);line-height:1.23}
+ .geo-captions small{margin:0;font-size:.94em}
+}
+@media(max-width:1023px) and (max-height:290px) and (orientation:landscape){
+ #root #geography h2.headline{font-size:clamp(16px,2.25vw,20px)}
+ #root #geography h2.headline br{display:none}
+ #root #geography .track-rule{margin:7px 0}
+}
 @media print{.moving-route{animation:none!important}}
 /* On screen the continents and labels have their own surfaces. */
 .geo-plan{position:relative}
@@ -511,9 +553,24 @@ html:has(.overlay[open]){overflow:hidden}
  -webkit-backdrop-filter:blur(11px) brightness(1.28) saturate(146%);backdrop-filter:blur(11px) brightness(1.28) saturate(146%);
  border:1px solid #ffffff9c;box-shadow:inset 0 1.5px 1.8px #ffffffca,inset 1px 0 2px #ffffff93,inset -1px -1px 1px #fff9,inset 0 0 11px #ffffff47,0 10px 29px #09295127
 }
-#root header.rg-scrolled .shell:has(>.rg-mobile)::before,#root header:has(+ main[hidden]) .shell:has(>.rg-mobile)::before{
- background:linear-gradient(125deg,#ffffffbc,#e7f5ff93 51%,#eef9ffb4);
- -webkit-backdrop-filter:blur(15px) saturate(150%) brightness(1.25);backdrop-filter:blur(15px) saturate(150%) brightness(1.25)
+/* Keep the hero visible at the top. During scrolling the glass reflects its own
+   opaque backing across both rows, including the gaps around the capsule. */
+#root header.sticky.rg-scrolled::before{
+ inset:0 0 -11px;
+ background:radial-gradient(ellipse at 9% 88%,#d5e9ff,transparent 45%),
+  radial-gradient(ellipse at 88% 46%,#e6e8ff,transparent 43%),
+  linear-gradient(115deg,#93b6de,#bdd4f6 45%,#98b9e5);
+ box-shadow:0 4px 18px #0b2a5326
+}
+@media(max-width:1023px){#root header.sticky.rg-scrolled::before{bottom:-5px}}
+#root header.sticky.rg-scrolled>div:first-child{
+ background:linear-gradient(110deg,#0e294e,#173461 58%,#102950);
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#root header.rg-scrolled .shell:has(>.rg-mobile)::before{
+ background:linear-gradient(170deg,#fff9,transparent 53%),
+  linear-gradient(115deg,#ffffffb3,#d9f1ff70 45%,#f5f9ffb8);
+ -webkit-backdrop-filter:none;backdrop-filter:none
 }
 #root header .shell:has(>.rg-mobile) nav a[aria-current=page]:not(.btn){background:linear-gradient(138deg,#ffffffc7,#ffffff56);box-shadow:inset 0 1px 1px white,inset 0 0 0 1px #ffffff66;color:#004caa}
 #root header .shell:has(>.rg-mobile) nav .group>div{background:linear-gradient(135deg,#f9fcffed,#e3effff0);box-shadow:var(--rg-rim),0 12px 48px #0a25542b;border-color:#ffffffb8;backdrop-filter:blur(18px) saturate(128%);-webkit-backdrop-filter:blur(18px) saturate(128%)}
@@ -566,9 +623,6 @@ html:has(.overlay[open]){overflow:hidden}
  #root section.isolate div[class*="backdrop-blur"],#root section.isolate dl{background:#0c2453b0}
  #root .part .frost,#root main .fleet-option,#root dialog.overlay{background:#eff6fff0}
 }
-/* Soften content passing behind the narrow gap under the contact bar. */
-#root header.rg-scrolled>div:nth-child(2){position:relative}
-#root header.rg-scrolled>div:nth-child(2)::before{content:"";position:absolute;inset:0 0 auto;height:9px;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);mask-image:linear-gradient(#000 66%,transparent);-webkit-mask-image:linear-gradient(#000 66%,transparent)}
 #root header nav .get-atlas{min-height:34px}
 @media (max-width:600px){#root header.sticky>div:first-child nav a{display:flex;align-items:center;min-height:34px}#root header.sticky>div:first-child nav a:nth-child(-n+3){display:none}}
 @media(min-width:1150px){
@@ -953,15 +1007,6 @@ html:has(.overlay[open]){overflow:hidden}
 }
 @media print{
  #root #trust .trust-tools{display:none}
-}
-
-/* Keep text from the preceding section out of the contact strip as it crosses
-   the sticky header, including on browsers without a composited backdrop blur. */
-#root header.sticky.rg-scrolled>div:first-child{background-color:#122c53f9}
-#root header.sticky.rg-scrolled>div:nth-child(2)::before{
-  height:11px;
-  background:linear-gradient(#c6d9f5ed 0%,#dbe8fbd6 40%,transparent);
-  -webkit-mask-image:linear-gradient(#000 68%,transparent);
 }
 
 /* Transactional controls used by the production quote and contact forms. */
